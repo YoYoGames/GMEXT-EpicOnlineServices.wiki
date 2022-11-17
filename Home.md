@@ -13,7 +13,7 @@
 
   Follow these guides to get yourself going on everything you need for your new game.
 
-* [Setup](#Setup)
+* [Setup](Setup)
 
 ## Modules
 
