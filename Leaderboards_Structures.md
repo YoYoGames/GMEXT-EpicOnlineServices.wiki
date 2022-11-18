@@ -28,8 +28,8 @@
 
   An leaderboard definition is represented by a struct and contains information about a single leaderboard record. This struct is returned by the following functions:
 
-* [EpicGames_Leaderboards_CopyLeaderboardRecordByIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Leaderboards\EpicGames_Leaderboards_CopyLeaderboardRecordByIndex.htm)
-* [EpicGames_Leaderboards_CopyLeaderboardRecordByUserId](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Leaderboards\EpicGames_Leaderboards_CopyLeaderboardRecordByUserId.htm)
+* [EpicGames_Leaderboards_CopyLeaderboardRecordByIndex](Leaderboards#EpicGames_Leaderboards_CopyLeaderboardRecordByIndex)
+* [EpicGames_Leaderboards_CopyLeaderboardRecordByUserId](Leaderboards#EpicGames_Leaderboards_CopyLeaderboardRecordByUserId)
 
 |Key|Type|Description|
 |----|----|----|
@@ -52,8 +52,8 @@
 
   An leaderboard definition is represented by a struct and contains information about a single leaderboard definition. This struct is returned by the following functions:
 
-* [EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Leaderboards\EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex.htm)
-* [EpicGames_Leaderboards_CopyLeaderboardDefinitionByLeaderboardId](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Leaderboards\EpicGames_Leaderboards_CopyLeaderboardDefinitionByLeaderboardId.htm)
+* [EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex](Leaderboards#EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex)
+* [EpicGames_Leaderboards_CopyLeaderboardDefinitionByLeaderboardId](Leaderboards#EpicGames_Leaderboards_CopyLeaderboardDefinitionByLeaderboardId)
 
 |Key|Type|Description|
 |----|----|----|
