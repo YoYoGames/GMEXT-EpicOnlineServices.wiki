@@ -6,8 +6,8 @@
 
   The player file metadata is represented by a struct and contains metadata information for a specific title file. This struct is returned by the following functions:
 
-* [EpicGames_TitleStorage_CopyFileMetadataAtIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\TitleStorage\EpicGames_TitleStorage_CopyFileMetadataAtIndex.htm)
-* [EpicGames_TitleStorage_CopyFileMetadataByFilename](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\TitleStorage\EpicGames_TitleStorage_CopyFileMetadataByFilename.htm)
+* [EpicGames_TitleStorage_CopyFileMetadataAtIndex](TitleStorage#EpicGames_TitleStorage_CopyFileMetadataAtIndex)
+* [EpicGames_TitleStorage_CopyFileMetadataByFilename](TitleStorage#EpicGames_TitleStorage_CopyFileMetadataByFilename)
 
 |Key|Type|Description|
 |----|----|----|
