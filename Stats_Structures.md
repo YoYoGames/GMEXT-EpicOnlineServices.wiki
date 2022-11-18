@@ -6,8 +6,8 @@
 
   The stat data is represented by a struct and contains information for a specific stat. This struct is returned by the following functions:
 
-* [EpicGames_Stats_CopyStatByIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Stats\EpicGames_Stats_CopyStatByIndex.htm)
-* [EpicGames_Stats_CopyStatByName](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Stats\EpicGames_Stats_CopyStatByName.htm)
+* [EpicGames_Stats_CopyStatByIndex](EpicGames_Stats#EpicGames_Stats_CopyStatByIndex)
+* [EpicGames_Stats_CopyStatByName](EpicGames_Stats#EpicGames_Stats_CopyStatByName)
 
 |Key|Type|Description|
 |----|----|----|
