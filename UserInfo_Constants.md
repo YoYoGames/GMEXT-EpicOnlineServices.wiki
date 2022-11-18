@@ -8,7 +8,7 @@
 
 * [EpicGames_UserInfo_CopyExternalUserInfoByAccountType](UserInfo#EpicGames_UserInfo_CopyExternalUserInfoByAccountType)
 
-  This contants are also part of the [ExternalAccountInfo](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Connect\Structures\ExternalAccountInfo.htm) struct.
+  This contants are also part of the [ExternalAccountInfo](Connect_Structures#ExternalAccountInfo) struct.
 
 |Account Type Constant|Description|
 |----|----|

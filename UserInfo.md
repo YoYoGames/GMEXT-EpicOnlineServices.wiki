@@ -510,7 +510,7 @@ EpicGames_UserInfo_QueryUserInfoByExternalAccount(accountID, ExternalAccountId, 
 |----|----|----|
 |accountID|string|The Epic Account ID of the local player requesting the information|
 |ExternalAccountId|string|External account ID of the user whose information is being retrieved|
-|accountType|real|Account type of the external user info to query|
+|accountType|[ExternalAccountType](UserInfo_Constants#ExternalAccountType)|Account type of the external user info to query|
 
 <br>
 

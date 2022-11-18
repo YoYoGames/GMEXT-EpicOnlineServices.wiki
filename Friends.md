@@ -378,7 +378,7 @@ EpicGames_Friends_QueryFriends(accountID)
 **Returns:**
 
 ```gml
-N/A
+real
 ```
 
 <br>

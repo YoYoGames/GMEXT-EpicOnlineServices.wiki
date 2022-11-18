@@ -402,7 +402,7 @@ for(var i = 0 ; i < count ; i++)
     var LeaderboardId = struct.LeaderboardId
 }
 ```
-  The above code will show an example of how the function should be used. After a successcull call to [EpicGames_Leaderboards_QueryLeaderboardDefinitions](#EpicGames_Leaderboards_QueryLeaderboardDefinitions), the function [EpicGames_Leaderboards_GetLeaderboardDefinitionCount](#EpicGames_Leaderboards_GetLeaderboardDefinitionCount) will return the number of entries in the query array which can then be accessed using the[EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex](#EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex)  function.
+  The above code will show an example of how the function should be used. After a successful call to [EpicGames_Leaderboards_QueryLeaderboardDefinitions](#EpicGames_Leaderboards_QueryLeaderboardDefinitions), the function [EpicGames_Leaderboards_GetLeaderboardDefinitionCount](#EpicGames_Leaderboards_GetLeaderboardDefinitionCount) will return the number of entries in the query array which can then be accessed using the[EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex](#EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex)  function.
 
 
 <br><br>
@@ -452,7 +452,7 @@ for(var i = 0 ; i < count ; i++)
     var Rank = struct.Rank
 }
 ```
-  The above code will show an example of how the function should be used. After a successcull call to [EpicGames_Leaderboards_QueryLeaderboardRanks](#EpicGames_Leaderboards_QueryLeaderboardRanks), the function [EpicGames_Leaderboards_GetLeaderboardRecordCount](#EpicGames_Leaderboards_GetLeaderboardRecordCount) will return the number of entries in the query array which can then be accessed using the [EpicGames_Leaderboards_CopyLeaderboardRecordByIndex](#EpicGames_Leaderboards_CopyLeaderboardRecordByIndex) function.
+  The above code will show an example of how the function should be used. After a successful call to [EpicGames_Leaderboards_QueryLeaderboardRanks](#EpicGames_Leaderboards_QueryLeaderboardRanks), the function [EpicGames_Leaderboards_GetLeaderboardRecordCount](#EpicGames_Leaderboards_GetLeaderboardRecordCount) will return the number of entries in the query array which can then be accessed using the [EpicGames_Leaderboards_CopyLeaderboardRecordByIndex](#EpicGames_Leaderboards_CopyLeaderboardRecordByIndex) function.
 
 
 <br><br>
@@ -502,7 +502,7 @@ for(var i = 0 ; i < count ; i++)
     var Score = struct.Score
 }
 ```
-  The above code will show an example of how the function should be used. After a successcull call to [EpicGames_Leaderboards_QueryLeaderboardUserScores](#EpicGames_Leaderboards_QueryLeaderboardUserScores), the function [EpicGames_Leaderboards_GetLeaderboardUserScoreCount](#EpicGames_Leaderboards_GetLeaderboardUserScoreCount) will return the number of entries in the query array which can then be accessed using the [EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex](#EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex) function.
+  The above code will show an example of how the function should be used. After a successful call to [EpicGames_Leaderboards_QueryLeaderboardUserScores](#EpicGames_Leaderboards_QueryLeaderboardUserScores), the function [EpicGames_Leaderboards_GetLeaderboardUserScoreCount](#EpicGames_Leaderboards_GetLeaderboardUserScoreCount) will return the number of entries in the query array which can then be accessed using the [EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex](#EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex) function.
 
 
 <br><br>
@@ -538,8 +538,8 @@ EpicGames_Leaderboards_QueryLeaderboardDefinitions(userID, startTime, endTime)
 |Argument|Type|Description|
 |----|----|----|
 |userID|string|Product User ID for user who is querying definitions. Must be set when using a client policy that requires a valid logged in user. Not used for Dedicated Server where no user is available.|
-|startTime|int64|An optional POSIX timestamp for the leaderboard's start time, or EpicGames_LEADERBOARDS_TIME_UNDEFINED|
-|endTime|int64|An optional POSIX timestamp for the leaderboard's end time, or EpicGames_LEADERBOARDS_TIME_UNDEFINED|
+|startTime|int64|An optional POSIX timestamp for the leaderboard's start time, or `undefined`.|
+|endTime|int64|An optional POSIX timestamp for the leaderboard's end time, or `undefined`.|
 
 <br>
 
@@ -709,9 +709,9 @@ EpicGames_Leaderboards_QueryLeaderboardUserScores(userID, LeaderboardId, name, a
 |userID|string|The argument to be passed in|
 |LeaderboardId|string|Product User ID indicating the users whose scores you want to retrieve|
 |name|string|The name of the stat to query.|
-|aggregation|real|Aggregation used to sort the cached user scores.|
-|startTime|int64|An optional POSIX timestamp, or EpicGames_LEADERBOARDS_TIME_UNDEFINED; results will only include scores made after this time|
-|endTime|int64|An optional POSIX timestamp, or EpicGames_LEADERBOARDS_TIME_UNDEFINED; results will only include scores made before this time|
+|aggregation|[LeaderboardAggregation](Leaderboards_Constants#LeaderboardAggregation)|Aggregation used to sort the cached user scores.|
+|startTime|real|An optional POSIX timestamp, or `undefined`; results will only include scores made after this time|
+|endTime|real|An optional POSIX timestamp, or `undefined`; results will only include scores made before this time|
 
 <br>
 

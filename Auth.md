@@ -25,7 +25,7 @@
 * [EpicGames_Auth_Logout](#EpicGames_Auth_Logout)
 * [EpicGames_Auth_QueryIdToken](#EpicGames_Auth_QueryIdToken)
 * [EpicGames_Auth_RemoveNotifyLoginStatusChanged](#EpicGames_Auth_RemoveNotifyLoginStatusChanged)
-* [EpicGames_Auth_VerifyIdToken](#EOS_Auth_VerifyIdToken)
+* [EpicGames_Auth_VerifyIdToken](#EpicGames_Auth_VerifyIdToken)
 
 ## Constants
 
@@ -775,6 +775,84 @@ var handle = EpicGames_Auth_AddNotifyLoginStatusChanged()
 EpicGames_Auth_RemoveNotifyLoginStatusChanged(handle)
 ```
   The code sample above enables the login status notifications ([EpicGames_Auth_AddNotifyLoginStatusChanged](#EpicGames_Auth_AddNotifyLoginStatusChanged)) and later disables them by refering to the previous generated handle.
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# <a name="EpicGames_Auth_VerifyIdToken">EpicGames_Auth_VerifyIdToken
+
+  Verify a given ID token for authenticity and validity.
+  This is an asynchronous function that will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+> **:eight_pointed_black_star: EXTERNAL**
+>
+> A wrapper around [EOS_Auth_VerifyIdToken](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Auth/EOS_Auth_VerifyIdToken/index.html)
+
+<br>
+
+**Syntax:**
+
+```gml
+EpicGames_Auth_VerifyIdToken(accountID, JsonWebToken)
+```
+
+|Argument|Type|Description|
+|----|----|----|
+|accountID|string|The Epic Account ID of the local user who is being verify|
+|JsonWebToken|string|The ID token to verify.|
+
+<br>
+
+**Returns:**
+
+```gml
+real
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Social Event
+```
+
+|Key|Type|Description|
+|----|----|----|
+|type|string|The string `"EpicGames_Auth_VerifyIdToken"`|
+|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status_message|string|Text representation of the status code|
+|identifier|real|The asynchronous listener ID.|
+
+<br>
+
+**Example:**
+
+```gml
+identifier = EpicGames_Auth_VerifyIdToken(accountID, JsonWebToken)
+```
+  The code sample above keeps an handle that can be used inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+
+```gml
+if(async_load[? "type"] == "EpicGames_Auth_VerifyIdToken")
+if(async_load[? "identifier"] = identifier)
+{
+    if (async_load[? "status"] == EpicGames_Success)
+    {
+        show_debug_message(async_load[? "type"] + " succeeded!");
+    }
+    else
+    {
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+    }
+}
+```
+  The code above matches the response against the correct event **type** and logs the success of the task.
 
 
 <br><br>

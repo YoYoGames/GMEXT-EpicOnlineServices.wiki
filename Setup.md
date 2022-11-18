@@ -8,7 +8,7 @@
 
 1. Import this Epic Online Services extension into your project, if you haven&#39;t done that already.
 2. The Epic Launcher App needs to be **installed** , **running** and with an account **logged in** ([official site](https://store.epicgames.com/en-US/download)).
-3. Download Epic Online Services SDK (C version, 1.14.2) from Epics&#39;s [developer portal](https://dev.epicgames.com/portal/en-US/) and extract the contents of the zip into a directory of your choice (e.g.: `C:\epic_online_services\sdk`).<br>
+3. Download Epic Online Services SDK (C version, 1.15.4) from Epics&#39;s [developer portal](https://dev.epicgames.com/portal/en-US/) and extract the contents of the zip into a directory of your choice (e.g.: `C:\epic_online_services\sdk`).<br>
       ![](https://github.com/YoYoGames/GMEXT-EpicOnlineServices/blob/main/docs/assets/setupSdkFolder.png)
 
 4. To set up your game properties, double click on the EpicOnlineServices extension in your Asset Browser in the IDE.<br>

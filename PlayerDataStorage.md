@@ -538,9 +538,9 @@ if (async_load[? "identifier"] = identifier)
 EpicGames_PlayerDataStorage_QueryFileList(userID)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|The Product User ID of the local user who requested file metadata|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|The Product User ID of the local user who requested file metadata|
 
 <br>
 
@@ -615,11 +615,11 @@ if (async_load[? "identifier"] = identifier)
 EpicGames_PlayerDataStorage_ReadFile(userID, file, path)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|The Product User ID of the local user who is reading the requested file|
-|filen|The file name to read; this file must already exist|
-|path|local path where save the file|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|The Product User ID of the local user who is reading the requested file|
+|filename|string|The file name to read; this file must already exist|
+|path|string|local path where save the file|
 
 <br>
 
@@ -694,11 +694,11 @@ if(async_load[? "identifier"] = identifier)
 EpicGames_PlayerDataStorage_WriteFile(userID,file,path)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|The Product User ID of the local user who is writing the requested file to the cloud|
-|file|The name of the file to write; if this file already exists, the contents will be replaced if the write request completes successfully|
-|path|Local path of the file to upload|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|The Product User ID of the local user who is writing the requested file to the cloud|
+|filename|string|The name of the file to write; if this file already exists, the contents will be replaced if the write request completes successfully.|
+|path|string|Local path of the file to upload|
 
 <br>
 

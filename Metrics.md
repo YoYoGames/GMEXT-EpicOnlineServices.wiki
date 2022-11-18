@@ -114,7 +114,7 @@ EpicGames_Metrics_EndPlayerSession(accountID,AccountIdType)
 |Argument|Type|Description|
 |----|----|----|
 |accountID|string|Set this field when AccountIdType is set to `EpicGames_MAIT_Epic`|
-|AccountIdType|real|The Account ID type that is set in the union|
+|AccountIdType|[EpicGames AccountId Type](Metrics_Constants#EpicGames_AccountId_Type)|The Account ID type that is set in the union|
 
 <br>
 

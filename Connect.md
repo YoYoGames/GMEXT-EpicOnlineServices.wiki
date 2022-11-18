@@ -192,9 +192,9 @@ if(async_load[? "identifier"] = identifier)
 EpicGames_Connect_CopyIdToken(user)
 ```
 
-|Argument|Description|
-|----|----|
-|user|The local Product User ID whose ID token should be copied.|
+|Argument|Type|Description|
+|----|----|----|
+|user|string|The local Product User ID whose ID token should be copied.|
 
 <br>
 

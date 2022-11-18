@@ -53,10 +53,10 @@
 EpicGames_TitleStorage_CopyFileMetadataAtIndex(userID,index)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Product User ID of the local user who is requesting file metadata (optional)|
-|index|The index to get data for|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|Product User ID of the local user who is requesting file metadata (optional)|
+|index|real|The index to get data for|
 
 <br>
 
@@ -108,10 +108,10 @@ for(var i = 0 ; i < count ; i ++)
 EpicGames_TitleStorage_CopyFileMetadataByFilename(userID,name)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Product User ID of the local user who is requesting file metadata (optional)|
-|name|The file's name to get data for|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|Product User ID of the local user who is requesting file metadata (optional)|
+|name|string|The file's name to get data for|
 
 <br>
 
@@ -159,9 +159,9 @@ if(struct.status == EpicGames_Success)
 EpicGames_TitleStorage_DeleteCache(userID)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Product User ID of the local user who is deleting his cache (optional)|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|Product User ID of the local user who is deleting his cache (optional)|
 
 <br>
 
@@ -239,9 +239,9 @@ if(async_load[? "identifier"] = identifier)
 EpicGames_TitleStorage_GetFileMetadataCount(userID)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Object containing properties related to which user is requesting the metadata count|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|The Product User ID of the local user who is requesting file metadata.|
 
 <br>
 
@@ -290,10 +290,10 @@ for(var i = 0 ; i < count ; i ++)
 EpicGames_TitleStorage_QueryFile(userID,file)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Product User ID of the local user requesting file metadata (optional)|
-|file|The requested file's name|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|Product User ID of the local user requesting file metadata (optional)|
+|filename|string|The requested file's name|
 
 <br>
 
@@ -374,10 +374,10 @@ if(async_load[? "identifier"] = identifier)
 EpicGames_TitleStorage_QueryFileList(userID, tag)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Product User ID of the local user who requested file metadata|
-|tag|List of tags to use for lookup.|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|Product User ID of the local user who requested file metadata|
+|tag|string|List of tags to use for lookup.|
 
 <br>
 
@@ -452,11 +452,11 @@ if(async_load[? "identifier"] = identifier)
 EpicGames_TitleStorage_ReadFile(userID,file,path)
 ```
 
-|Argument|Description|
-|----|----|
-|userID|Product User ID of the local user who is reading the requested file|
-|file|The file name to read; this file must already exist|
-|path|Local path where save the file|
+|Argument|Type|Description|
+|----|----|----|
+|userID|string|Product User ID of the local user who is reading the requested file|
+|filename|string|The file name to read; this file must already exist|
+|path|string|Local path where save the file|
 
 <br>
 
@@ -531,9 +531,9 @@ if(async_load[? "identifier"] = identifier)
 EpicGames_TitleStorageFileTransferRequest_CancelRequest(filename)
 ```
 
-|Argument|Description|
-|----|----|
-|filename|Filename contained in the process to cancel|
+|Argument|Type|Description|
+|----|----|----|
+|filename|string|Filename contained in the process to cancel|
 
 <br>
 
