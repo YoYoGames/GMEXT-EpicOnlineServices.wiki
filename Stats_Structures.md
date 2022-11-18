@@ -6,8 +6,8 @@
 
   The stat data is represented by a struct and contains information for a specific stat. This struct is returned by the following functions:
 
-* [EpicGames_Stats_CopyStatByIndex](EpicGames_Stats#EpicGames_Stats_CopyStatByIndex)
-* [EpicGames_Stats_CopyStatByName](EpicGames_Stats#EpicGames_Stats_CopyStatByName)
+* [EpicGames_Stats_CopyStatByIndex](Stats#EpicGames_Stats_CopyStatByIndex)
+* [EpicGames_Stats_CopyStatByName](Stats#EpicGames_Stats_CopyStatByName)
 
 |Key|Type|Description|
 |----|----|----|
