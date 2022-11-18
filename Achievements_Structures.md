@@ -6,8 +6,8 @@
 
   A player achievement is represented by a struct and contains information about a single player achievement. This struct is returned by the following functions:
 
-* [EpicGames_Achievements_CopyPlayerAchievementByAchievementId](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Achievements\EpicGames_Achievements_CopyPlayerAchievementByAchievementId.htm)
-* [EpicGames_Achievements_CopyPlayerAchievementByIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Achievements\EpicGames_Achievements_CopyPlayerAchievementByIndex.htm)
+* [EpicGames_Achievements_CopyPlayerAchievementByAchievementId](Achievements#EpicGames_Achievements_CopyPlayerAchievementByAchievementId)
+* [EpicGames_Achievements_CopyPlayerAchievementByIndex](Achievements#EpicGames_Achievements_CopyPlayerAchievementByIndex)
 
   The status member present in the struct can be represented by one of the following values:
 
