@@ -60,7 +60,7 @@ EpicGames_Stats_CopyStatByIndex(userID_target, index)
 **Returns:**
 
 ```gml
-struct ([StatData](Stats_Structures#StatData))
+struct (StatData)
 ```
 
 <br>
