@@ -185,7 +185,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_DeleteCache"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -263,7 +263,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_DeleteFile"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -342,7 +342,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_DuplicateFile"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -478,7 +478,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_QueryFile"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -518,7 +518,7 @@ if (async_load[? "identifier"] = identifier)
 # <a name="EpicGames_PlayerDataStorage_QueryFileList">EpicGames_PlayerDataStorage_QueryFileList
 
   Query the file metadata, such as file names, size, and a MD5 hash of the data, for all files owned by this user for this application. This is not required before a file may be opened, saved, copied, or deleted.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex](#EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex)
 * [EpicGames_PlayerDataStorage_CopyFileMetadataByFilename](#EpicGames_PlayerDataStorage_CopyFileMetadataByFilename)
@@ -561,7 +561,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_QueryFileList"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -640,7 +640,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_ReadFile"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -719,7 +719,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorage_WriteFile"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -796,7 +796,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 

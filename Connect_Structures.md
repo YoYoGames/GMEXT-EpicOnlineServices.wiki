@@ -17,7 +17,7 @@
 
 |Member|Type|Description|
 |----|----|----|
-|status|[EResult](#Heading)|The result value of the task|
+|status|[EResult](EpicGames_Result)|The result value of the task|
 |status_message|string|Text representation of the status code|
 |DisplayName|string|Display name, can be null if not set.|
 |userID|string|The Product User ID of the target user.|

@@ -164,7 +164,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|real|`"EpicGames_ProgressionSnapshot_DeleteSnapshot"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 
@@ -235,7 +235,7 @@ struct
 
 |Key|Type|Description|
 |----|----|----|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 
 <br>
@@ -303,7 +303,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_ProgressionSnapshot_SubmitSnapshot"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 

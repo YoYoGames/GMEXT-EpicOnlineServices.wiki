@@ -24,7 +24,7 @@
   These are the structures used by this API:
 
 * [ExternalUserInfo](UserInfo_Structures#ExternalUserInfo)
-* [UserInfo](UserInfo_Structures#Heading)
+* [UserInfo](UserInfo_StructuresEpicGames_Result)
 
 ## Constants
 
@@ -318,11 +318,11 @@ for(var i = 0 ; i < count ; i ++)
 # <a name="EpicGames_UserInfo_QueryUserInfo">EpicGames_UserInfo_QueryUserInfo
 
   This function is used to start an asynchronous query to retrieve information, such as display name, about another account.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call the function:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call the function:
 
 * [EpicGames_UserInfo_CopyUserInfo](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\UserInfo\EpicGames_UserInfo_CopyUserInfo.htm) 
 
-  to receive an [UserInfo](UserInfo_Structures#Heading) containing the available information.
+  to receive an [UserInfo](UserInfo_StructuresEpicGames_Result) containing the available information.
 
   This is an asynchronous function that will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
@@ -362,7 +362,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_UserInfo_QueryUserInfo"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -402,11 +402,11 @@ if(async_load[? "identifier"] = identifier)
 # <a name="EpicGames_UserInfo_QueryUserInfoByDisplayName">EpicGames_UserInfo_QueryUserInfoByDisplayName
 
   This function is used to start an asynchronous query to retrieve user information by display name. This can be useful for getting the AccountId for a display name.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call the function:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call the function:
 
 * [EpicGames_UserInfo_CopyUserInfo](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\UserInfo\EpicGames_UserInfo_CopyUserInfo.htm) 
 
-  to receive an [UserInfo](UserInfo_Structures#Heading) containing the available information.
+  to receive an [UserInfo](UserInfo_StructuresEpicGames_Result) containing the available information.
   This is an asynchronous function that will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
 > **:eight_pointed_black_star: EXTERNAL**
@@ -445,7 +445,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_UserInfo_QueryUserInfoByDisplayName"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -485,7 +485,7 @@ if(async_load[? "identifier"] = identifier)
 # <a name="EpicGames_UserInfo_QueryUserInfoByExternalAccount">EpicGames_UserInfo_QueryUserInfoByExternalAccount
 
   This function is used to start an asynchronous query to retrieve user information by external accounts. This can be useful for getting the AccountId for external accounts.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_UserInfo_CopyExternalUserInfoByAccountId](#EpicGames_UserInfo_CopyExternalUserInfoByAccountId)
 * [EpicGames_UserInfo_CopyExternalUserInfoByAccountType](#EpicGames_UserInfo_CopyExternalUserInfoByAccountType)
@@ -531,7 +531,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_UserInfo_QueryUserInfoByExternalAccount"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 

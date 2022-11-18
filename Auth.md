@@ -171,7 +171,7 @@ Struct
 
 |key|type|Description|
 |----|----|----|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |JsonWebToken|string|The ID token as a Json Web Token (JWT) string.|
 |AccountId|string|The Epic Account ID described by the ID token. Use EpicGames_EpicAccountId_FromString to populate this field when validating a received ID token.|
@@ -227,7 +227,7 @@ struct
 
 |key|type|Description|
 |----|----|----|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |JsonWebToken|string|The ID token as a Json Web Token (JWT) string|
 |AccountId|string|The Epic Account ID associated with this auth token|
@@ -451,7 +451,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Auth_LinkAccount"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |AccountID|string|The epic account ID used upon calling the function that generated this callback.|
 |identifier|real|The asynchronous listener ID.|
@@ -535,7 +535,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Auth_Login"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 |AccountID|string|The Epic Account ID of the local user who has logged in|
@@ -619,7 +619,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Auth_Logout"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 
@@ -697,7 +697,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Auth_QueryIdToken"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
@@ -825,7 +825,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Auth_VerifyIdToken"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 

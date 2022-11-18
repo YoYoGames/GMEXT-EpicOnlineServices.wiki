@@ -515,7 +515,7 @@ for(var i = 0 ; i < count ; i++)
 # <a name="EpicGames_Leaderboards_QueryLeaderboardDefinitions">EpicGames_Leaderboards_QueryLeaderboardDefinitions
 
   Query for a list of existing leaderboards definitions including their attributes.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex](#EpicGames_Leaderboards_CopyLeaderboardDefinitionByIndex)
 * [EpicGames_Leaderboards_CopyLeaderboardDefinitionByLeaderboardId](#EpicGames_Leaderboards_CopyLeaderboardDefinitionByLeaderboardId)
@@ -560,7 +560,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_Leaderboards_QueryLeaderboardDefinitions"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 
@@ -600,7 +600,7 @@ if(async_load[? "identifier"] = identifier)
 # <a name="EpicGames_Leaderboards_QueryLeaderboardRanks">EpicGames_Leaderboards_QueryLeaderboardRanks
 
   Retrieves top leaderboard records by rank in the leaderboard matching the given leaderboard ID. 
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_Leaderboards_CopyLeaderboardRecordByIndex](#EpicGames_Leaderboards_CopyLeaderboardRecordByIndex)
 * [EpicGames_Leaderboards_CopyLeaderboardRecordByUserId](#EpicGames_Leaderboards_CopyLeaderboardRecordByUserId)
@@ -644,7 +644,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_Leaderboards_QueryLeaderboardRanks"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 
@@ -684,7 +684,7 @@ if (async_load[? "identifier"] = identifier)
 # <a name="EpicGames_Leaderboards_QueryLeaderboardUserScores">EpicGames_Leaderboards_QueryLeaderboardUserScores
 
   Query for a list of scores for a given list of users.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex](#EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex)
 * [EpicGames_Leaderboards_CopyLeaderboardUserScoreByUserId](#EpicGames_Leaderboards_CopyLeaderboardUserScoreByUserId)
@@ -732,7 +732,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_Leaderboards_QueryLeaderboardUserScores"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 

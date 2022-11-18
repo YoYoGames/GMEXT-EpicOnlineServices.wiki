@@ -206,7 +206,7 @@ struct
 
 |keys|type|Description|
 |----|----|----|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |JsonWebToken|string|The ID token as a Json Web Token (JWT) string.|
 |ProductUserId|string|The Product User ID described by the ID token.|
@@ -317,7 +317,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Connect_CreateUser"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 |LocalUserId|string|If the operation succeeded, this is the Product User ID of the local user who was created. :eight_pointed_black_star: OPTIONAL|
@@ -445,7 +445,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Connect_Login"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 |LocalUserId|string|If the operation succeeded, this is the Product User ID of the local user who logged in. :eight_pointed_black_star: OPTIONAL|

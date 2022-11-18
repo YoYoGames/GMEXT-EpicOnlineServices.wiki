@@ -443,7 +443,7 @@ for(var i = 0 ; i < EpicGames_Achievements_GetPlayerAchievementCount(userID) ; i
 # <a name="EpicGames_Achievements_QueryDefinitions">EpicGames_Achievements_QueryDefinitions
 
   Query for a list of definitions for all existing achievements, including localized text, icon IDs and whether an achievement is hidden.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_Achievements_CopyAchievementDefinitionV2ByAchievementId](#EpicGames_Achievements_CopyAchievementDefinitionV2ByAchievementId)
 * [EpicGames_Achievements_CopyAchievementDefinitionV2ByIndex](#EpicGames_Achievements_CopyAchievementDefinitionV2ByIndex)
@@ -486,7 +486,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_Achievements_QueryDefinitions"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 
@@ -526,7 +526,7 @@ if(async_load[? "identifier"] = identifier)
 # <a name="EpicGames_Achievements_QueryPlayerAchievements">EpicGames_Achievements_QueryPlayerAchievements
 
   Query for a list of achievements for a specific player, including progress towards completion for each achievement.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_Achievements_CopyPlayerAchievementByAchievementId](#EpicGames_Achievements_CopyPlayerAchievementByAchievementId)
 * [EpicGames_Achievements_CopyPlayerAchievementByIndex](#EpicGames_Achievements_CopyPlayerAchievementByIndex)
@@ -570,7 +570,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|`"EpicGames_Achievements_QueryPlayerAchievements"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID|
 
@@ -699,7 +699,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Achievements_UnlockAchievement"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 

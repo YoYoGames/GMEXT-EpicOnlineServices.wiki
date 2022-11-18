@@ -155,7 +155,7 @@ struct
 
 |key|type|Description|
 |----|----|----|
-|status|[EpicGames Result](#Heading)|EpicGames_EResult|
+|status|[EpicGames Result](EpicGames_Result)|EpicGames_EResult|
 |status_message|string|Text representation of the status code|
 
 <br>

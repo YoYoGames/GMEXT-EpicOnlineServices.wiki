@@ -141,7 +141,7 @@ for(var i = 0 ; i < count ; i++)
 # <a name="EpicGames_Sanctions_QueryActivePlayerSanctions">EpicGames_Sanctions_QueryActivePlayerSanctions
 
   Start an asynchronous query to retrieve any active sanctions for a specified user.
-  Once the callback has been fired with a successful [EpicGames Result](#Heading), it is possible to call one of the following functions:
+  Once the callback has been fired with a successful [EpicGames Result](EpicGames_Result), it is possible to call one of the following functions:
 
 * [EpicGames_Sanctions_CopyPlayerSanctionByIndex](#EpicGames_Sanctions_CopyPlayerSanctionByIndex)
 * [EpicGames_Sanctions_GetPlayerSanctionCount](#EpicGames_Sanctions_GetPlayerSanctionCount)
@@ -184,7 +184,7 @@ Asynchronous Social Event
 |Key|Type|Description|
 |----|----|----|
 |type|string|The string `"EpicGames_Sanctions_QueryActivePlayerSanctions"`|
-|status|[EResult](#Heading)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status|[EResult](EpicGames_Result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
 |status_message|string|Text representation of the status code|
 |identifier|real|The asynchronous listener ID.|
 
