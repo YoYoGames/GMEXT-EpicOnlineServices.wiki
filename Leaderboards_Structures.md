@@ -6,8 +6,8 @@
 
   An leaderboard definition is represented by a struct and contains information about a single leaderboard user score. This struct is returned by the following functions:
 
-* [EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Leaderboards\EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex.htm)
-* [EpicGames_Leaderboards_CopyLeaderboardUserScoreByUserId](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Leaderboards\EpicGames_Leaderboards_CopyLeaderboardUserScoreByUserId.htm)
+* [EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex](Leaderboards#EpicGames_Leaderboards_CopyLeaderboardUserScoreByIndex)
+* [EpicGames_Leaderboards_CopyLeaderboardUserScoreByUserId](Leaderboards#EpicGames_Leaderboards_CopyLeaderboardUserScoreByUserId)
 
 |Key|Type|Description|
 |----|----|----|
