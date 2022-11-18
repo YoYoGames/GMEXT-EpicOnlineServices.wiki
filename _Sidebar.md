@@ -9,6 +9,7 @@
   * ### [Metrics](Metrics)
   * ### [Platform](Platform)
   * ### [PlayerDataStorage](PlayerDataStorage)
+  * ### [ProgressionSnapshot](ProgressionSnapshot)
   * ### [Sanctions](Sanctions)
   * ### [Stats](Stats)
   * ### [TitleStorage](TitleStorage)
