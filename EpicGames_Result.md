@@ -2,10 +2,9 @@
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Heading">Heading
+# <a name="Heading">EpicGames Results
 
-  This function is used to do something.
-  Note that it may also do something.
+  These are all the available constants used as task results, for the entire API.
 
 |EpicGames Result Constant|Description|
 |----|----|
