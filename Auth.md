@@ -25,7 +25,7 @@
 * [EpicGames_Auth_Logout](#EpicGames_Auth_Logout)
 * [EpicGames_Auth_QueryIdToken](#EpicGames_Auth_QueryIdToken)
 * [EpicGames_Auth_RemoveNotifyLoginStatusChanged](#EpicGames_Auth_RemoveNotifyLoginStatusChanged)
-* [EpicGames_Auth_VerifyIdToken](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Auth\EOS_Auth_VerifyIdToken.htm)
+* [EpicGames_Auth_VerifyIdToken](#EOS_Auth_VerifyIdToken)
 
 ## Constants
 
