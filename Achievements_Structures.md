@@ -42,8 +42,8 @@
 
   An achievement definition is represented by a struct and contains information about a single achievement definition with localized text. This struct is returned by the following functions:
 
-* [EpicGames_Achievements_CopyAchievementDefinitionV2ByAchievementId](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Achievements\EpicGames_Achievements_CopyAchievementDefinitionV2ByAchievementId.htm)
-* [EpicGames_Achievements_CopyAchievementDefinitionV2ByIndex](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Achievements\EpicGames_Achievements_CopyAchievementDefinitionV2ByIndex.htm)
+* [EpicGames_Achievements_CopyAchievementDefinitionV2ByAchievementId](Achievements#EpicGames_Achievements_CopyAchievementDefinitionV2ByAchievementId)
+* [EpicGames_Achievements_CopyAchievementDefinitionV2ByIndex](Achievements#EpicGames_Achievements_CopyAchievementDefinitionV2ByIndex)
 
   The status member present in the struct can be represented by one of the following values:
 
