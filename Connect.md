@@ -24,7 +24,7 @@
 
   These are the structures used by this API:
 
-* [ExternalAccountInfo](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\EpicOnlineServices\Connect\Structures\ExternalAccountInfo.htm)
+* [ExternalAccountInfo](Connect_Structures#ExternalAccountInfo)
 
 
 <br><br>
