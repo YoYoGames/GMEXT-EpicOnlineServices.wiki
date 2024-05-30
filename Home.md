@@ -1,47 +1,43 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="EpicOnlineServices_Extension">EpicOnlineServices Extension
+# **EpicOnlineServices Extension**
 
-  ![](https://github.com/YoYoGames/GMEXT-EpicOnlineServices/blob/main/docs/assets/Logo.jpg)
+![](assets/Logo.jpg)
 
-  Free, cross-platform services that make it easier and faster for devs to successfully launch, operate, and scale high-quality games.
-  See the [official page](https://dev.epicgames.com/docs/services/en-US/index.html) for more documentation
+Free, cross-platform services that make it easier and faster for devs to successfully launch, operate, and scale high-quality games.
+See the [official page](https://dev.epicgames.com/docs/services/en-US/index.html) for more documentation.
 
 ## Setup
 
-  Follow these guides to get yourself going on everything you need for your new game.
+Follow these guides to get yourself going on everything you need for your new game:
 
-* [Setup](Setup)
+* [Setup Guide](Setup)
+* [Logging In](Logging_In)
 
 ## Modules
 
-  This extension API presents a variety of modules that can be used to push your game to the next level. These are the included modules:
+This extension API presents a variety of modules that can be used to push your game to the next level. These are the included modules:
 
-* [Achievements](Achievements#Achievements)
-* [Auth](Auth#Auth)
-* [Connect](Connect#Connect)
-* [Friends](Friends#Friends)
-* [Leaderboards](Leaderboards#Leaderboards)
-* [Metrics](Metrics#Metrics)
-* [Platform](Platform#Platform)
-* [PlayerDataStorage](PlayerDataStorage#Player_Data_Storage)
-* [ProgressionSnapshot](ProgressionSnapshot#Progression_Snapshot)
-* [Sanctions](Sanctions#Sanctions)
-* [Stats](Stats#Stats)
-* [TitleStorage](TitleStorage#Title_Storage)
-* [User Interface](UI#User_Interface)
-* [UserInfo](UserInfo#User_Info)
-* [Other](Other#Other) :eight_pointed_black_star: MISCELLANEOUS
+* [Achievements](achievements)
+* [Auth](auth)
+* [Connect](connect)
+* [Friends](friends)
+* [Leaderboards](leaderboards)
+* [Metrics](metrics)
+* [Platform](platform)
+* [Player Data Storage](player_data_storage)
+* [Progression Snapshot](progression_snapshot)
+* [Sanctions](sanctions)
+* [Stats](stats)
+* [Title Storage](title_storage)
+* [User Interface](user_interface)
+* [User Info](user_info)
+* [General](general)
 
 ## Result Constants
 
-  This extension API can return a large set of result constants depending on the function being called. These are the available result constants:
+This extension API can return a large set of result constants depending on the function being called. See [EpicGames_Result](general#epicgames_result) for the full list.
 
-* [EpicGames Results](EpicGames_Result)
-
-
-<br><br>
+<br>
 
 ---

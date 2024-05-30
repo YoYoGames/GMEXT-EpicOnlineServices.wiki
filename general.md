@@ -1,12 +1,242 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Heading">EpicGames Results
+# **General**
 
-  These are all the available constants used as task results, for the entire API.
+This module provides miscellaneous/debug functions.
 
-|EpicGames Result Constant|Description|
+## Functions
+
+Provided functions:
+
+* [EpicGames_GetVersion](general#epicgames_getversion)
+* [EpicGames_Logging_SetLogLevel](general#epicgames_logging_setloglevel)
+* [EpicGames_Shutdown](general#epicgames_shutdown)
+
+## Constants
+
+These are the constants used by this API:
+
+* [EpicGames_Result](general#epicgames_result)
+* [EpicGames_Logging_Category](general#epicgames_logging_category)
+* [EpicGames_Logging_Level](general#epicgames_logging_level)
+
+## Structs
+
+These are the structs used this API:
+
+* [EpicResult](general#epicresult)
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicGames_GetVersion
+
+**Epic Online Services Function:** [EOS_Friends_AcceptInvite](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Friends/EOS_Friends_AcceptInvite/index.html)
+
+This function gets the version of the EOSSDK binary.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> EpicGames_GetVersion()
+> ```
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+show_debug_message($"EpicOnlineServices Version: {EpicGames_GetVersion()}");
+```
+The above code shows an example of how the function should be used. The function [EpicGames_GetVersion](general#epicgames_getversion) will return the current version of the SDK.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicGames_Logging_SetLogLevel
+
+**Epic Online Services Function:** [EOS_Logging_SetLogLevel](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Logging_SetLogLevel/index.html)
+
+This function sets the logging level for the specified logging category.
+
+> [!NOTE]
+>
+>  By default all log categories will callback for Warnings, Errors, and Fatals.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> EpicGames_Logging_SetLogLevel(category, logLevel)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|category|[EpicGames_Logging_Category](general#epicgames_logging_category)|The specific log category to configure. Use `EpicGames_LC_ALL_CATEGORIES` to configure all categories simultaneously to the same log level. Check the constants under [EpicGames_Logging_Category](general#epicgames_logging_category).|
+|logLevel|[EpicGames_Logging_Level](general#epicgames_logging_level)|the log level to use for the log category. Check the constants under [EpicGames_Logging_Level](general#epicgames_logging_level).|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+EpicGames_Logging_SetLogLevel(EpicGames_LC_ALL_CATEGORIES, EpicGames_LOG_Off);
+```
+The above code shows an example of how the function should be used. This will turn off logging for all categories.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicGames_Shutdown
+
+**Epic Online Services Function:** [EOS_Shutdown](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Shutdown/index.html)
+
+This function shuts down the Epic Online Services SDK. Once this function has been called, no more SDK calls are permitted.
+Calling anything after [EpicGames_Shutdown](general#epicgames_shutdown) will result in undefined behaviour.
+
+1. `EpicGames_Success` is the returned status if the SDK is successfully torn down.
+2. `EpicGames_NotConfigured` is returned status if the extension didn't initialise correctly.
+3. `EpicGames_UnexpectedError` is returned status if [EpicGames_Shutdown](general#epicgames_shutdown) has already been called.
+
+
+> [!WARNING]
+>
+>  This should be called at the end of your game.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> EpicGames_Shutdown()
+> ```
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+var _struct = EpicGames_Shutdown();
+if(_struct.status == EpicGames_Success)
+{
+     show_debug_message("Shutdown Success");
+}
+else
+{
+     show_debug_message("Shutdown Failed");
+}
+```
+The above code shows an example of how the function should be used. This should be called at the end of your game.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicGames_Result
+
+**Epic Online Services Enum:** [EOS_EResult](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-result)
+
+These are all the available constants used as task results, for the entire API.
+
+These constants are referenced by the following functions:
+
+* [EpicGames_Achievements_QueryDefinitions](achievements#epicgames_achievements_querydefinitions)
+* [EpicGames_Achievements_QueryPlayerAchievements](achievements#epicgames_achievements_queryplayerachievements)
+* [EpicGames_Achievements_UnlockAchievement](achievements#epicgames_achievements_unlockachievement)
+* [EpicGames_Auth_LinkAccount](auth#epicgames_auth_linkaccount)
+* [EpicGames_Auth_Login](auth#epicgames_auth_login)
+* [EpicGames_Auth_Logout](auth#epicgames_auth_logout)
+* [EpicGames_Auth_QueryIdToken](auth#epicgames_auth_queryidtoken)
+* [EpicGames_Auth_VerifyIdToken](auth#epicgames_auth_verifyidtoken)
+* [EpicGames_Connect_CreateUser](connect#epicgames_connect_createuser)
+* [EpicGames_Connect_Login](connect#epicgames_connect_login)
+* [EpicGames_Friends_AcceptInvite](friends#epicgames_friends_acceptinvite)
+* [EpicGames_Friends_QueryFriends](friends#epicgames_friends_queryfriends)
+* [EpicGames_Friends_RejectInvite](friends#epicgames_friends_rejectinvite)
+* [EpicGames_Friends_SendInvite](friends#epicgames_friends_sendinvite)
+* [EpicGames_Leaderboards_QueryLeaderboardDefinitions](leaderboards#epicgames_leaderboards_queryleaderboarddefinitions)
+* [EpicGames_Leaderboards_QueryLeaderboardRanks](leaderboards#epicgames_leaderboards_queryleaderboardranks)
+* [EpicGames_Leaderboards_QueryLeaderboardUserScores](leaderboards#epicgames_leaderboards_queryleaderboarduserscores)
+* [EpicGames_PlayerDataStorage_DeleteCache](player_data_storage#epicgames_playerdatastorage_deletecache)
+* [EpicGames_PlayerDataStorage_DeleteFile](player_data_storage#epicgames_playerdatastorage_deletefile)
+* [EpicGames_PlayerDataStorage_DuplicateFile](player_data_storage#epicgames_playerdatastorage_duplicatefile)
+* [EpicGames_PlayerDataStorage_QueryFile](player_data_storage#epicgames_playerdatastorage_queryfile)
+* [EpicGames_PlayerDataStorage_QueryFileList](player_data_storage#epicgames_playerdatastorage_queryfilelist)
+* [EpicGames_PlayerDataStorage_ReadFile](player_data_storage#epicgames_playerdatastorage_readfile)
+* [EpicGames_PlayerDataStorage_WriteFile](player_data_storage#epicgames_playerdatastorage_writefile)
+* [EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest](player_data_storage#epicgames_playerdatastoragefiletransferrequest_cancelrequest)
+* [EpicGames_ProgressionSnapshot_DeleteSnapshot](progression_snapshot#epicgames_progressionsnapshot_deletesnapshot)
+* [EpicGames_ProgressionSnapshot_SubmitSnapshot](progression_snapshot#epicgames_progressionsnapshot_submitsnapshot)
+* [EpicGames_Sanctions_QueryActivePlayerSanctions](sanctions#epicgames_sanctions_queryactiveplayersanctions)
+* [EpicGames_Stats_IngestStat](stats#epicgames_stats_ingeststat)
+* [EpicGames_Stats_QueryStats](stats#epicgames_stats_querystats)
+* [EpicGames_TitleStorage_DeleteCache](title_storage#epicgames_titlestorage_deletecache)
+* [EpicGames_TitleStorage_QueryFile](title_storage#epicgames_titlestorage_queryfile)
+* [EpicGames_TitleStorage_QueryFileList](title_storage#epicgames_titlestorage_queryfilelist)
+* [EpicGames_TitleStorage_ReadFile](title_storage#epicgames_titlestorage_readfile)
+* [EpicGames_TitleStorageFileTransferRequest_CancelRequest](title_storage#epicgames_titlestoragefiletransferrequest_cancelrequest)
+* [EpicGames_UserInfo_QueryUserInfo](user_info#epicgames_userinfo_queryuserinfo)
+* [EpicGames_UserInfo_QueryUserInfoByDisplayName](user_info#epicgames_userinfo_queryuserinfobydisplayname)
+* [EpicGames_UserInfo_QueryUserInfoByExternalAccount](user_info#epicgames_userinfo_queryuserinfobyexternalaccount)
+* [EpicGames_UI_HideFriends](user_interface#epicgames_ui_hidefriends)
+* [EpicGames_UI_ShowFriends](user_interface#epicgames_ui_showfriends)
+
+These constants are referenced by the following structs:
+
+* [PlayerAchievement](achievements#playerachievement)
+* [AchievementDefinition](achievements#achievementdefinition)
+* [AuthTokenInfo](auth#authtokeninfo)
+* [IdWebTokenInfo](auth#idwebtokeninfo)
+* [ExternalAccountInfo](connect#externalaccountinfo)
+* [IdToken](connect#idtoken)
+* [EpicResult](general#epicresult)
+* [LeaderboardUserScore](leaderboards#leaderboarduserscore)
+* [LeaderboardRecord](leaderboards#leaderboardrecord)
+* [LeaderboardDefinition](leaderboards#leaderboarddefinition)
+* [ExternalUserInfo](user_info#externaluserinfo)
+* [UserInfo](user_info#userinfo)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`EpicGames_Success`|Successful result. no further error processing needed|
 |`EpicGames_NoConnection`|Failed due to no connection|
@@ -209,9 +439,113 @@
 |`EpicGames_KWS_UserGraduated`|The KWS user is no longer a minor and trying to update the parent email|
 |`EpicGames_Android_JavaVMNotStored`|EOS Android VM not stored|
 
-  <br>
-
-
-<br><br>
+<br>
 
 ---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicGames_Logging_Category
+
+**Epic Online Services Enum:** [EOS_ELogCategory](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-log-category)
+
+These constants represent the available logging categories.
+
+These constants are referenced by the following functions:
+
+* [EpicGames_Logging_SetLogLevel](general#epicgames_logging_setloglevel)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`EpicGames_LC_Core`|Low level logs unrelated to specific services|
+|`EpicGames_LC_Auth`|Logs related to the Auth service|
+|`EpicGames_LC_Friends`|Logs related to the Friends service|
+|`EpicGames_LC_Presence`|Logs related to the Presence service|
+|`EpicGames_LC_UserInfo`|Logs related to the UserInfo service|
+|`EpicGames_LC_HttpSerialization`|Logs related to HTTP serialization|
+|`EpicGames_LC_Ecom`|Logs related to the Ecommerce service|
+|`EpicGames_LC_P2P`|Logs related to the P2P service|
+|`EpicGames_LC_Sessions`|Logs related to the Sessions service|
+|`EpicGames_LC_RateLimiter`|Logs related to rate limiting|
+|`EpicGames_LC_PlayerDataStorage`|Logs related to the PlayerDataStorage service|
+|`EpicGames_LC_Analytics`|Logs related to sdk analytics|
+|`EpicGames_LC_Messaging`|Logs related to the messaging service|
+|`EpicGames_LC_Connect`|Logs related to the Connect service|
+|`EpicGames_LC_Overlay`|Logs related to the Overlay|
+|`EpicGames_LC_Achievements`|Logs related to the Achievements service|
+|`EpicGames_LC_Stats`|Logs related to the Stats service|
+|`EpicGames_LC_UI`|Logs related to the UI service|
+|`EpicGames_LC_Lobby`|Logs related to the lobby service|
+|`EpicGames_LC_Leaderboards`|Logs related to the Leaderboards service|
+|`EpicGames_LC_Keychain`|Logs related to an internal Keychain feature that the authentication interfaces use|
+|`EpicGames_LC_IdentityProvider`|Logs related to external identity providers|
+|`EpicGames_LC_TitleStorage`|Logs related to Title Storage|
+|`EpicGames_LC_Mods`|Logs related to the Mods service|
+|`EpicGames_LC_AntiCheat`|Logs related to the Anti-Cheat service|
+|`EpicGames_LC_Reports`|Logs related to reports client|
+|`EpicGames_LC_Sanctions`|Logs related to the Sanctions service|
+|`EpicGames_LC_ProgressionSnapshots`|Logs related to the Progression Snapshot service|
+|`EpicGames_LC_KWS`|Logs related to the Kids Web Services integration|
+|`EpicGames_LC_RTC`|Logs related to the RTC API|
+|`EpicGames_LC_RTCAdmin`|Logs related to the RTC Admin API|
+|`EpicGames_LC_Inventory`|Logs related to the Inventory service|
+|`EpicGames_LC_ReceiptValidator`|Logs related to the Receipt Validator API|
+|`EpicGames_LC_CustomInvites`|Logs related to the Custom Invites API|
+|`EpicGames_LC_ALL_CATEGORIES`|Not a real log category. Used by [EpicGames_Logging_SetLogLevel](general#epicgames_logging_setloglevel) to set the log level for all categories at the same time|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicGames_Logging_Level
+
+**Epic Online Services Enum:** [EOS_ELogLevel](https://dev.epicgames.com/docs/api-ref/enums/eos-e-log-level)
+
+These constants represent the available logging levels. When a log message is output, it has an associated log level. Messages will only be sent to the callback function if the message is associated log level is less than or equal to the configured log level for that category.
+
+These constants are referenced by the following functions:
+
+* [EpicGames_Logging_SetLogLevel](general#epicgames_logging_setloglevel)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`EpicGames_LOG_Off`||
+|`EpicGames_LOG_Fatal`||
+|`EpicGames_LOG_Error`||
+|`EpicGames_LOG_Warning`||
+|`EpicGames_LOG_Info`||
+|`EpicGames_LOG_Verbose`||
+|`EpicGames_LOG_VeryVerbose`||
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicResult
+
+A struct containing a result's status code and its representation in text.
+
+This struct is referenced by the following functions:
+
+* [EpicGames_Shutdown](general#epicgames_shutdown)
+* [EpicGames_Metrics_BeginPlayerSession](metrics#epicgames_metrics_beginplayersession)
+* [EpicGames_Metrics_EndPlayerSession](metrics#epicgames_metrics_endplayersession)
+* [EpicGames_ProgressionSnapshot_EndSnapshot](progression_snapshot#epicgames_progressionsnapshot_endsnapshot)
+* [EpicGames_UI_SetDisplayPreference](user_interface#epicgames_ui_setdisplaypreference)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code.|
+
+<br>
