@@ -726,7 +726,7 @@ This struct is referenced by the following functions:
 
 # PlayerStatInfo
 
-**Epic Online Services Struct:** (EOS_Achievements_StatThresholds)[https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-achievements-stat-thresholds]
+**Epic Online Services Struct:** [EOS_Achievements_StatThresholds](https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-achievements-stat-thresholds)
 
 This struct contains information about a collection of stat threshold data.
 
