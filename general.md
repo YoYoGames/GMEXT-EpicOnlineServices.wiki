@@ -48,6 +48,10 @@ This function gets the version of the EOSSDK binary.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -91,6 +95,10 @@ This function sets the logging level for the specified logging category.
 |----|----|----|
 |category|[EpicGames_Logging_Category](general#epicgames_logging_category)|The specific log category to configure. Use `EpicGames_LC_ALL_CATEGORIES` to configure all categories simultaneously to the same log level. Check the constants under [EpicGames_Logging_Category](general#epicgames_logging_category).|
 |logLevel|[EpicGames_Logging_Level](general#epicgames_logging_level)|the log level to use for the log category. Check the constants under [EpicGames_Logging_Level](general#epicgames_logging_level).|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -138,6 +146,10 @@ Calling anything after [EpicGames_Shutdown](general#epicgames_shutdown) will res
 > ```gml
 > EpicGames_Shutdown()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 

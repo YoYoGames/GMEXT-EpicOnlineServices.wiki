@@ -47,6 +47,10 @@ The function returns one of 3 possible results:
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -92,6 +96,10 @@ This function returns the active country code. This will only return the value s
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -130,6 +138,10 @@ This function gets the active locale code that the SDK will send to services whi
 |Argument|Type|Description|
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the local code of|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -174,6 +186,10 @@ This function gets the override country code that the SDK will send to services 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -208,6 +224,10 @@ This function gets the override locale code that the SDK will send to services w
 > ```gml
 > EpicGames_Platform_GetOverrideLocaleCode()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -246,6 +266,10 @@ Undefined behaviour will result in calling it more than once.
 > ```gml
 > EpicGames_Platform_Release()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -293,6 +317,10 @@ This function sets the override country code that the SDK will send to services 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -334,6 +362,10 @@ This function sets the override locale code that the SDK will send to services w
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -372,6 +404,10 @@ This function notifies the platform instance to do work. This function must be c
 > ```gml
 > EpicGames_Platform_Tick()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 

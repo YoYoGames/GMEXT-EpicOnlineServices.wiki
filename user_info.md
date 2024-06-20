@@ -64,6 +64,10 @@ This function fetches an external user info for a given external account ID.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [ExternalUserInfo](user_info#externaluserinfo)
@@ -113,6 +117,10 @@ This function fetches an external user info for a given external account type.
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
 |accountID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
 |accountType|[EpicGames_ExternalAccountType](user_info#epicgames_externalaccounttype)|Account type of the external user info to retrieve from the cache|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -168,6 +176,10 @@ This function fetches an external user info from a given index.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [ExternalUserInfo](user_info#externaluserinfo)
@@ -212,6 +224,10 @@ This function is used to immediately retrieve a copy of user information based o
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
 |accountID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -262,6 +278,10 @@ This function fetches the number of external user information that are cached lo
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
 |accountID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -316,6 +336,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
 |accountID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -397,6 +421,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -475,6 +503,10 @@ This function operates asynchronously, which means that it does not immediately 
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
 |ExternalAccountId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|External account ID of the user whose information is being retrieved|
 |accountType|[EpicGames_ExternalAccountType](user_info#epicgames_externalaccounttype)|Account type of the external user info to query|
+
+<br>
+
+ <br>
 
 <br>
 

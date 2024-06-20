@@ -51,6 +51,10 @@ This function copies an active player sanction.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [PlayerSanctionData](sanctions#playersanctiondata)
@@ -98,6 +102,10 @@ This function fetches the number of player sanctions that have been retrieved fo
 |Argument|Type|Description|
 |----|----|----|
 |UserID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the user whose sanction count should be returned|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -151,6 +159,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |UserID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who initiated this request. Dedicated servers should set this to null.|
 |UserID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the user whose active sanctions are to be retrieved.|
+
+<br>
+
+ <br>
 
 <br>
 

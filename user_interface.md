@@ -48,6 +48,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -110,6 +114,10 @@ This function gets the friends overlay visibility.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -147,6 +155,10 @@ This function returns the current notification location display preference.
 > ```gml
 > EpicGames_UI_GetNotificationLocationPreference()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -190,6 +202,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |accountID|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Epic Account ID of the user whose friend list is being shown.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -263,6 +279,10 @@ This function unregisters from receiving notifications when the overlay display 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -308,6 +328,10 @@ This function defines any preferences for any display settings.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [EpicResult](general#epicresult)
@@ -348,6 +372,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |arg|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The argument to be passed in|
+
+<br>
+
+ <br>
 
 <br>
 

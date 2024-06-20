@@ -53,6 +53,10 @@ This function fetches a stat from a given index.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [StatData](stats#statdata)
@@ -104,6 +108,10 @@ This function fetches a stat from cached stats by name.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [StatData](stats#statdata)
@@ -147,6 +155,10 @@ This function fetches the number of stats that are cached locally.
 |Argument|Type|Description|
 |----|----|----|
 |userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stats are being counted|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -200,6 +212,10 @@ This function operates asynchronously, which means that it does not immediately 
 |userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stat is being ingested|
 |statName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the Stat to ingest|
 |amount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Amount of the Stat to ingest|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -280,6 +296,10 @@ This function operates asynchronously, which means that it does not immediately 
 |userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stats are being retrieved|
 |startTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp for start time|
 |endTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp for end time|
+
+<br>
+
+ <br>
 
 <br>
 

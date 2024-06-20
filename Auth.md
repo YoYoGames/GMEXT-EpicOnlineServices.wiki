@@ -69,6 +69,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -137,6 +141,10 @@ This function fetches an ID token for an Epic Account ID. ID tokens are used to 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [IdWebTokenInfo](auth#idwebtokeninfo)
@@ -179,6 +187,10 @@ This function fetches a user auth token for an Epic Account ID. A user authentic
 |Argument|Type|Description|
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user being queried|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -227,6 +239,10 @@ This function deletes a previously received and locally stored persistent auth a
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -265,6 +281,10 @@ This function fetches the EpicGames login status for an Epic Account ID.
 |Argument|Type|Description|
 |----|----|----|
 |accountId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user being queried|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -322,6 +342,10 @@ This function fetches the selected account ID to the current application for a l
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -363,6 +387,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the logged in local user whose Epic Account will be linked with the local Nintendo NSA ID Account. By default set to `undefined`.|
 |scope_flags|[EpicGames_Scope_Flags](auth#epicgames_scope_flags)|Combination of the enumeration flags to specify how the account linking operation will be performed.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -448,6 +476,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -527,6 +559,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -600,6 +636,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -670,6 +710,10 @@ This function unregisters from receiving login status updates.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -715,6 +759,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local user who is being verified|
 |JsonWebToken|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID token to verify.|
+
+<br>
+
+ <br>
 
 <br>
 

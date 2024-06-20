@@ -47,6 +47,10 @@ If multiple calls happen with the same key, the last invocation wins, overwritin
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -96,6 +100,10 @@ The function will return a progression-snapshot identifier output parameter. Use
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -137,6 +145,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |userId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user to whom the key/value pair belong|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -214,6 +226,10 @@ This function cleans up and releases resources associated with the given progres
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [EpicResult](general#epicresult)
@@ -262,6 +278,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |snapshotId|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Snapshot ID received via a call to the [EpicGames_ProgressionSnapshot_BeginSnapshot](progression_snapshot#epicgames_progressionsnapshot_beginsnapshot) function.|
+
+<br>
+
+ <br>
 
 <br>
 

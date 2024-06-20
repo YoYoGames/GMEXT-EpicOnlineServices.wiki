@@ -67,6 +67,10 @@ This function fetches a leaderboard definition from the cache using an index.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [LeaderboardDefinition](leaderboards#leaderboarddefinition)
@@ -117,6 +121,10 @@ This function fetches a leaderboard definition from the cache using a leaderboar
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [LeaderboardDefinition](leaderboards#leaderboarddefinition)
@@ -163,6 +171,10 @@ This function fetches a leaderboard record from a given index.
 |Argument|Type|Description|
 |----|----|----|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the leaderboard record to retrieve from the cache|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -216,6 +228,10 @@ This function fetches a leaderboard record from a given user ID.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [LeaderboardRecord](leaderboards#leaderboardrecord)
@@ -263,6 +279,10 @@ This function fetches a leaderboard user score from a given index.
 |----|----|----|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the sorted leaderboard user score to retrieve from the cache.|
 |statName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the stat used to rank the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -317,6 +337,10 @@ This function fetches leaderboard user score from a given user ID.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [LeaderboardUserScore](leaderboards#leaderboarduserscore)
@@ -359,6 +383,10 @@ This function fetch thees number of leaderboards definitions that are cached loc
 > ```gml
 > EpicGames_Leaderboards_GetLeaderboardDefinitionCount()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -408,6 +436,10 @@ This function fetches the number of leaderboard records that are cached locally.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -451,6 +483,10 @@ This function fetches the number of leaderboard user scores that are cached loca
 > ```gml
 > EpicGames_Leaderboards_GetLeaderboardUserScoreCount()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -506,6 +542,10 @@ This function operates asynchronously, which means that it does not immediately 
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID for user who is querying definitions. Must be set when using a client policy that requires a valid logged in user. Not used for Dedicated Server where no user is available.|
 |startTime|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An optional POSIX timestamp for the leaderboard's start time, or `undefined`.|
 |endTime|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An optional POSIX timestamp for the leaderboard's end time, or `undefined`.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -584,6 +624,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the leaderboard whose information you want to retrieve|
 |LeaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID for user who is querying ranks. Must be set when using a client policy that requires a valid logged in user. Not used for Dedicated Server where no user is available|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -666,6 +710,10 @@ This function operates asynchronously, which means that it does not immediately 
 |aggregation|[EpicGames_LeaderboardAggregation](leaderboards#epicgames_leaderboardaggregation)|Aggregation used to sort the cached user scores.|
 |startTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An optional POSIX timestamp, or `undefined`; results will only include scores made after this time|
 |endTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An optional POSIX timestamp, or `undefined`; results will only include scores made before this time|
+
+<br>
+
+ <br>
 
 <br>
 

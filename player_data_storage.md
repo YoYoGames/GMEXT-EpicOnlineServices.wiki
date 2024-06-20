@@ -61,6 +61,10 @@ This function gets the cached copy of a file's metadata by index. The metadata w
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [PlayerFileMetadata](player_data_storage#playerfilemetadata)
@@ -112,6 +116,10 @@ This function creates the cached copy of a file's metadata by filename. The meta
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [PlayerFileMetadata](player_data_storage#playerfilemetadata)
@@ -160,6 +168,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is deleting his cache|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -233,6 +245,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who authorizes deletion of the file; must be the file's owner|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to delete|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -310,6 +326,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -384,6 +404,10 @@ This function gets the count of files we have previously queried information for
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -435,6 +459,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting file metadata|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file being queried|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -515,6 +543,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -586,6 +618,10 @@ This function operates asynchronously, which means that it does not immediately 
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is reading the requested file|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file name to read; this file must already exist|
 |path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|local path where to save the file|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -663,6 +699,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -732,6 +772,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Filename contained in the process to cancel|
+
+<br>
+
+ <br>
 
 <br>
 

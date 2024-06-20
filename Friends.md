@@ -54,6 +54,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -119,6 +123,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > EpicGames_Friends_AddNotifyFriendsUpdate()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -198,6 +206,10 @@ This function retrieves the Epic Account ID of an entry from the friends list th
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -247,6 +259,10 @@ This function retrieves the number of friends on the friends list.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -290,6 +306,10 @@ This function retrieves the friendship status between the local user and another
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged in user|
 |accountID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user whose friendship status with the local user is being queried|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -344,6 +364,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user whose friends list you want to retrieve|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -420,6 +444,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -490,6 +518,10 @@ This function stop listening for friends changes on a previously bound handler.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -535,6 +567,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user who is sending the friends list invitation|
 |accountID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user who is receiving the friends list invitation|
+
+<br>
+
+ <br>
 
 <br>
 

@@ -51,6 +51,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -113,6 +117,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > EpicGames_Connect_AddNotifyLoginStatusChanged()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -185,6 +193,10 @@ This function fetches an ID token for a Product User ID.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [IdToken](connect#idtoken)
@@ -230,6 +242,10 @@ This function fetches information about a Product User, using the external accou
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [ExternalAccountInfo](connect#externalaccountinfo)
@@ -270,6 +286,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > EpicGames_Connect_CreateUser()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -344,6 +364,10 @@ This function fetches the login status for a Product User ID. This Product User 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -389,6 +413,10 @@ This function operates asynchronously, which means that it does not immediately 
 |type|[EpicGames_External_Credential_Type](auth#epicgames_external_credential_type)|Type of external login; identifies the authentication method to use.|
 |access_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|External token associated with the user logging in.|
 |display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's display name on the identity provider systems.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -463,6 +491,10 @@ This function unregisters from receiving expiration notifications.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -505,6 +537,10 @@ This function unregisters from receiving user login status updates.
 |Argument|Type|Description|
 |----|----|----|
 |Id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle representing the registered callback (returned by [EpicGames_Connect_AddNotifyLoginStatusChanged](connect#epicgames_connect_addnotifyloginstatuschanged))|
+
+<br>
+
+ <br>
 
 <br>
 

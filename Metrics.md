@@ -51,6 +51,10 @@ This function logs the start of a new game session for a local player. The game 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [EpicResult](general#epicresult)
@@ -101,6 +105,10 @@ This function logs the end of a game session for a local player. Call once when 
 |----|----|----|
 |accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Set this field when `AccountIdType` is set to `EpicGames_MAIT_Epic`|
 |AccountIdType|[EpicGames_Metrics_Account_Id_Type](metrics#epicgames_metrics_account_id_type)|The Account ID type that is set in the union|
+
+<br>
+
+ <br>
 
 <br>
 

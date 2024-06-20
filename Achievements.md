@@ -54,6 +54,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -128,6 +132,10 @@ This function fetches an [AchievementDefinition](achievements#achievementdefinit
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [AchievementDefinition](achievements#achievementdefinition)
@@ -174,6 +182,10 @@ This function fetches an [AchievementDefinition](achievements#achievementdefinit
 |Argument|Type|Description|
 |----|----|----|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the achievement definition to retrieve from the cache|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -231,6 +243,10 @@ This function fetches a player achievement from a given achievement ID.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [PlayerAchievement](achievements#playerachievement)
@@ -282,6 +298,10 @@ This function fetches a player achievement from a given index.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [PlayerAchievement](achievements#playerachievement)
@@ -327,6 +347,10 @@ This function fetches the number of achievement definitions that are cached loca
 > ```gml
 > EpicGames_Achievements_GetAchievementDefinitionCount()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -382,6 +406,10 @@ This function fetches the number of player achievements that are cached locally.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -434,6 +462,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |userId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID for user who is querying definitions.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -516,6 +548,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -588,6 +624,10 @@ This function unregisters from receiving achievement unlocked notifications, sho
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -633,6 +673,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose achievements we want to unlock.|
 |AchievementID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Achievement ID to unlock.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -726,7 +770,7 @@ This struct is referenced by the following functions:
 
 # PlayerStatInfo
 
-**Epic Online Services Struct:** [EOS_Achievements_StatThresholds](https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-achievements-stat-thresholds)
+**Epic Online Services Struct:** (EOS_Achievements_StatThresholds)[https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-achievements-stat-thresholds]
 
 This struct contains information about a collection of stat threshold data.
 

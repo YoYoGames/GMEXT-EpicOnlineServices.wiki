@@ -56,6 +56,10 @@ This function gets the cached copy of a file's metadata by index. The metadata w
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [TitleFileMetadata](title_storage#titlefilemetadata)
@@ -107,6 +111,10 @@ This function creates a cached copy of a file's metadata by filename. The metada
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [TitleFileMetadata](title_storage#titlefilemetadata)
@@ -155,6 +163,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is deleting his cache (optional)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -232,6 +244,10 @@ This function gets the count of files we have previously queried information for
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -280,6 +296,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user requesting file metadata|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The requested file's name|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -362,6 +382,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -436,6 +460,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -505,6 +533,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Filename contained in the process to cancel|
+
+<br>
+
+ <br>
 
 <br>
 
