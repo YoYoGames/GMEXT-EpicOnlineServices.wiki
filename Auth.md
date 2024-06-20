@@ -10,7 +10,7 @@ The Auth Interface lets players (users) log into their Epic Account from your ga
 
 The following guides are available:
 
-* [Logging In](Logging_In)
+* [Logging In](logging_in)
 
 ## Functions
 
@@ -472,7 +472,7 @@ This function operates asynchronously, which means that it does not immediately 
 |scope_flags|[EpicGames_Scope_Flags](auth#epicgames_scope_flags)|Auth scope flags are permissions to request from the user while they are logging in. This is a bitwise-or union (pipe symbol `|`) of [EpicGames_Scope_Flags](auth#epicgames_scope_flags)). These must correspond exactly to the ones you set in the [Developer Portal](https://dev.epicgames.com/docs/dev-portal)|
 |id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the user logging in, based on [EpicGames_Login_Credential_Type](auth#epicgames_login_credential_type)|
 |token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Credentials or token related to the user logging in|
-|external_type|[EpicGames_External_Credential_Type](auth#epicgames_external_credential_type)|Type of external login. Needed to identify the external auth method to use. Used when login type is set to `EpicGames_LCT_ExternalAuth`, ignored otherwise (see the External Login Flow Guide on the [Logging In](Logging_In) page for more details). Note that you must still pass a value for this parameter when not using an external auth method.|
+|external_type|[EpicGames_External_Credential_Type](auth#epicgames_external_credential_type)|Type of external login. Needed to identify the external auth method to use. Used when login type is set to `EpicGames_LCT_ExternalAuth`, ignored otherwise (see the External Login Flow Guide on the [Logging In](logging_in) page for more details). Note that you must still pass a value for this parameter when not using an external auth method.|
 
 <br>
 
@@ -907,7 +907,7 @@ These constants are referenced by the following functions:
 |`EpicGames_LCT_Developer`|Login with named credentials hosted by the EOS SDK Developer Authentication Tool.|
 |`EpicGames_LCT_RefreshToken`|Refresh token that was retrieved from a previous call to [EpicGames_Auth_Login](auth#epicgames_auth_login) API in another local process context. Mainly used in conjunction with custom launcher applications. in-between that requires authenticating the user before eventually starting the actual game client application. In such scenario, an intermediate launcher will log in the user by consuming the exchange code it received from the Epic Games Launcher. To allow the game client to also authenticate the user, it can copy the refresh token using the [EpicGames_Auth_CopyUserAuthToken](auth#epicgames_auth_copyuserauthtoken) API and pass it via launch parameters to the started game client. The game client can then use the refresh token to log in the user.|
 |`EpicGames_LCT_AccountPortal`|Desktop and Mobile only. Initiate a login through the Epic account portal. for example when starting the application through a proprietary ecosystem launcher or otherwise.|
-|`EpicGames_LCT_ExternalAuth`|Login using external account provider credentials, such as Steam, PlayStation(TM)Network, Xbox Live, or Nintendo. This is the intended login method on Console. On Desktop and Mobile, used when launched through any of the commonly supported platform clients (see the External Login Flow Guide on the  [Logging In](Logging_In) page for more details)|
+|`EpicGames_LCT_ExternalAuth`|Login using external account provider credentials, such as Steam, PlayStation(TM)Network, Xbox Live, or Nintendo. This is the intended login method on Console. On Desktop and Mobile, used when launched through any of the commonly supported platform clients (see the External Login Flow Guide on the  [Logging In](logging_in) page for more details)|
 
 <br>
 

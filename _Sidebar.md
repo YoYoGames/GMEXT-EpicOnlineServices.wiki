@@ -1,8 +1,8 @@
-* ### [Epic Online Services](Home)
+* ### [Epic Online Services](home)
 * ### Guides
-  * ### [Setup Guide](Setup)
-  * ### [Logging In](Logging_In)
-* ### [Modules](#)
+  * ### [Setup Guide](setup)
+  * ### [Logging In](logging_in)
+* ### Modules
   * ### [Achievements](achievements)
   * ### [Auth](auth)
   * ### [Connect](connect)

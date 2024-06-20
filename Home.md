@@ -11,8 +11,8 @@ See the [official page](https://dev.epicgames.com/docs/services/en-US/index.html
 
 Follow these guides to get yourself going on everything you need for your new game:
 
-* [Setup Guide](Setup)
-* [Logging In](Logging_In)
+* [Setup Guide](setup)
+* [Logging In](logging_in)
 
 ## Modules
 
