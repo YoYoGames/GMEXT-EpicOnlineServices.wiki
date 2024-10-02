@@ -6,6 +6,7 @@
   * ### [Achievements](achievements)
   * ### [Auth](auth)
   * ### [Connect](connect)
+  * ### [Ecom](ecom)
   * ### [Friends](friends)
   * ### [Leaderboards](leaderboards)
   * ### [Metrics](metrics)

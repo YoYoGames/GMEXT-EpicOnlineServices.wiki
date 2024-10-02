@@ -21,6 +21,7 @@ This extension API presents a variety of modules that can be used to push your g
 * [Achievements](achievements)
 * [Auth](auth)
 * [Connect](connect)
+* [Ecom](ecom)
 * [Friends](friends)
 * [Leaderboards](leaderboards)
 * [Metrics](metrics)
