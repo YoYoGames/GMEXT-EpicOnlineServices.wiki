@@ -12,17 +12,24 @@ The Player Data Storage Interface supports any file format; typical use cases wo
 
 These functions are provided for handling player data storage:
 
-* [EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex](player_data_storage#epicgames_playerdatastorage_copyfilemetadataatindex)
-* [EpicGames_PlayerDataStorage_CopyFileMetadataByFilename](player_data_storage#epicgames_playerdatastorage_copyfilemetadatabyfilename)
-* [EpicGames_PlayerDataStorage_DeleteCache](player_data_storage#epicgames_playerdatastorage_deletecache)
-* [EpicGames_PlayerDataStorage_DeleteFile](player_data_storage#epicgames_playerdatastorage_deletefile)
-* [EpicGames_PlayerDataStorage_DuplicateFile](player_data_storage#epicgames_playerdatastorage_duplicatefile)
-* [EpicGames_PlayerDataStorage_GetFileMetadataCount](player_data_storage#epicgames_playerdatastorage_getfilemetadatacount)
-* [EpicGames_PlayerDataStorage_QueryFile](player_data_storage#epicgames_playerdatastorage_queryfile)
-* [EpicGames_PlayerDataStorage_QueryFileList](player_data_storage#epicgames_playerdatastorage_queryfilelist)
-* [EpicGames_PlayerDataStorage_ReadFile](player_data_storage#epicgames_playerdatastorage_readfile)
-* [EpicGames_PlayerDataStorage_WriteFile](player_data_storage#epicgames_playerdatastorage_writefile)
-* [EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest](player_data_storage#epicgames_playerdatastoragefiletransferrequest_cancelrequest)
+* [eos_player_data_storage_copy_file_metadata_at_index](player_data_storage#eos_player_data_storage_copy_file_metadata_at_index)
+* [eos_player_data_storage_copy_file_metadata_by_filename](player_data_storage#eos_player_data_storage_copy_file_metadata_by_filename)
+* [eos_player_data_storage_delete_cache](player_data_storage#eos_player_data_storage_delete_cache)
+* [eos_player_data_storage_delete_file](player_data_storage#eos_player_data_storage_delete_file)
+* [eos_player_data_storage_duplicate_file](player_data_storage#eos_player_data_storage_duplicate_file)
+* [eos_player_data_storage_get_file_metadata_count](player_data_storage#eos_player_data_storage_get_file_metadata_count)
+* [eos_player_data_storage_query_file](player_data_storage#eos_player_data_storage_query_file)
+* [eos_player_data_storage_query_file_list](player_data_storage#eos_player_data_storage_query_file_list)
+* [eos_player_data_storage_read_file](player_data_storage#eos_player_data_storage_read_file)
+* [eos_player_data_storage_write_file](player_data_storage#eos_player_data_storage_write_file)
+* [eos_player_data_storage_file_transfer_request_cancel_request](player_data_storage#eos_player_data_storage_file_transfer_request_cancel_request)
+
+## Constants
+
+These are the constants used with player data storage:
+
+* [EOS_PLAYER_DATA_STORAGE_READ_RESULT](player_data_storage#eos_player_data_storage_read_result)
+* [EOS_PLAYER_DATA_STORAGE_WRITE_RESULT](player_data_storage#eos_player_data_storage_write_result)
 
 ## Structs
 
@@ -36,27 +43,27 @@ These are the structures used by this API:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex
+# eos_player_data_storage_copy_file_metadata_at_index
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_CopyFileMetadataAtIndex](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_CopyFileMetadataAtIndex/index.html)
 
-This function gets the cached copy of a file's metadata by index. The metadata will be for the last retrieved or successfully saved version, and will not include any local changes that have not been committed by calling [EpicGames_PlayerDataStorage_WriteFile](player_data_storage#epicgames_playerdatastorage_writefile).
+This function gets the cached copy of a file's metadata by index. The metadata will be for the last retrieved or successfully saved version, and will not include any local changes that have not been committed by calling [eos_player_data_storage_write_file](player_data_storage#eos_player_data_storage_write_file).
 
 > [!NOTE]
 >
->  Requires a previous call to [EpicGames_PlayerDataStorage_QueryFileList](player_data_storage#epicgames_playerdatastorage_queryfilelist) to store values in cache.
+>  Requires a previous call to [eos_player_data_storage_query_file_list](player_data_storage#eos_player_data_storage_query_file_list) to store values in cache.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex(userID, index)
+> eos_player_data_storage_copy_file_metadata_at_index(user_id, index)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index to get metadata for|
 
 <br>
@@ -74,11 +81,11 @@ This function gets the cached copy of a file's metadata by index. The metadata w
 **Example:**
 
 ```gml
-var _count = EpicGames_PlayerDataStorage_GetFileMetadataCount(userID);
+var _count = eos_player_data_storage_get_file_metadata_count(user_id);
 for(var i = 0 ; i < _count; i++)
 {
-    var _struct = EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex(userID, i);
-    Filename = _struct.Filename;
+    var _struct = eos_player_data_storage_copy_file_metadata_at_index(user_id, i);
+    var _filename = _struct.filename;
 }
 ```
 The above code shows an example of how the function should be used. The player file metadata is returned providing an index.
@@ -91,7 +98,7 @@ The above code shows an example of how the function should be used. The player f
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_CopyFileMetadataByFilename
+# eos_player_data_storage_copy_file_metadata_by_filename
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_CopyFileMetadataByFilename](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_CopyFileMetadataByFilename/index.html)
 
@@ -99,19 +106,19 @@ This function creates the cached copy of a file's metadata by filename. The meta
 
 > [!NOTE]
 >
->  Requires a previous call to [EpicGames_PlayerDataStorage_QueryFileList](player_data_storage#epicgames_playerdatastorage_queryfilelist) to store values in cache.
+>  Requires a previous call to [eos_player_data_storage_query_file_list](player_data_storage#eos_player_data_storage_query_file_list) to store values in cache.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_CopyFileMetadataByFilename(userID, filename)
+> eos_player_data_storage_copy_file_metadata_by_filename(user_id, filename)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file's name to get metadata for|
 
 <br>
@@ -129,10 +136,10 @@ This function creates the cached copy of a file's metadata by filename. The meta
 **Example:**
 
 ```gml
-var _struct = EpicGames_PlayerDataStorage_CopyFileMetadataByFilename(userID, filename);
-if(_struct.status == EpicGames_Success)
+var _struct = eos_player_data_storage_copy_file_metadata_by_filename(user_id, filename);
+if(_struct.status == EOS_RESULT.SUCCESS)
 {
-    var _filename = _struct.Filename;
+    var _filename = _struct.filename;
 }
 ```
 The above code shows an example of how the function should be used. The player file metadata is returned for a provided filename.
@@ -145,7 +152,7 @@ The above code shows an example of how the function should be used. The player f
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_DeleteCache
+# eos_player_data_storage_delete_cache
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_DeleteCache](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_DeleteCache/index.html)
 
@@ -162,12 +169,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_DeleteCache(userID)
+> eos_player_data_storage_delete_cache(user_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is deleting his cache|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is deleting his cache|
 
 <br>
 
@@ -187,8 +194,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_DeleteCache"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_delete_cache"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
 
@@ -197,21 +204,21 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_DeleteCache(userID);
+identifier = eos_player_data_storage_delete_cache(user_id);
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_DeleteCache")
+if (async_load[? "type"] == "eos_player_data_storage_delete_cache")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -225,7 +232,7 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_DeleteFile
+# eos_player_data_storage_delete_file
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_DeleteFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_DeleteFile/index.html)
 
@@ -238,12 +245,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_DeleteFile(userID, filename)
+> eos_player_data_storage_delete_file(user_id, filename)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who authorizes deletion of the file; must be the file's owner|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who authorizes deletion of the file; must be the file's owner|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to delete|
 
 <br>
@@ -264,8 +271,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_DeleteFile"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_delete_file"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
 
@@ -274,21 +281,21 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_DeleteFile(userID, "MyFilename.txt");
+identifier = eos_player_data_storage_delete_file(user_id, "MyFilename.txt");
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_DeleteFile")
+if (async_load[? "type"] == "eos_player_data_storage_delete_file")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -302,11 +309,11 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_DuplicateFile
+# eos_player_data_storage_duplicate_file
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_DuplicateFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_DuplicateFile/index.html)
 
-This function copies the data of an existing file to a new filename. This action happens entirely on the server and will not upload the contents of the source destination file from the host. This function paired with a subsequent [EpicGames_PlayerDataStorage_DeleteFile](player_data_storage#epicgames_playerdatastorage_deletefile) can be used to rename a file. If successful, the destination file's metadata will be updated in our local cache.
+This function copies the data of an existing file to a new filename. This action happens entirely on the server and will not upload the contents of the source destination file from the host. This function paired with a subsequent [eos_player_data_storage_delete_file](player_data_storage#eos_player_data_storage_delete_file) can be used to rename a file. If successful, the destination file's metadata will be updated in our local cache.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -315,12 +322,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_DuplicateFile(userID, source, destination)
+> eos_player_data_storage_duplicate_file(user_id, source, destination)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who authorized the duplication of the requested file; must be the original file's owner|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who authorized the duplication of the requested file; must be the original file's owner|
 |source|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the existing file to duplicate|
 |destination|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the new file|
 
@@ -342,31 +349,31 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_DuplicateFile"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_duplicate_file"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
+|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
 <br>
 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_DuplicateFile(userID,"myNiceFile.dat", "myNiceFile2.dat");
+identifier = eos_player_data_storage_duplicate_file(user_id,"myNiceFile.dat", "myNiceFile2.dat");
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_DuplicateFile")
+if (async_load[? "type"] == "eos_player_data_storage_duplicate_file")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -380,7 +387,7 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_GetFileMetadataCount
+# eos_player_data_storage_get_file_metadata_count
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_GetFileMetadataCount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_GetFileMetadataCount/index.html)
 
@@ -388,19 +395,19 @@ This function gets the count of files we have previously queried information for
 
 > [!NOTE]
 >
->  Requires a previous call to [EpicGames_PlayerDataStorage_QueryFileList](player_data_storage#epicgames_playerdatastorage_queryfilelist) to store values in cache.
+>  Requires a previous call to [eos_player_data_storage_query_file_list](player_data_storage#eos_player_data_storage_query_file_list) to store values in cache.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_GetFileMetadataCount(userID)
+> eos_player_data_storage_get_file_metadata_count(user_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata|
 
 <br>
 
@@ -417,14 +424,14 @@ This function gets the count of files we have previously queried information for
 **Example:**
 
 ```gml
-var _count = EpicGames_PlayerDataStorage_GetFileMetadataCount(userID);
+var _count = eos_player_data_storage_get_file_metadata_count(user_id);
 for (var i = 0 ; i < _count; i ++)
 {
-    var _struct = EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex(userID, i);
-    Filename = _struct.Filename;
+    var _struct = eos_player_data_storage_copy_file_metadata_at_index(user_id, i);
+    var _filename = _struct.filename;
 }
 ```
-The above code shows an example of how the function should be used. After a successful call to [EpicGames_PlayerDataStorage_QueryFileList](player_data_storage#epicgames_playerdatastorage_queryfilelist), the function [EpicGames_PlayerDataStorage_GetFileMetadataCount](player_data_storage#epicgames_playerdatastorage_getfilemetadatacount) will return the number of entries in the query array which can then be accessed using the [EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex](player_data_storage#epicgames_playerdatastorage_copyfilemetadataatindex) function.
+The above code shows an example of how the function should be used. After a successful call to [eos_player_data_storage_query_file_list](player_data_storage#eos_player_data_storage_query_file_list), the function [eos_player_data_storage_get_file_metadata_count](player_data_storage#eos_player_data_storage_get_file_metadata_count) will return the number of entries in the query array which can then be accessed using the [eos_player_data_storage_copy_file_metadata_at_index](player_data_storage#eos_player_data_storage_copy_file_metadata_at_index) function.
 
 <br>
 
@@ -434,7 +441,7 @@ The above code shows an example of how the function should be used. After a succ
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_QueryFile
+# eos_player_data_storage_query_file
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_QueryFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_QueryFile/index.html)
 
@@ -442,8 +449,8 @@ This function queries a specific file's metadata, such as file names, size, and 
 
 Once a file has been queried, its metadata will be available by the one of the following functions:
 
-* [EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex](player_data_storage#epicgames_playerdatastorage_copyfilemetadataatindex)
-* [EpicGames_PlayerDataStorage_CopyFileMetadataByFilename](player_data_storage#epicgames_playerdatastorage_copyfilemetadatabyfilename)
+* [eos_player_data_storage_copy_file_metadata_at_index](player_data_storage#eos_player_data_storage_copy_file_metadata_at_index)
+* [eos_player_data_storage_copy_file_metadata_by_filename](player_data_storage#eos_player_data_storage_copy_file_metadata_by_filename)
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -452,12 +459,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_QueryFile(userID, filename)
+> eos_player_data_storage_query_file(user_id, filename)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting file metadata|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting file metadata|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file being queried|
 
 <br>
@@ -478,8 +485,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_QueryFile"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_query_file"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
 
@@ -488,15 +495,15 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_QueryFile(userID, "myFile.txt");
+identifier = eos_player_data_storage_query_file(user_id, "myFile.txt");
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_QueryFile")
+if (async_load[? "type"] == "eos_player_data_storage_query_file")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
@@ -516,16 +523,16 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_QueryFileList
+# eos_player_data_storage_query_file_list
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_QueryFileList](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_QueryFileList/index.html)
 
 This function queries the file metadata, such as file names, size, and a MD5 hash of the data, for all files owned by this user for this application. This is not required before a file may be opened, saved, copied, or deleted.
-Once the callback has been fired with a successful [EpicGames_Result](general#epicgames_result), it is possible to call one of the following functions:
+Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call one of the following functions:
 
-* [EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex](player_data_storage#epicgames_playerdatastorage_copyfilemetadataatindex)
-* [EpicGames_PlayerDataStorage_CopyFileMetadataByFilename](player_data_storage#epicgames_playerdatastorage_copyfilemetadatabyfilename)
-* [EpicGames_PlayerDataStorage_GetFileMetadataCount](player_data_storage#epicgames_playerdatastorage_getfilemetadatacount)
+* [eos_player_data_storage_copy_file_metadata_at_index](player_data_storage#eos_player_data_storage_copy_file_metadata_at_index)
+* [eos_player_data_storage_copy_file_metadata_by_filename](player_data_storage#eos_player_data_storage_copy_file_metadata_by_filename)
+* [eos_player_data_storage_get_file_metadata_count](player_data_storage#eos_player_data_storage_get_file_metadata_count)
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -534,12 +541,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_QueryFileList(userID)
+> eos_player_data_storage_query_file_list(user_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who requested file metadata|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who requested file metadata|
 
 <br>
 
@@ -559,25 +566,25 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_QueryFileList"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_query_file_list"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
+|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
 <br>
 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_QueryFileList(userID);
+identifier = eos_player_data_storage_query_file_list(user_id);
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_QueryFileList")
+if (async_load[? "type"] == "eos_player_data_storage_query_file_list")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
@@ -597,7 +604,7 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_ReadFile
+# eos_player_data_storage_read_file
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_ReadFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_ReadFile/index.html)
 
@@ -610,12 +617,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_ReadFile(userID, filename, path)
+> eos_player_data_storage_read_file(user_id, filename, path)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is reading the requested file|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is reading the requested file|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file name to read; this file must already exist|
 |path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|local path where to save the file|
 
@@ -637,31 +644,31 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_ReadFile"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_read_file"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
+|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
 <br>
 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_ReadFile(userID, "MyFavPic.png", "path/to/save/MyFavPic.png");
+identifier = eos_player_data_storage_read_file(user_id, "MyFavPic.png", "path/to/save/MyFavPic.png");
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_ReadFile")
+if (async_load[? "type"] == "eos_player_data_storage_read_file")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -675,7 +682,7 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorage_WriteFile
+# eos_player_data_storage_write_file
 
 **Epic Online Services Function:** [EOS_PlayerDataStorage_WriteFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorage_WriteFile/index.html)
 
@@ -688,12 +695,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorage_WriteFile(userID, filename, path)
+> eos_player_data_storage_write_file(user_id, filename, path)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is writing the requested file to the cloud|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is writing the requested file to the cloud|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to write; if this file already exists, the contents will be replaced if the write request completes successfully.|
 |path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Local path of the file to upload|
 
@@ -715,31 +722,31 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorage_WriteFile"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_write_file"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
+|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
 <br>
 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorage_WriteFile(userID, "myData.dat", "/path/to/file/myData.dat");
+identifier = eos_player_data_storage_write_file(user_id, "myData.dat", "/path/to/file/myData.dat");
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorage_WriteFile")
+if (async_load[? "type"] == "eos_player_data_storage_write_file")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -753,7 +760,7 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest
+# eos_player_data_storage_file_transfer_request_cancel_request
 
 **Epic Online Services Function:** [EOS_PlayerDataStorageFileTransferRequest_CancelRequest](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/PlayerDataStorage/EOS_PlayerDataStorageFileTransferRequest_CancelRequest/index.html)
 
@@ -766,7 +773,7 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest(filename)
+> eos_player_data_storage_file_transfer_request_cancel_request(filename)
 > ```
 
 |Argument|Type|Description|
@@ -791,8 +798,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_player_data_storage_file_transfer_request_cancel_request"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
@@ -801,15 +808,15 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest("myFile.txt");
+identifier = eos_player_data_storage_file_transfer_request_cancel_request("myFile.txt");
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_PlayerDataStorageFileTransferRequest_CancelRequest")
+if (async_load[? "type"] == "eos_player_data_storage_file_transfer_request_cancel_request")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
@@ -829,23 +836,62 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# EOS_PLAYER_DATA_STORAGE_READ_RESULT
+
+This enum holds the return results for EOS_PlayerDataStorage_OnReadFileDataCallback callbacks to return.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`CONTINUE_READING`|Signifies the data was read successfully, and we should continue to the next chunk if possible|
+|`FAIL_REQUEST`|Signifies there was a failure reading the data, and the request should end|
+|`CANCEL_REQUEST`|Signifies the request should be canceled, but not due to an error|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EOS_PLAYER_DATA_STORAGE_WRITE_RESULT
+
+This enum holds the return results for EOS_PlayerDataStorage_OnWriteFileDataCallback callbacks to return.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`CONTINUE_WRITING`|Signifies the data was written successfully, and we should write the data the file|
+|`COMPLETE_REQUEST`|Signifies all data has now been written successfully, and we should upload the data to the cloud|
+|`FAIL_REQUEST`|Signifies there was a failure writing the data, and the request should end|
+|`CANCEL_REQUEST`|Signifies the request should be canceled, but not due to an error|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # PlayerFileMetadata
 
 The player file metadata is represented by a struct and contains metadata information for a specific player file.
 
 This struct is referenced by the following functions:
 
-* [EpicGames_PlayerDataStorage_CopyFileMetadataAtIndex](player_data_storage#epicgames_playerdatastorage_copyfilemetadataatindex)
-* [EpicGames_PlayerDataStorage_CopyFileMetadataByFilename](player_data_storage#epicgames_playerdatastorage_copyfilemetadatabyfilename)
+* [eos_player_data_storage_copy_file_metadata_at_index](player_data_storage#eos_player_data_storage_copy_file_metadata_at_index)
+* [eos_player_data_storage_copy_file_metadata_by_filename](player_data_storage#eos_player_data_storage_copy_file_metadata_by_filename)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|FileSizeBytes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total size of the file in bytes (includes the file header in addition to the file contents)|
-|MD5Hash|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The MD5 Hash of the entire file (including additional file header), in hex digits|
-|Filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file's name|
-|LastModifiedTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp when the file was saved last time.|
-|UnencryptedDataSizeBytes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data (payload) in file in unencrypted (original) form.|
+|status|[EOS_RESULT](general#eos_result)|The status of the request|
+|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A text representation of the status value|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file's name|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total size of the file in bytes (includes the file header in addition to the file contents)|
+|md5_hash|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The MD5 Hash of the entire file (including additional file header), in hex digits|
+|size_unencrypted|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data (payload) in file in unencrypted (original) form.|
+|last_modified_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp when the file was saved last time.|
 
 <br>

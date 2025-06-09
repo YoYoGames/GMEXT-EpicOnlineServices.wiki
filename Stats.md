@@ -10,11 +10,11 @@ The [Stats Interface](https://dev.epicgames.com/docs/game-services/eos-stats-int
 
 These functions are provided for handling stats:
 
-* [EpicGames_Stats_CopyStatByIndex](stats#epicgames_stats_copystatbyindex)
-* [EpicGames_Stats_CopyStatByName](stats#epicgames_stats_copystatbyname)
-* [EpicGames_Stats_GetStatsCount](stats#epicgames_stats_getstatscount)
-* [EpicGames_Stats_IngestStat](stats#epicgames_stats_ingeststat)
-* [EpicGames_Stats_QueryStats](stats#epicgames_stats_querystats)
+* [eos_stats_copy_stat_by_index](stats#eos_stats_copy_stat_by_index)
+* [eos_stats_copy_stat_by_name](stats#eos_stats_copy_stat_by_name)
+* [eos_stats_get_stats_count](stats#eos_stats_get_stats_count)
+* [eos_stats_ingest_stat](stats#eos_stats_ingest_stat)
+* [eos_stats_query_stats](stats#eos_stats_query_stats)
 
 ## Structs
 
@@ -28,7 +28,7 @@ These are the structures used by this API:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Stats_CopyStatByIndex
+# eos_stats_copy_stat_by_index
 
 **Epic Online Services Function:** [EOS_Stats_CopyStatByIndex](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Stats/EOS_Stats_CopyStatByIndex/index.html)
 
@@ -36,19 +36,19 @@ This function fetches a stat from a given index.
 
 > [!NOTE]
 >
->  Requires a previous call to [EpicGames_Stats_QueryStats](stats#epicgames_stats_querystats) to store values in cache.
+>  Requires a previous call to [eos_stats_query_stats](stats#eos_stats_query_stats) to store values in cache.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_Stats_CopyStatByIndex(userID_target, index)
+> eos_stats_copy_stat_by_index(user_id_target, index)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who owns the stat|
+|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who owns the stat|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the stat to retrieve from the cache|
 
 <br>
@@ -66,11 +66,11 @@ This function fetches a stat from a given index.
 **Example:**
 
 ```gml
-var _count = EpicGames_Stats_GetStatsCount(userID_target);
+var _count = eos_stats_get_stats_count(user_id_target);
 for(var i = 0 ; i < _count ; i ++)
 {
-    var _struct = EpicGames_Stats_CopyStatByIndex(userID_target, i);
-    var Name = _struct.Name;
+    var _struct = eos_stats_copy_stat_by_index(user_id_target, i);
+    var _name = _struct.name;
 }
 ```
 The above code shows an example of how the function should be used. The stats data is returned for the provided stat index.
@@ -83,7 +83,7 @@ The above code shows an example of how the function should be used. The stats da
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Stats_CopyStatByName
+# eos_stats_copy_stat_by_name
 
 **Epic Online Services Function:** [EOS_Stats_CopyStatByName](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Stats/EOS_Stats_CopyStatByName/index.html)
 
@@ -91,19 +91,19 @@ This function fetches a stat from cached stats by name.
 
 > [!NOTE]
 >
->  Requires a previous call to [EpicGames_Stats_QueryStats](stats#epicgames_stats_querystats) to store values in cache.
+>  Requires a previous call to [eos_stats_query_stats](stats#eos_stats_query_stats) to store values in cache.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_Stats_CopyStatByName(user_target, name)
+> eos_stats_copy_stat_by_name(user_id_target, name)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who owns the stat|
+|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who owns the stat|
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the stat to retrieve from the cache|
 
 <br>
@@ -121,8 +121,8 @@ This function fetches a stat from cached stats by name.
 **Example:**
 
 ```gml
-var _struct = EpicGames_Stats_CopyStatByName(userID_target, "MyStatName");
-var _name = _struct.Name;
+var _struct = eos_stats_copy_stat_by_name(user_id_target, "MyStatName");
+var _name = _struct.name;
 ```
 The above code shows an example of how the function should be used. The stats data is returned for the provided stat name.
 
@@ -134,7 +134,7 @@ The above code shows an example of how the function should be used. The stats da
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Stats_GetStatsCount
+# eos_stats_get_stats_count
 
 **Epic Online Services Function:** [EOS_Stats_GetStatsCount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Stats/EOS_Stats_GetStatsCount/index.html)
 
@@ -142,19 +142,19 @@ This function fetches the number of stats that are cached locally.
 
 > [!NOTE]
 >
->  Requires a previous call to [EpicGames_Stats_QueryStats](stats#epicgames_stats_querystats) to store values in cache.
+>  Requires a previous call to [eos_stats_query_stats](stats#eos_stats_query_stats) to store values in cache.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_Stats_GetStatsCount(userID_target)
+> eos_stats_get_stats_count(user_id_target)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stats are being counted|
+|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stats are being counted|
 
 <br>
 
@@ -171,14 +171,14 @@ This function fetches the number of stats that are cached locally.
 **Example:**
 
 ```gml
-var _count = EpicGames_Stats_GetStatsCount(userID_target);
+var _count = eos_stats_get_stats_count(user_id_target);
 for(var i = 0 ; i < _count ; i ++)
 {
-    var _struct = EpicGames_Stats_CopyStatByIndex(userID_target, i);
-    var _name = _struct.Name;
+    var _struct = eos_stats_copy_stat_by_index(user_id_target, i);
+    var _name = _struct.name;
 }
 ```
-The above code shows an example of how the function should be used. After a successful call to [EpicGames_Stats_QueryStats](stats#epicgames_stats_querystats), the function [EpicGames_Stats_GetStatsCount](stats#epicgames_stats_getstatscount) will return the number of entries in the query array which can then be accessed using the [EpicGames_Stats_CopyStatByIndex](stats#epicgames_stats_copystatbyindex) function.
+The above code shows an example of how the function should be used. After a successful call to [eos_stats_query_stats](stats#eos_stats_query_stats), the function [eos_stats_get_stats_count](stats#eos_stats_get_stats_count) will return the number of entries in the query array which can then be accessed using the [eos_stats_copy_stat_by_index](stats#eos_stats_copy_stat_by_index) function.
 
 <br>
 
@@ -188,7 +188,7 @@ The above code shows an example of how the function should be used. After a succ
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Stats_IngestStat
+# eos_stats_ingest_stat
 
 **Epic Online Services Function:** [EOS_Stats_IngestStat](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Stats/EOS_Stats_IngestStat/index.html)
 
@@ -203,14 +203,14 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_Stats_IngestStat(userID, userID_target, statName, amount)
+> eos_stats_ingest_stat(user_id, user_id_target, stat_name, amount)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting the ingest. Set to `undefined` for dedicated server.|
-|userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stat is being ingested|
-|statName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the Stat to ingest|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting the ingest. Set to `undefined` for dedicated server.|
+|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stat is being ingested|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the Stat to ingest|
 |amount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Amount of the Stat to ingest|
 
 <br>
@@ -231,8 +231,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"EpicGames_Stats_IngestStat"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_stats_ingest_stat"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
 
@@ -241,21 +241,21 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_Stats_IngestStat(userID, userID, "Leaderboard_Stat", 183);
+identifier = eos_stats_ingest_stat(user_id, user_id, "Leaderboard_Stat", 183);
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_Stats_IngestStat")
+if (async_load[? "type"] == "eos_stats_ingest_stat")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -269,16 +269,16 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Stats_QueryStats
+# eos_stats_query_stats
 
 **Epic Online Services Function:**  [EOS_Stats_QueryStats](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Stats/EOS_Stats_QueryStats/index.html)
 
 This function queries a list of stats for a specific player.
-Once the callback has been fired with a successful [EpicGames_Result](general#epicgames_result), it is possible to call one of the following functions:
+Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call one of the following functions:
 
-* [EpicGames_Stats_CopyStatByIndex](stats#epicgames_stats_copystatbyindex)
-* [EpicGames_Stats_CopyStatByName](stats#epicgames_stats_copystatbyname)
-* [EpicGames_Stats_GetStatsCount](stats#epicgames_stats_getstatscount)
+* [eos_stats_copy_stat_by_index](stats#eos_stats_copy_stat_by_index)
+* [eos_stats_copy_stat_by_name](stats#eos_stats_copy_stat_by_name)
+* [eos_stats_get_stats_count](stats#eos_stats_get_stats_count)
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -287,15 +287,15 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_Stats_QueryStats(userID, userID_target, startTime=undefined, endTime=undefined)
+> eos_stats_query_stats(user_id, user_id_target, start_time=undefined, end_time=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting the stats. Set to `undefined` for dedicated server.|
-|userID_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stats are being retrieved|
-|startTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp for start time|
-|endTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp for end time|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user requesting the stats. Set to `undefined` for dedicated server.|
+|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose stats are being retrieved|
+|start_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp for start time|
+|end_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The POSIX timestamp for end time|
 
 <br>
 
@@ -315,8 +315,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"EpicGames_Stats_QueryStats"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_stats_query_stats"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
 
@@ -325,15 +325,15 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_Stats_QueryStats();
+identifier = eos_stats_query_stats();
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_Stats_QueryStats")
+if (async_load[? "type"] == "eos_stats_query_stats")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
@@ -357,18 +357,24 @@ The code above matches the response against the correct event **type** and logs 
 
 The stat data is represented by a struct and contains information for a specific stat.
 
+> [!NOTE]
+>
+>  The stat info members are only present in the struct if the request was successful.
+
 This struct is referenced by the following functions:
 
-* [EpicGames_Stats_CopyStatByIndex](stats#epicgames_stats_copystatbyindex)
-* [EpicGames_Stats_CopyStatByName](stats#epicgames_stats_copystatbyname)
+* [eos_stats_copy_stat_by_index](stats#eos_stats_copy_stat_by_index)
+* [eos_stats_copy_stat_by_name](stats#eos_stats_copy_stat_by_name)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|Name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the stat.|
-|StartTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If not `EpicGames_STATS_TIME_UNDEFINED` then this is the POSIX timestamp for start time.|
-|EndTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If not `EpicGames_STATS_TIME_UNDEFINED` then this is the POSIX timestamp for end time.|
-|Value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current value for the stat.|
+|status|[EOS_RESULT](general#eos_result)|The status code of the request|
+|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A text representation of the status code|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the stat|
+|start_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If not `EOS_STATS_TIME_UNDEFINED` then this is the POSIX timestamp for start time.|
+|end_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If not `EOS_STATS_TIME_UNDEFINED` then this is the POSIX timestamp for end time.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current value for the stat.|
 
 <br>

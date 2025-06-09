@@ -10,15 +10,15 @@ The [Platform Interface](https://dev.epicgames.com/docs/game-services/eos-platfo
 
 These functions are provided for handling platform functionality:
 
-* [EpicGames_Platform_CheckForLauncherAndRestart](platform#epicgames_platform_checkforlauncherandrestart)
-* [EpicGames_Platform_GetActiveCountryCode](platform#epicgames_platform_getactivecountrycode)
-* [EpicGames_Platform_GetActiveLocaleCode](platform#epicgames_platform_getactivelocalecode)
-* [EpicGames_Platform_GetOverrideCountryCode](platform#epicgames_platform_getoverridecountrycode)
-* [EpicGames_Platform_GetOverrideLocaleCode](platform#epicgames_platform_getoverridelocalecode)
-* [EpicGames_Platform_Release](platform#epicgames_platform_release)
-* [EpicGames_Platform_SetOverrideCountryCode](platform#epicgames_platform_setoverridecountrycode)
-* [EpicGames_Platform_SetOverrideLocaleCode](platform#epicgames_platform_setoverridelocalecode)
-* [EpicGames_Platform_Tick](platform#epicgames_platform_tick)
+* [eos_platform_check_for_launcher_and_restart](platform#eos_platform_check_for_launcher_and_restart)
+* [eos_platform_get_active_country_code](platform#eos_platform_get_active_country_code)
+* [eos_platform_get_active_locale_code](platform#eos_platform_get_active_locale_code)
+* [eos_platform_get_override_country_code](platform#eos_platform_get_override_country_code)
+* [eos_platform_get_override_locale_code](platform#eos_platform_get_override_locale_code)
+* [eos_platform_release](platform#eos_platform_release)
+* [eos_platform_set_override_country_code](platform#eos_platform_set_override_country_code)
+* [eos_platform_set_override_locale_code](platform#eos_platform_set_override_locale_code)
+* [eos_platform_tick](platform#eos_platform_tick)
 
 <br>
 
@@ -26,23 +26,23 @@ These functions are provided for handling platform functionality:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_CheckForLauncherAndRestart
+# eos_platform_check_for_launcher_and_restart
 
 **Epic Online Services Function:** [EOS_Platform_CheckForLauncherAndRestart](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_CheckForLauncherAndRestart/index.html)
 
 This function checks if the app was launched through the Epic Launcher, and relaunches it through the Epic Launcher if it wasn't.
 The function returns one of 3 possible results:
 
-1. `EpicGames_Success` is returned if the app is being restarted. You should quit your process as soon as possible.
-2. `EpicGames_NoChange` is returned if the app was already launched through the Epic Launcher, and no action needs to be taken.
-3. `EpicGames_UnexpectedError` is returned if the **LauncherCheck** module failed to initialise, or the module tried and failed to restart the app.
+1. `EOS_RESULT.SUCCESS` is returned if the app is being restarted. You should quit your process as soon as possible.
+2. `EOS_RESULT.NO_CHANGE` is returned if the app was already launched through the Epic Launcher, and no action needs to be taken.
+3. `EOS_RESULT.UNEXPECTED_ERROR` is returned if the **LauncherCheck** module failed to initialise, or the module tried and failed to restart the app.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_CheckForLauncherAndRestart()
+> eos_platform_check_for_launcher_and_restart()
 > ```
 
 <br>
@@ -60,9 +60,9 @@ The function returns one of 3 possible results:
 **Example:**
 
 ```gml
-if (EpicGames_Platform_CheckForLauncherAndRestart() != EpicGames_NoChange) { game_end(); }
+if (eos_platform_check_for_launcher_and_restart() != EOS_RESULT.NO_CHANGE) { game_end(); }
 ```
-The above code shows an example of how the function should be used. If the output of the function is other than `EpicGames_NoChange` it will force close the project.
+The above code shows an example of how the function should be used. If the output of the function is other than `EOS_RESULT.NO_CHANGE` it will force close the project.
 
 <br>
 
@@ -72,7 +72,7 @@ The above code shows an example of how the function should be used. If the outpu
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_GetActiveCountryCode
+# eos_platform_get_active_country_code
 
 **Epic Online Services Function:** [EOS_Platform_GetActiveCountryCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetActiveCountryCode/index.html)
 
@@ -87,12 +87,12 @@ This function returns the active country code. This will only return the value s
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_GetActiveCountryCode(accountID)
+> eos_platform_get_active_country_code(account_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the active country code of|
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the active country code of|
 
 <br>
 
@@ -109,7 +109,7 @@ This function returns the active country code. This will only return the value s
 **Example:**
 
 ```gml
-show_debug_message("CountryCode: " + EpicGames_Platform_GetActiveCountryCode(accountID));
+show_debug_message("CountryCode: " + eos_platform_get_active_country_code(account_id));
 ```
 The above code shows an example of how the function should be used.
 
@@ -121,7 +121,7 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_GetActiveLocaleCode
+# eos_platform_get_active_locale_code
 
 **Epic Online Services Function:** [EOS_Platform_GetActiveLocaleCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetActiveLocaleCode/index.html)
 
@@ -132,12 +132,12 @@ This function gets the active locale code that the SDK will send to services whi
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_GetActiveLocaleCode(accountID)
+> eos_platform_get_active_locale_code(account_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|accountID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the local code of|
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the local code of|
 
 <br>
 
@@ -154,7 +154,7 @@ This function gets the active locale code that the SDK will send to services whi
 **Example:**
 
 ```gml
-show_debug_message("LocaleCode: " + EpicGames_Platform_GetActiveLocaleCode(accountID));
+show_debug_message("LocaleCode: " + eos_platform_get_active_locale_code(account_id));
 ```
 The above code shows an example of how the function should be used.
 
@@ -166,7 +166,7 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_GetOverrideCountryCode
+# eos_platform_get_override_country_code
 
 **Epic Online Services Function:** [EOS_Platform_GetOverrideCountryCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetOverrideCountryCode/index.html)
 
@@ -181,7 +181,7 @@ This function gets the override country code that the SDK will send to services 
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_GetOverrideCountryCode()
+> eos_platform_get_override_country_code()
 > ```
 
 <br>
@@ -199,7 +199,7 @@ This function gets the override country code that the SDK will send to services 
 **Example:**
 
 ```gml
-show_debug_message("CountryCode: " + EpicGames_Platform_GetOverrideCountryCode());
+show_debug_message("CountryCode: " + eos_platform_get_override_country_code());
 ```
 The above code shows an example of how the function should be used.
 
@@ -211,7 +211,7 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_GetOverrideLocaleCode
+# eos_platform_get_override_locale_code
 
 **Epic Online Services Function:** [EOS_Platform_GetOverrideLocaleCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetOverrideLocaleCode/index.html)
 
@@ -222,7 +222,7 @@ This function gets the override locale code that the SDK will send to services w
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_GetOverrideLocaleCode()
+> eos_platform_get_override_locale_code()
 > ```
 
 <br>
@@ -240,7 +240,7 @@ This function gets the override locale code that the SDK will send to services w
 **Example:**
 
 ```gml
-show_debug_message("LocaleCode: " + EpicGames_Platform_GetOverrideCountryCode());
+show_debug_message("LocaleCode: " + eos_platform_get_override_country_code());
 ```
 The above code shows an example of how the function should be used.
 
@@ -252,11 +252,11 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_Release
+# eos_platform_release
 
 **Epic Online Services Function:** [EOS_Platform_Release](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_Release/index.html)
 
-This function releases an Epic Online Services platform. This function should only be called when terminating your application right before calling [EpicGames_Shutdown](general#epicgames_shutdown).
+This function releases an Epic Online Services platform. This function should only be called when terminating your application right before calling [eos_shutdown](general#eos_shutdown).
 Undefined behaviour will result in calling it more than once.
 
 <br>
@@ -264,7 +264,7 @@ Undefined behaviour will result in calling it more than once.
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_Release()
+> eos_platform_release()
 > ```
 
 <br>
@@ -282,8 +282,8 @@ Undefined behaviour will result in calling it more than once.
 **Example:**
 
 ```gml
-EpicGames_Platform_Release();
-EpicGames_Shutdown();
+eos_platform_release();
+eos_shutdown();
 
 game_end();
 ```
@@ -297,7 +297,7 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_SetOverrideCountryCode
+# eos_platform_set_override_country_code
 
 **Epic Online Services Function:** [EOS_Platform_SetOverrideCountryCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_SetOverrideCountryCode/index.html)
 
@@ -308,12 +308,12 @@ This function sets the override country code that the SDK will send to services 
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_SetOverrideCountryCode(countryCode)
+> eos_platform_set_override_country_code(country_code)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|countryCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|New country code ISO 639|
+|country_code|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|New country code ISO 639|
 
 <br>
 
@@ -330,7 +330,7 @@ This function sets the override country code that the SDK will send to services 
 **Example:**
 
 ```gml
-EpicGames_Platform_SetOverrideCountryCode("UK");
+eos_platform_set_override_country_code("UK");
 ```
 The above code shows an example of how the function should be used.
 
@@ -342,7 +342,7 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_SetOverrideLocaleCode
+# eos_platform_set_override_locale_code
 
 **Epic Online Services Function:** [EOS_Platform_SetOverrideLocaleCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_SetOverrideLocaleCode/index.html)
 
@@ -353,12 +353,12 @@ This function sets the override locale code that the SDK will send to services w
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_SetOverrideLocaleCode(localCode)
+> eos_platform_set_override_locale_code(local_code)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|localCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|New local code|
+|local_code|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|New local code|
 
 <br>
 
@@ -375,7 +375,7 @@ This function sets the override locale code that the SDK will send to services w
 **Example:**
 
 ```gml
-EpicGames_Platform_SetOverrideLocaleCode("en");
+eos_platform_set_override_locale_code("en");
 ```
 The above code shows an example of how the function should be used.
 
@@ -387,7 +387,7 @@ The above code shows an example of how the function should be used.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_Platform_Tick
+# eos_platform_tick
 
 **Epic Online Services Function:** [EOS_Platform_Tick](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_Tick/index.html)
 
@@ -402,7 +402,7 @@ This function notifies the platform instance to do work. This function must be c
 **Syntax:**
 
 > ```gml
-> EpicGames_Platform_Tick()
+> eos_platform_tick()
 > ```
 
 <br>
@@ -421,7 +421,7 @@ This function notifies the platform instance to do work. This function must be c
 
 ```gml
 /// Step Event
-EpicGames_Platform_Tick();
+eos_platform_tick();
 ```
 The above code shows a code example.
 

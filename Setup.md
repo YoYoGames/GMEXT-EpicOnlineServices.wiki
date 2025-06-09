@@ -17,4 +17,13 @@ To use the Epic Online Services API extension you should follow these steps:
 
 > [!NOTE]
 >
->  If you set **Debug Mode** to `Enabled` this will force your app to be launched by the EOS launcher. This should only be used when you are ready to send your app to production (DO NOT try to run the game from the IDE while debug mode is disabled).
+>  If you set **Debug Mode** to `Enabled` this will NEVER force your app to be launched by the EOS launcher. This should only be used when in some rare cases you want to send a standalone copy to someone for test purposes (when in production DO NOT set this to `Enabled`).
+
+# Deployment and Sandbox IDs
+
+On Epic Games products in your organisation are organised in a [hierarchy](https://dev.epicgames.com/docs/dev-portal/dev-portal-intro#your-organization-and-products) of deployments inside different sandboxes. The extension needs to know the deployment to look for and the sandbox environment it's in (see [Select Deployment ID](https://dev.epicgames.com/docs/epic-games-store/store-presence/manage-artifacts#step-5-select-deployment-id-for-epic-online-services-only)). It determines this as follows:
+
+1. By default, the **Sandbox ID** and **Deployment ID** set in the extension options are used.
+2. When the game is launched from the Epic Games Launcher, the sandbox and deployment ID are passed to the extension as command line parameters, overriding the values set in the extension options.
+3. The Epic Online Services SDK is initialised.
+4. If the game is not running from the IDE, the extension calls the function [eos_platform_check_for_launcher_and_restart](platform#eos_platform_check_for_launcher_and_restart) and ends the game.

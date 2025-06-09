@@ -11,11 +11,11 @@ The progression snapshot feature becomes relevant for users in cases where they 
 
 These functions are provided for handling progression snapshot:
 
-* [EpicGames_ProgressionSnapshot_AddProgression](progression_snapshot#epicgames_progressionsnapshot_addprogression)
-* [EpicGames_ProgressionSnapshot_BeginSnapshot](progression_snapshot#epicgames_progressionsnapshot_beginsnapshot)
-* [EpicGames_ProgressionSnapshot_DeleteSnapshot](progression_snapshot#epicgames_progressionsnapshot_deletesnapshot)
-* [EpicGames_ProgressionSnapshot_EndSnapshot](progression_snapshot#epicgames_progressionsnapshot_endsnapshot)
-* [EpicGames_ProgressionSnapshot_SubmitSnapshot](progression_snapshot#epicgames_progressionsnapshot_submitsnapshot)
+* [eos_progression_snapshot_add_progression](progression_snapshot#eos_progression_snapshot_add_progression)
+* [eos_progression_snapshot_begin_snapshot](progression_snapshot#eos_progression_snapshot_begin_snapshot)
+* [eos_progression_snapshot_delete_snapshot](progression_snapshot#eos_progression_snapshot_delete_snapshot)
+* [eos_progression_snapshot_end_snapshot](progression_snapshot#eos_progression_snapshot_end_snapshot)
+* [eos_progression_snapshot_submit_snapshot](progression_snapshot#eos_progression_snapshot_submit_snapshot)
 
 <br>
 
@@ -23,25 +23,25 @@ These functions are provided for handling progression snapshot:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_ProgressionSnapshot_AddProgression
+# eos_progression_snapshot_add_progression
 
 **Epic Online Services Function:** [EOS_ProgressionSnapshot_AddProgression](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/ProgressionSnapshot/EOS_ProgressionSnapshot_AddProgression/index.html)
 
 This function stores a Key/Value pair in memory for a given snapshot.
 
-If multiple calls happen with the same key, the last invocation wins, overwriting the previous value for that given key. The order in which the Key/Value pairs are added is stored as is for later retrieval/display. Ideally, you would make multiple calls to [EpicGames_ProgressionSnapshot_AddProgression](progression_snapshot#epicgames_progressionsnapshot_addprogression) followed by a single call to [EpicGames_ProgressionSnapshot_SubmitSnapshot](progression_snapshot#epicgames_progressionsnapshot_submitsnapshot).
+If multiple calls happen with the same key, the last invocation wins, overwriting the previous value for that given key. The order in which the Key/Value pairs are added is stored as is for later retrieval/display. Ideally, you would make multiple calls to [eos_progression_snapshot_add_progression](progression_snapshot#eos_progression_snapshot_add_progression) followed by a single call to [eos_progression_snapshot_submit_snapshot](progression_snapshot#eos_progression_snapshot_submit_snapshot).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_ProgressionSnapshot_AddProgression(snapshotId, key, value)
+> eos_progression_snapshot_add_progression(snapshot_id, key, value)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|snapshotId|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Snapshot ID received via a [EpicGames_ProgressionSnapshot_BeginSnapshot](progression_snapshot#epicgames_progressionsnapshot_beginsnapshot) function.|
+|snapshot_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Snapshot ID received via a [eos_progression_snapshot_begin_snapshot](progression_snapshot#eos_progression_snapshot_begin_snapshot) function.|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key in a key/value pair of progression entry|
 |value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value in a key/value pair of progression entry|
 
@@ -60,10 +60,10 @@ If multiple calls happen with the same key, the last invocation wins, overwritin
 **Example:**
 
 ```gml
-identifier = EpicGames_ProgressionSnapshot_BeginSnapshot(local_UserId);
-EpicGames_ProgressionSnapshot_AddProgression(identifier, "PlayerName", "Hero");
+identifier = eos_progression_snapshot_begin_snapshot(local_user_id);
+eos_progression_snapshot_add_progression(identifier, "PlayerName", "Hero");
 ```
-The code sample above shows an example of how to create a snapshot ([EpicGames_ProgressionSnapshot_BeginSnapshot](progression_snapshot#epicgames_progressionsnapshot_beginsnapshot)) and add a progression value to it.
+The code sample above shows an example of how to create a snapshot ([eos_progression_snapshot_begin_snapshot](progression_snapshot#eos_progression_snapshot_begin_snapshot)) and add a progression value to it.
 
 <br>
 
@@ -73,7 +73,7 @@ The code sample above shows an example of how to create a snapshot ([EpicGames_P
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_ProgressionSnapshot_BeginSnapshot
+# eos_progression_snapshot_begin_snapshot
 
 **Epic Online Services Function:** [EOS_ProgressionSnapshot_BeginSnapshot](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/ProgressionSnapshot/EOS_ProgressionSnapshot_BeginSnapshot/index.html)
 
@@ -81,22 +81,22 @@ This function creates a new progression-snapshot resource for a given user.
 
 The function will return a progression-snapshot identifier output parameter. Use that identifier to reference the snapshot in the other functions:
 
-* [EpicGames_ProgressionSnapshot_AddProgression](progression_snapshot#epicgames_progressionsnapshot_addprogression)
-* [EpicGames_ProgressionSnapshot_DeleteSnapshot](progression_snapshot#epicgames_progressionsnapshot_deletesnapshot)
-* [EpicGames_ProgressionSnapshot_EndSnapshot](progression_snapshot#epicgames_progressionsnapshot_endsnapshot)
-* [EpicGames_ProgressionSnapshot_SubmitSnapshot](progression_snapshot#epicgames_progressionsnapshot_submitsnapshot)
+* [eos_progression_snapshot_add_progression](progression_snapshot#eos_progression_snapshot_add_progression)
+* [eos_progression_snapshot_delete_snapshot](progression_snapshot#eos_progression_snapshot_delete_snapshot)
+* [eos_progression_snapshot_end_snapshot](progression_snapshot#eos_progression_snapshot_end_snapshot)
+* [eos_progression_snapshot_submit_snapshot](progression_snapshot#eos_progression_snapshot_submit_snapshot)
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_ProgressionSnapshot_BeginSnapshot(local_UserId)
+> eos_progression_snapshot_begin_snapshot(local_user_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|local_UserId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user to whom the key/value pair belongs|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user to whom the key/value pair belongs|
 
 <br>
 
@@ -113,10 +113,10 @@ The function will return a progression-snapshot identifier output parameter. Use
 **Example:**
 
 ```gml
-identifier = EpicGames_ProgressionSnapshot_BeginSnapshot(local_UserId);
-EpicGames_ProgressionSnapshot_AddProgression(identifier, "PlayerName", "Hero");
+identifier = eos_progression_snapshot_begin_snapshot(local_user_id);
+eos_progression_snapshot_add_progression(identifier, "PlayerName", "Hero");
 ```
-The code sample above shows how to create a snapshot and add a progression value to it ([EpicGames_ProgressionSnapshot_AddProgression](progression_snapshot#epicgames_progressionsnapshot_addprogression)).
+The code sample above shows how to create a snapshot and add a progression value to it ([eos_progression_snapshot_add_progression](progression_snapshot#eos_progression_snapshot_add_progression)).
 
 <br>
 
@@ -126,7 +126,7 @@ The code sample above shows how to create a snapshot and add a progression value
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_ProgressionSnapshot_DeleteSnapshot
+# eos_progression_snapshot_delete_snapshot
 
 **Epic Online Services Function:** [EOS_ProgressionSnapshot_DeleteSnapshot](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/ProgressionSnapshot/EOS_ProgressionSnapshot_DeleteSnapshot/index.html)
 
@@ -139,12 +139,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_ProgressionSnapshot_DeleteSnapshot(userId)
+> eos_progression_snapshot_delete_snapshot(user_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user to whom the key/value pair belong|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user to whom the key/value pair belong|
 
 <br>
 
@@ -164,8 +164,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`"EpicGames_ProgressionSnapshot_DeleteSnapshot"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`"eos_progression_snapshot_delete_snapshot"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
@@ -174,21 +174,21 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_ProgressionSnapshot_DeleteSnapshot(userId);
+identifier = eos_progression_snapshot_delete_snapshot(user_id);
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_ProgressionSnapshot_DeleteSnapshot")
+if (async_load[? "type"] == "eos_progression_snapshot_delete_snapshot")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -202,7 +202,7 @@ The code above matches the response against the correct event **type** and logs 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_ProgressionSnapshot_EndSnapshot
+# eos_progression_snapshot_end_snapshot
 
 **Epic Online Services Function:** [EOS_ProgressionSnapshot_EndSnapshot](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/ProgressionSnapshot/EOS_ProgressionSnapshot_EndSnapshot/index.html)
 
@@ -210,19 +210,19 @@ This function cleans up and releases resources associated with the given progres
 
 > [!NOTE]
 >
->  This function should be called after submission ([EpicGames_ProgressionSnapshot_SubmitSnapshot](progression_snapshot#epicgames_progressionsnapshot_submitsnapshot)).
+>  This function should be called after submission ([eos_progression_snapshot_submit_snapshot](progression_snapshot#eos_progression_snapshot_submit_snapshot)).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> EpicGames_ProgressionSnapshot_EndSnapshot(snapshotId)
+> eos_progression_snapshot_end_snapshot(snapshot_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|snapshotId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Snapshot ID received via a call to the [EpicGames_ProgressionSnapshot_BeginSnapshot](progression_snapshot#epicgames_progressionsnapshot_beginsnapshot) function.|
+|snapshot_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Snapshot ID received via a call to the [eos_progression_snapshot_begin_snapshot](progression_snapshot#eos_progression_snapshot_begin_snapshot) function.|
 
 <br>
 
@@ -239,10 +239,10 @@ This function cleans up and releases resources associated with the given progres
 **Example:**
 
 ```gml
-result = EpicGames_ProgressionSnapshot_EndSnapshot(snapshotId);
-if (result.status == EpicGames_Success)
+result = eos_progression_snapshot_end_snapshot(snapshot_id);
+if (result.status == EOS_RESULT.SUCCESS)
 {
-    show_debug_message("EpicGames_ProgressionSnapshot_EndSnapshot: success");
+    show_debug_message("eos_progression_snapshot_end_snapshot: success");
 }
 ```
 The code above matches the response status and logs the success of the task.
@@ -255,7 +255,7 @@ The code above matches the response status and logs the success of the task.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EpicGames_ProgressionSnapshot_SubmitSnapshot
+# eos_progression_snapshot_submit_snapshot
 
 **Epic Online Services Function:** [EOS_ProgressionSnapshot_SubmitSnapshot](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/ProgressionSnapshot/EOS_ProgressionSnapshot_SubmitSnapshot/index.html)
 
@@ -272,12 +272,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> EpicGames_ProgressionSnapshot_SubmitSnapshot(snapshotId)
+> eos_progression_snapshot_submit_snapshot(snapshot_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|snapshotId|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Snapshot ID received via a call to the [EpicGames_ProgressionSnapshot_BeginSnapshot](progression_snapshot#epicgames_progressionsnapshot_beginsnapshot) function.|
+|snapshot_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Snapshot ID received via a call to the [eos_progression_snapshot_begin_snapshot](progression_snapshot#eos_progression_snapshot_begin_snapshot) function.|
 
 <br>
 
@@ -297,8 +297,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"EpicGames_ProgressionSnapshot_SubmitSnapshot"`|
-|status|[EpicGames_Result](general#epicgames_result)|The status code for the operation. `EpicGames_Success` indicates that the operation succeeded; other codes indicate errors|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_progression_snapshot_submit_snapshot"`|
+|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
 |status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
 |identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
 
@@ -307,21 +307,21 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-identifier = EpicGames_ProgressionSnapshot_SubmitSnapshot(snapshotId);
+identifier = eos_progression_snapshot_submit_snapshot(snapshot_id);
 ```
 The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "EpicGames_ProgressionSnapshot_SubmitSnapshot")
+if (async_load[? "type"] == "eos_progression_snapshot_submit_snapshot")
 if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
+        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
