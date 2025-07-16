@@ -13,6 +13,7 @@
   * ### [Metrics](metrics)
   * ### [P2P](p2p)
   * ### [Platform](platform)
+  * ### [Presence](presence)
   * ### [Player Data Storage](player_data_storage)
   * ### [Progression Snapshot](progression_snapshot)
   * ### [RTC](rtc)
