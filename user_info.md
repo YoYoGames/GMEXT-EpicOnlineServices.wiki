@@ -2,308 +2,33 @@
 
 # **User Info**
 
-**Epic Online Services Interface:** [User Info Interface](https://dev.epicgames.com/docs/epic-account-services/eos-user-info-interface)
+**Epic Online Services Interface:** [UserInfo Interface](https://dev.epicgames.com/docs/game-services/eos-user-info-interface)
 
-Each **Epic Online Services** (EOS) user account has a unique identifier that the service uses internally to refer to the account. The [User Info Interface](https://dev.epicgames.com/docs/epic-account-services/eos-user-info-interface) bridges the gap between the user's account IDentifier and information about the user, such as display name, country and preferred language, and so on. You can retrieve this information for both remote users and logged-in, local users.
+The [UserInfo Interface](https://dev.epicgames.com/docs/game-services/eos-user-info-interface) retrieves public account information - display name, country, linked external accounts - for any Epic user, not just friends. See [Friends](friends) for the local user's own friends list, and [Connect](connect) for `EpicExternalAccountType`/linking a user's own external accounts.
+
+> [!NOTE]
+>
+>  You must call [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info) for a given target user before the cached accessor functions below return anything for them.
 
 ## Functions
 
-These functions are provided for handling user info:
+Provided functions:
 
-* [eos_user_info_copy_external_user_info_by_account_id](user_info#eos_user_info_copy_external_user_info_by_account_id)
-* [eos_user_info_copy_external_user_info_by_account_type](user_info#eos_user_info_copy_external_user_info_by_account_type)
-* [eos_user_info_copy_external_user_info_by_index](user_info#eos_user_info_copy_external_user_info_by_index)
-* [eos_user_info_copy_user_info](user_info#eos_user_info_copy_user_info)
-* [eos_user_info_get_external_user_info_count](user_info#eos_user_info_get_external_user_info_count)
 * [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info)
-* [eos_user_info_query_user_info_by_display_name](user_info#eos_user_info_query_user_info_by_display_name)
-* [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account)
+* [eos_user_info_copy_user_info](user_info#eos_user_info_copy_user_info)
+* [eos_user_info_get_local_platform_type](user_info#eos_user_info_get_local_platform_type)
+* [eos_user_info_copy_best_display_name](user_info#eos_user_info_copy_best_display_name)
+* [eos_user_info_copy_external_user_info_by_index](user_info#eos_user_info_copy_external_user_info_by_index)
+* [eos_user_info_copy_external_user_info_by_account_type](user_info#eos_user_info_copy_external_user_info_by_account_type)
+* [eos_user_info_copy_external_user_info_by_account_id](user_info#eos_user_info_copy_external_user_info_by_account_id)
 
 ## Structs
 
-These are the structures used by this API:
-
-* [ExternalUserInfo](user_info#externaluserinfo)
-* [UserInfo](user_info#userinfo)
-
-## Constants
-
-These are the constants used by this API:
-
-* [EOS_EXTERNAL_ACCOUNT_TYPE](user_info#eos_external_account_type)
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_user_info_copy_external_user_info_by_account_id
-
-**Epic Online Services Function:** [EOS_UserInfo_CopyExternalUserInfoByAccountId](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_CopyExternalUserInfoByAccountId/index.html)
-
-This function fetches an external user info for a given external account ID.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_user_info_copy_external_user_info_by_account_id(account_id, account_id_target, account_id_external)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|account_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
-|account_id_external|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The external account ID associated with the (external) user info to retrieve from the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [ExternalUserInfo](user_info#externaluserinfo)
-
-<br>
-
-**Example:**
-
-```gml
-var _struct = eos_user_info_copy_external_user_info_by_account_id(account_id, account_id_target, account_id_external);
-
-if (_struct.status == EOS_RESULT.SUCCESS)
-{
-     var _display_name = _struct.display_name;
-}
-```
-The above code shows an example of how the function should be used. The external user info data is returned given the provided account_id.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_user_info_copy_external_user_info_by_account_type
-
-**Epic Online Services Function:** [EOS_UserInfo_CopyExternalUserInfoByAccountType](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_CopyExternalUserInfoByAccountType/index.html)
-
-This function fetches an external user info for a given external account type.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_user_info_copy_external_user_info_by_account_type(account_id, account_id_target, account_type)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|account_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
-|account_type|[EOS_EXTERNAL_ACCOUNT_TYPE](user_info#eos_external_account_type)|Account type of the external user info to retrieve from the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [ExternalUserInfo](user_info#externaluserinfo)
-
-<br>
-
-**Example:**
-
-```gml
-var _struct = eos_user_info_copy_external_user_info_by_account_type(account_id, account_id_target, accountType);
-
-if (_struct.status == EOS_RESULT.SUCCESS)
-{
-     var _display_name = _struct.display_name;
-}
-```
-The above code shows an example of how the function should be used. The external user info data is returned given the provided account type.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_user_info_copy_external_user_info_by_index
-
-**Epic Online Services Function:** [EOS_UserInfo_CopyExternalUserInfoByIndex](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_CopyExternalUserInfoByIndex/index.html)
-
-This function fetches an external user info from a given index.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_user_info_copy_external_user_info_by_index(account_id, account_id_target, index)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|account_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
-|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the external user info to retrieve from the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [ExternalUserInfo](user_info#externaluserinfo)
-
-<br>
-
-**Example:**
-
-```gml
-var _count = eos_user_info_get_external_user_info_count(account_id, account_id_target);
-for(var i = 0 ; i < _count ; i ++)
-{
-    var _struct = eos_user_info_copy_external_user_info_by_index(i);
-    var _display_name = _struct.display_name;
-}
-```
-The above code shows an example of how the function should be used. The external user info data is returned given the provided index (from a cached array).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_user_info_copy_user_info
-
-**Epic Online Services Function:** [EOS_UserInfo_CopyUserInfo](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_CopyUserInfo/index.html)
-
-This function is used to immediately retrieve a copy of user information based on an Epic Account ID, cached by a previous call to [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_user_info_copy_user_info(account_id, account_id_target)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|account_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [UserInfo](user_info#userinfo)
-
-<br>
-
-**Example:**
-
-```gml
-var _struct = eos_user_info_copy_user_info(account_id, account_id_target);
-if (_struct.status == EOS_RESULT.SUCCESS)
-{
-     var _nickname = _struct.nickname;
-}
-```
-The above code shows an example of how the function should be used. The user info data is returned given the provided account ID.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_user_info_get_external_user_info_count
-
-**Epic Online Services Function:** [EOS_UserInfo_GetExternalUserInfoCount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_GetExternalUserInfoCount/index.html)
-
-This function fetches the number of external user information that are cached locally.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_user_info_get_external_user_info_count(account_id, account_id_target)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|account_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-var _count = eos_user_info_get_external_user_info_count(account_id, account_id_target);
-for(var i = 0 ; i < _count ; i ++)
-{
-    var _struct = eos_user_info_copy_external_user_info_by_index(i);
-    var _display_name = _struct._display_name;
-}
-```
-The above code shows an example of how the function should be used. After a successful call to [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account), the function [eos_user_info_get_external_user_info_count](user_info#eos_user_info_get_external_user_info_count) will return the number of entries in the query array which can then be accessed using the [eos_user_info_copy_external_user_info_by_index](user_info#eos_user_info_copy_external_user_info_by_index) function.
-
-<br>
+These are the structs used by this API:
+
+* [EpicUserInfo](user_info#epicuserinfo)
+* [EpicUserInfoQueryUserInfoCallbackInfo](user_info#epicuserinfoqueryuserinfocallbackinfo)
+* [EpicUserInfoExternalUserInfo](user_info#epicuserinfoexternaluserinfo)
 
 <br>
 
@@ -313,33 +38,122 @@ The above code shows an example of how the function should be used. After a succ
 
 # eos_user_info_query_user_info
 
-**Epic Online Services Function:** [EOS_UserInfo_QueryUserInfo](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_QueryUserInfo/index.html)
+**Epic Online Services Function:** [EOS_UserInfo_QueryUserInfo](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-query-user-info)
 
-This function is used to start an asynchronous query to retrieve information, such as display name, about another account.
-Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call the function:
+Starts an asynchronous task that fetches a target user's basic info (display name, country, preferred
+language, nickname) from the backend and caches it locally. You must call this before
+[eos_user_info_copy_user_info](user_info#eos_user_info_copy_user_info) returns anything for that pair of users.
 
-[eos_user_info_copy_user_info](user_info#eos_user_info_copy_user_info)
-
-to receive a [UserInfo](user_info#userinfo) containing the available information.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_user_info_query_user_info(account_id, account_id_target)
+> eos_user_info_query_user_info(local_user_id, target_user_id, callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|account_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the player whose information is being retrieved|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user making the request.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user to query info for.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result. See the `callback` event below.|
 
 <br>
 
- <br>
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, after the query completes (or fails).
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicUserInfoQueryUserInfoCallbackInfo](user_info#epicuserinfoqueryuserinfocallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_user_info_query_user_info(local_user_id, target_user_id, function(_result)
+{
+    if (_result.result_code == EpicResult.Success)
+    {
+        var _info = eos_user_info_copy_user_info(_result.local_user_id, _result.target_user_id);
+        show_debug_message($"Display name: {_info.display_name}");
+    }
+});
+```
+The above code queries a target user's info, then reads the cached display name once the query completes.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_user_info_copy_user_info
+
+**Epic Online Services Function:** [EOS_UserInfo_CopyUserInfo](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-copy-user-info)
+
+Returns the cached info for a target user, from the last successful [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_user_info_copy_user_info(local_user_id, target_user_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user whose cached info to copy.|
+
+<br>
+
+**Returns:**
+
+> [EpicUserInfo](user_info#epicuserinfo)
+
+> [!NOTE]
+>
+>  Returns `undefined` if no info is cached for this pair of users - call [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info) first.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_user_info_get_local_platform_type
+
+**Epic Online Services Function:** [EOS_UserInfo_GetLocalPlatformType](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-get-local-platform-type)
+
+Returns the online platform type of the current running instance of the game.
+
+> [!NOTE]
+>
+>  The SDK exposes this as a set of loose integer constants rather than a real enum, so this function returns a plain real value. Known values: `0` Unknown, `100` Epic, `1000` PSN, `2000` Nintendo, `3000` Xbox Live.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_user_info_get_local_platform_type()
+> ```
 
 <br>
 
@@ -349,292 +163,163 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_user_info_query_user_info"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_user_info_query_user_info();
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_user_info_query_user_info")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_user_info_query_user_info_by_display_name
+# eos_user_info_copy_best_display_name
 
-**Epic Online Services Function:** [EOS_UserInfo_QueryUserInfoByDisplayName](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_QueryUserInfoByDisplayName/index.html)
+**Epic Online Services Function:** [EOS_UserInfo_CopyBestDisplayName](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-copy-best-display-name)
 
-This function is used to start an asynchronous query to retrieve user information by display name. This can be useful for getting the account_id for a display name.
-Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call the function:
-
-* [eos_user_info_copy_user_info](user_info#eos_user_info_copy_user_info)
-
-to receive a [UserInfo](user_info#userinfo) containing the available information.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Returns the best available display name string for a target user - the SDK internally picks the most
+appropriate display name source (Epic display name, platform display name, etc.) for the pair of users
+involved, which can differ from the raw `display_name` field on [EpicUserInfo](user_info#epicuserinfo).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_user_info_query_user_info_by_display_name(account_id, display_name)
+> eos_user_info_copy_best_display_name(local_user_id, target_user_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Display name of the player being queried|
-
-<br>
-
- <br>
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user to get the best display name for.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+> [!NOTE]
+>
+>  Returns an empty string if a best display name could not be determined for this pair of users.
 
 <br>
 
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_user_info_query_user_info_by_display_name"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_user_info_query_user_info_by_display_name();
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_user_info_query_user_info_by_display_name")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_user_info_query_user_info_by_external_account
+# eos_user_info_copy_external_user_info_by_index
 
-**Epic Online Services Function:** [EOS_UserInfo_QueryUserInfoByExternalAccount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/UserInfo/EOS_UserInfo_QueryUserInfoByExternalAccount/index.html)
+**Epic Online Services Function:** [EOS_UserInfo_CopyExternalUserInfoByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-copy-external-user-info-by-index)
 
-This function is used to start an asynchronous query to retrieve user information by external accounts. This can be useful for getting the account_id for external accounts.
-Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call one of the following functions:
-
-* [eos_user_info_copy_external_user_info_by_account_id](user_info#eos_user_info_copy_external_user_info_by_account_id)
-* [eos_user_info_copy_external_user_info_by_account_type](user_info#eos_user_info_copy_external_user_info_by_account_type)
-* [eos_user_info_copy_external_user_info_by_index](user_info#eos_user_info_copy_external_user_info_by_index)
-
-to receive a [ExternalUserInfo](user_info#externaluserinfo) containing the available information.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Returns a target user's cached linked external account info (e.g. a linked Steam or PSN account) at the given index.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_user_info_query_user_info_by_external_account(account_id, external_account_id, account_type)
+> eos_user_info_copy_external_user_info_by_index(local_user_id, target_user_id, index)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local player requesting the information|
-|external_account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|External account ID of the user whose information is being retrieved|
-|account_type|[EOS_EXTERNAL_ACCOUNT_TYPE](user_info#eos_external_account_type)|Account type of the external user info to query|
-
-<br>
-
- <br>
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user to look up external account info for.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index into the cached external account list.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [EpicUserInfoExternalUserInfo](user_info#epicuserinfoexternaluserinfo)
+
+> [!NOTE]
+>
+>  Returns `undefined` if the index is out of range.
 
 <br>
 
-**Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+---
 
-|Key|Type|Description|
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_user_info_copy_external_user_info_by_account_type
+
+**Epic Online Services Function:** [EOS_UserInfo_CopyExternalUserInfoByAccountType](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-copy-external-user-info-by-account-type)
+
+Returns a target user's cached linked external account info for a specific platform, e.g. their linked Steam account.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_user_info_copy_external_user_info_by_account_type(local_user_id, target_user_id, account_type)
+> ```
+
+|Argument|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_user_info_query_user_info_by_external_account"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user to look up external account info for.|
+|account_type|[EpicExternalAccountType](connect#epicexternalaccounttype)|The external platform to look up.|
 
 <br>
 
-**Example:**
+**Returns:**
 
-```gml
-identifier = eos_user_info_query_user_info_by_external_account();
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+> [EpicUserInfoExternalUserInfo](user_info#epicuserinfoexternaluserinfo)
 
-```gml
-if (async_load[? "type"] == "eos_user_info_query_user_info_by_external_account")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
+> [!NOTE]
+>
+>  Returns `undefined` if the target user has no linked account of this type.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_EXTERNAL_ACCOUNT_TYPE
+# eos_user_info_copy_external_user_info_by_account_id
 
-**Epic Online Services Enum:** [EOS_EExternalAccountType](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-external-account-type)
+**Epic Online Services Function:** [EOS_UserInfo_CopyExternalUserInfoByAccountId](https://dev.epicgames.com/docs/api-ref/functions/eos-user-info-copy-external-user-info-by-account-id)
 
-These constants are used to describe the type of an external account or connection.
-
-These constants are also part of the [ExternalAccountInfo](connect#externalaccountinfo) struct.
-
-These constants are referenced by the following functions:
-
-* [eos_user_info_copy_external_user_info_by_account_type](user_info#eos_user_info_copy_external_user_info_by_account_type)
-* [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account)
-
-These constants are referenced by the following structs:
-
-* [ExternalAccountInfo](connect#externalaccountinfo)
-* [ExternalUserInfo](user_info#externaluserinfo)
+Returns a target user's cached linked external account info matching a specific external account ID.
 
 <br>
 
-|Member|Description|
-|----|----|
-|`EPIC`|External account is associated with Epic Games|
-|`STEAM`|External account is associated with Steam|
-|`PSN`|External account is associated with PlayStation(TM)Network|
-|`XBL`|External account is associated with Xbox Live|
-|`DISCORD`|External account is associated with Discord|
-|`GOG`|External account is associated with GOG|
-|`NINTENDO`|External account is associated with Nintendo With both EOS Connect and EOS UserInfo APIs, the associated account type is Nintendo Service Account ID. Local user authentication is possible using Nintendo Account ID, while the account type does not get exposed to the SDK in queries related to linked accounts information.|
-|`UPLAY`|External account is associated with Uplay|
-|`OPENID`|External account is associated with an OpenID Provider|
-|`APPLE`|External account is associated with Apple|
-|`GOOGLE`|External account is associated with Google|
-|`OCULUS`|External account is associated with Oculus|
-|`ITCHIO`|External account is associated with itch.io|
-|`AMAZON`|External account is associated with Amazon|
+**Syntax:**
 
-<br>
+> ```gml
+> eos_user_info_copy_external_user_info_by_account_id(local_user_id, target_user_id, account_id)
+> ```
 
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# ExternalUserInfo
-
-**Epic Online Services Struct:** [EOS_UserInfo_ExternalUserInfo](https://dev.epicgames.com/docs/api-ref/structs/eos-user-info-external-user-info)
-
-The external user info is represented by a struct and contains information about a single external user info.
-
-This struct is referenced by the following functions:
-
-* [eos_user_info_copy_external_user_info_by_account_id](user_info#eos_user_info_copy_external_user_info_by_account_id)
-* [eos_user_info_copy_external_user_info_by_account_type](user_info#eos_user_info_copy_external_user_info_by_account_type)
-* [eos_user_info_copy_external_user_info_by_index](user_info#eos_user_info_copy_external_user_info_by_index)
-
-<br>
-
-|Member|Type|Description|
+|Argument|Type|Description|
 |----|----|----|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the external account. May not be present in the struct if not set.|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the external account. May not be present in the struct if not set.|
-|account_type|[EOS_EXTERNAL_ACCOUNT_TYPE](user_info#eos_external_account_type)|The type of the external account.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local, logged-in user.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user to look up external account info for.|
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The external platform's account ID to look up.|
 
 <br>
+
+**Returns:**
+
+> [EpicUserInfoExternalUserInfo](user_info#epicuserinfoexternaluserinfo)
+
+> [!NOTE]
+>
+>  Returns `undefined` if no cached linked account matches this ID.
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# UserInfo
+# EpicUserInfo
 
-**Epic Online Services Struct:** [EOS_UserInfo](https://dev.epicgames.com/docs/api-ref/structs/eos-user-info)
-
-The user info is represented by a struct and contains information about a single user.
+A user's basic public info, as cached by [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info).
 
 This struct is referenced by the following functions:
 
@@ -644,12 +329,61 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code.|
-|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name. This value may not be present in the struct if not set.|
-|country|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the owner's country. This value may not be present in the struct if not set.|
-|nickname|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A nickname/alias for the target user assigned by the local user. This value may not be present in the struct if not set.|
-|preferred_language|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ISO 639 language code for the user's preferred language. This value may not be present in the struct if not set.|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID this info is for.|
+|country|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's country, as an ISO 3166 country code, if available.|
+|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's raw Epic display name.|
+|preferred_language|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's preferred language, as an ISO 639 language code, if available.|
+|nickname|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A per-relationship nickname (e.g. a friend nickname) the local user has set for this user, if any.|
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicUserInfoQueryUserInfoCallbackInfo
+
+The result of an [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info) call.
+
+This struct is referenced by the following functions:
+
+* [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the info was fetched; an error code otherwise.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the local user the query was made for.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID of the user the query was for.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicUserInfoExternalUserInfo
+
+A single external (non-Epic) account linked to a user, as returned by the `copy_external_user_info_by_*` functions.
+
+This struct is referenced by the following functions:
+
+* [eos_user_info_copy_external_user_info_by_index](user_info#eos_user_info_copy_external_user_info_by_index)
+* [eos_user_info_copy_external_user_info_by_account_type](user_info#eos_user_info_copy_external_user_info_by_account_type)
+* [eos_user_info_copy_external_user_info_by_account_id](user_info#eos_user_info_copy_external_user_info_by_account_id)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The external account's ID on its own platform.|
+|account_type|[EpicExternalAccountType](connect#epicexternalaccounttype)|The external platform this account belongs to.|
+|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The external account's display name.|
+
+<br>
+
+
+---

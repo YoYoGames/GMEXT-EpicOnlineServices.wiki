@@ -4,21 +4,22 @@
 
 **Epic Online Services Interface:** [Platform Interface](https://dev.epicgames.com/docs/game-services/eos-platform-interface)
 
-The [Platform Interface](https://dev.epicgames.com/docs/game-services/eos-platform-interface) sits at the heart of the **Epic Online Services** (EOS) SDK and holds the handles you need to access every other interface and keep them all running. When your application starts up, you can initialise the SDK and get a handle to the Platform Interface. This handle is usable for the lifetime of the SDK.
+The [Platform Interface](https://dev.epicgames.com/docs/game-services/eos-platform-interface) sits at
+the heart of the Epic Online Services SDK - creating it is what every other module needs before it can
+do anything, and [eos_platform_tick](platform#eos_platform_tick) is what actually drives the SDK's network I/O and fires
+every callback/notification this extension exposes.
 
 ## Functions
 
 These functions are provided for handling platform functionality:
 
-* [eos_platform_check_for_launcher_and_restart](platform#eos_platform_check_for_launcher_and_restart)
-* [eos_platform_get_active_country_code](platform#eos_platform_get_active_country_code)
-* [eos_platform_get_active_locale_code](platform#eos_platform_get_active_locale_code)
-* [eos_platform_get_override_country_code](platform#eos_platform_get_override_country_code)
-* [eos_platform_get_override_locale_code](platform#eos_platform_get_override_locale_code)
+* [eos_platform_is_created](platform#eos_platform_is_created)
+* [eos_platform_create](platform#eos_platform_create)
 * [eos_platform_release](platform#eos_platform_release)
-* [eos_platform_set_override_country_code](platform#eos_platform_set_override_country_code)
-* [eos_platform_set_override_locale_code](platform#eos_platform_set_override_locale_code)
 * [eos_platform_tick](platform#eos_platform_tick)
+* [eos_platform_check_for_launcher_and_restart](platform#eos_platform_check_for_launcher_and_restart)
+* [eos_platform_set_network_status](platform#eos_platform_set_network_status)
+* [eos_platform_get_storage_directory](platform#eos_platform_get_storage_directory)
 
 <br>
 
@@ -26,227 +27,81 @@ These functions are provided for handling platform functionality:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_platform_check_for_launcher_and_restart
+# eos_platform_is_created
 
-**Epic Online Services Function:** [EOS_Platform_CheckForLauncherAndRestart](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_CheckForLauncherAndRestart/index.html)
+**Epic Online Services Function:** [EOS_Platform_Create](https://dev.epicgames.com/docs/api-ref/functions/eos-platform-create)
 
-This function checks if the app was launched through the Epic Launcher, and relaunches it through the Epic Launcher if it wasn't.
-The function returns one of 3 possible results:
-
-1. `EOS_RESULT.SUCCESS` is returned if the app is being restarted. You should quit your process as soon as possible.
-2. `EOS_RESULT.NO_CHANGE` is returned if the app was already launched through the Epic Launcher, and no action needs to be taken.
-3. `EOS_RESULT.UNEXPECTED_ERROR` is returned if the **LauncherCheck** module failed to initialise, or the module tried and failed to restart the app.
+Returns whether [eos_platform_create](platform#eos_platform_create) has already succeeded.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_platform_check_for_launcher_and_restart()
+> eos_platform_is_created()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-**Example:**
-
-```gml
-if (eos_platform_check_for_launcher_and_restart() != EOS_RESULT.NO_CHANGE) { game_end(); }
-```
-The above code shows an example of how the function should be used. If the output of the function is other than `EOS_RESULT.NO_CHANGE` it will force close the project.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_platform_get_active_country_code
+# eos_platform_create
 
-**Epic Online Services Function:** [EOS_Platform_GetActiveCountryCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetActiveCountryCode/index.html)
+**Epic Online Services Function:** [EOS_Platform_Create](https://dev.epicgames.com/docs/api-ref/functions/eos-platform-create)
 
-This function returns the active country code. This will only return the value set as the override, otherwise an empty string is returned.
+Creates the Epic Online Services platform handle. Every other module in this extension needs this to
+have succeeded first - call it once, right after [eos_api_initialize](general#eos_api_initialize).
+
+The **Product ID**, **Sandbox ID**, **Deployment ID**, **Client Credentials ID**, and **Client
+Credentials Secret** extension options are all required and read directly from the extension's own
+options (not passed as parameters) - see [Extension Options](extension_options).
 
 > [!NOTE]
 >
->  This is NOT currently used for anything internally.
+>  On Android/iOS the extension resolves a writable per-app cache directory itself and ignores
+> `cache_directory` - call [eos_platform_get_storage_directory](platform#eos_platform_get_storage_directory) afterwards if you need to know
+> which directory ended up being used, on any platform.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_platform_get_active_country_code(account_id)
+> eos_platform_create(cache_directory)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the active country code of|
-
-<br>
-
- <br>
+|cache_directory|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Absolute, writable directory the SDK can use for its own cache files.<br>`working_directory` is a common choice on desktop.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [EpicResult](general#epicresult)
 
 <br>
 
 **Example:**
 
 ```gml
-show_debug_message("CountryCode: " + eos_platform_get_active_country_code(account_id));
+if (eos_api_initialize("MyGame", "1.0.0") == EpicResult.Success)
+{
+    eos_platform_create(working_directory);
+}
 ```
-The above code shows an example of how the function should be used.
 
 <br>
 
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_platform_get_active_locale_code
-
-**Epic Online Services Function:** [EOS_Platform_GetActiveLocaleCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetActiveLocaleCode/index.html)
-
-This function gets the active locale code that the SDK will send to services which require it. This returns the override value otherwise it will use the locale code of the given user. This is used for localization. This follows ISO 639.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_platform_get_active_locale_code(account_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The account to get the local code of|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-**Example:**
-
-```gml
-show_debug_message("LocaleCode: " + eos_platform_get_active_locale_code(account_id));
-```
-The above code shows an example of how the function should be used.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_platform_get_override_country_code
-
-**Epic Online Services Function:** [EOS_Platform_GetOverrideCountryCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetOverrideCountryCode/index.html)
-
-This function gets the override country code that the SDK will send to services which require it. This is not currently used for anything internally.
-
-> [!NOTE]
->
->  This is NOT currently used for anything internally.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_platform_get_override_country_code()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-**Example:**
-
-```gml
-show_debug_message("CountryCode: " + eos_platform_get_override_country_code());
-```
-The above code shows an example of how the function should be used.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_platform_get_override_locale_code
-
-**Epic Online Services Function:** [EOS_Platform_GetOverrideLocaleCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_GetOverrideLocaleCode/index.html)
-
-This function gets the override locale code that the SDK will send to services which require it. This is used for localization. This follows ISO 639.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_platform_get_override_locale_code()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-**Example:**
-
-```gml
-show_debug_message("LocaleCode: " + eos_platform_get_override_country_code());
-```
-The above code shows an example of how the function should be used.
-
-<br>
-
-<br>
 
 ---
 
@@ -254,10 +109,16 @@ The above code shows an example of how the function should be used.
 
 # eos_platform_release
 
-**Epic Online Services Function:** [EOS_Platform_Release](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_Release/index.html)
+**Epic Online Services Function:** [EOS_Platform_Release](https://dev.epicgames.com/docs/api-ref/functions/eos-platform-release)
 
-This function releases an Epic Online Services platform. This function should only be called when terminating your application right before calling [eos_shutdown](general#eos_shutdown).
-Undefined behaviour will result in calling it more than once.
+Releases the platform handle created by [eos_platform_create](platform#eos_platform_create). Called automatically by
+[eos_api_shutdown](general#eos_api_shutdown) if you haven't called it yourself, so most games don't need to call this
+directly.
+
+> [!WARNING]
+>
+>  Undefined behaviour results from calling this more than once, or from calling any other
+> module's functions afterwards.
 
 <br>
 
@@ -269,119 +130,12 @@ Undefined behaviour will result in calling it more than once.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
 
 <br>
 
-**Example:**
-
-```gml
-eos_platform_release();
-eos_shutdown();
-
-game_end();
-```
-The above code shows an example of how the function should be used.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_platform_set_override_country_code
-
-**Epic Online Services Function:** [EOS_Platform_SetOverrideCountryCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_SetOverrideCountryCode/index.html)
-
-This function sets the override country code that the SDK will send to services which require it. This is not currently used for anything internally.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_platform_set_override_country_code(country_code)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|country_code|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|New country code ISO 639|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-eos_platform_set_override_country_code("UK");
-```
-The above code shows an example of how the function should be used.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_platform_set_override_locale_code
-
-**Epic Online Services Function:** [EOS_Platform_SetOverrideLocaleCode](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_SetOverrideLocaleCode/index.html)
-
-This function sets the override locale code that the SDK will send to services which require it. This is used for localization. This follows ISO 639.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_platform_set_override_locale_code(local_code)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|local_code|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|New local code|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-eos_platform_set_override_locale_code("en");
-```
-The above code shows an example of how the function should be used.
-
-<br>
-
-<br>
 
 ---
 
@@ -389,13 +143,15 @@ The above code shows an example of how the function should be used.
 
 # eos_platform_tick
 
-**Epic Online Services Function:** [EOS_Platform_Tick](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Platform_Tick/index.html)
+**Epic Online Services Function:** [EOS_Platform_Tick](https://dev.epicgames.com/docs/api-ref/functions/eos-platform-tick)
 
-This function notifies the platform instance to do work. This function must be called frequently in order for the services provided by the SDK to work properly.
+Gives the platform time to do its work - network I/O, and firing every pending completion callback and
+notification across every module in this extension. Nothing else in this extension will report
+progress or fire a callback unless this is called regularly.
 
 > [!NOTE]
 >
->  For tick-based applications, it is usually desirable to call this once per-tick.
+>  Call this once per step, for example in the Step event of a persistent controller object.
 
 <br>
 
@@ -404,10 +160,6 @@ This function notifies the platform instance to do work. This function must be c
 > ```gml
 > eos_platform_tick()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -423,8 +175,121 @@ This function notifies the platform instance to do work. This function must be c
 /// Step Event
 eos_platform_tick();
 ```
-The above code shows a code example.
 
 <br>
 
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_platform_check_for_launcher_and_restart
+
+**Epic Online Services Function:** [EOS_Platform_CheckForLauncherAndRestart](https://dev.epicgames.com/docs/api-ref/functions/eos-platform-check-for-launcher-and-restart)
+
+Checks whether the game was launched through the Epic Games Launcher, and if it wasn't, relaunches it
+through the launcher instead.
+
+1. `EpicResult.Success` - the app is being relaunched through the launcher. Quit your process as soon
+as possible afterwards.
+2. `EpicResult.NoChange` - the app was already launched through the launcher; no action needed.
+3. `EpicResult.UnexpectedError` - the launcher-check module failed to initialize, or failed to restart
+the app.
+
+> [!NOTE]
+>
+>  This is skipped while the **Debug Mode** extension option forces debug mode on - see
+> [Extension Options](extension_options).
+
 <br>
+
+**Syntax:**
+
+> ```gml
+> eos_platform_check_for_launcher_and_restart()
+> ```
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+if (eos_platform_check_for_launcher_and_restart() == EpicResult.Success)
+{
+    game_end();
+}
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_platform_set_network_status
+
+**Epic Online Services Function:** [EOS_Platform_SetNetworkStatus](https://dev.epicgames.com/docs/api-ref/functions/eos-platform-set-network-status)
+
+Tells the SDK about a change in the device's network connectivity, so it can adjust its own online
+behaviour accordingly.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_platform_set_network_status(status)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|status|[EpicNetworkStatus](general#epicnetworkstatus)|The device's current network status.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_platform_get_storage_directory
+
+Returns the absolute, writable directory (with a trailing separator) that
+[eos_platform_create](platform#eos_platform_create) ended up using - the `cache_directory` you passed in on desktop, or the
+extension's own resolved per-app cache directory on Android/iOS. Use this instead of tracking the
+directory yourself if you need to build a path for `file_exists`/`sprite_add`/etc. against SDK-written
+files (e.g. from [Player Data Storage](player_data_storage)).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_platform_get_storage_directory()
+> ```
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+Empty string if the platform hasn't been created yet.
+
+<br>
+
+
+---

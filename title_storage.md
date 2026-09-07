@@ -2,28 +2,47 @@
 
 # **Title Storage**
 
-**Epic Online Services Interface:** [Title Storage Interface](https://dev.epicgames.com/docs/game-services/title-storage)
+**Epic Online Services Interface:** [Title Storage Interface](https://dev.epicgames.com/docs/game-services/eos-title-storage-interface)
 
-The [Title Storage Interface](https://dev.epicgames.com/docs/game-services/title-storage) enables developers using **Epic Online Services** (EOS) to retrieve encrypted data from cloud servers. Data that you store through this interface is accessible to any user on any device where they can log in. While similar to the [Player Data Storage](player_data_storage), this interface is specialised to handle game-specific data rather than user-specific data, and can provide different versions of files based on the user's platform, region, or other conditions.
+The Title Storage Interface lets you download developer-managed files (patch notes, remote config, DLC manifests, and similar title-wide content) that you upload through the Dev Portal. Unlike [Player Data Storage](player_data_storage), this storage is read-only from the game's side and isn't tied to a specific player. Files are downloaded straight to a local path on disk - the extension streams the transfer itself, so you never handle the raw bytes directly in GML.
+
+> [!NOTE]
+>
+>  `local_user_id` may be passed as an empty string `""` on every function in this module - Title Storage content isn't per-player. Supplying a real Product User ID lets the SDK apply any per-user entitlement checks configured for tagged premium content; leave it empty otherwise.
+
+> [!NOTE]
+>
+>  Reading files requires an **Encryption Key** to be configured in the extension's Extension Options. See [Extension Options](extension_options).
 
 ## Functions
 
-These functions are provided for handling title storage:
+Provided functions:
 
-* [eos_title_storage_copy_file_metadata_at_index](title_storage#eos_title_storage_copy_file_metadata_at_index)
-* [eos_title_storage_copy_file_metadata_by_filename](title_storage#eos_title_storage_copy_file_metadata_by_filename)
-* [eos_title_storage_delete_cache](title_storage#eos_title_storage_delete_cache)
-* [eos_title_storage_get_file_metadata_count](title_storage#eos_title_storage_get_file_metadata_count)
-* [eos_title_storage_query_file](title_storage#eos_title_storage_query_file)
-* [eos_title_storage_query_file_list](title_storage#eos_title_storage_query_file_list)
-* [eos_title_storage_read_file](title_storage#eos_title_storage_read_file)
-* [eos_title_storage_file_transfer_request_cancel_request](title_storage#eos_title_storage_file_transfer_request_cancel_request)
+* [eos_titlestorage_query_file](title_storage#eos_titlestorage_query_file)
+* [eos_titlestorage_query_file_list](title_storage#eos_titlestorage_query_file_list)
+* [eos_titlestorage_get_file_metadata_count](title_storage#eos_titlestorage_get_file_metadata_count)
+* [eos_titlestorage_copy_file_metadata_at_index](title_storage#eos_titlestorage_copy_file_metadata_at_index)
+* [eos_titlestorage_copy_file_metadata_by_filename](title_storage#eos_titlestorage_copy_file_metadata_by_filename)
+* [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file)
+* [eos_titlestorage_file_transfer_request_cancel_request](title_storage#eos_titlestorage_file_transfer_request_cancel_request)
+* [eos_titlestorage_delete_cache](title_storage#eos_titlestorage_delete_cache)
 
 ## Structs
 
-These are the structures used by this API:
+These are the structs used by this API:
 
-* [TitleFileMetadata](title_storage#titlefilemetadata)
+* [EpicTitleStorageFileMetadata](title_storage#epictitlestoragefilemetadata)
+* [EpicTitleStorageQueryFileCallbackInfo](title_storage#epictitlestoragequeryfilecallbackinfo)
+* [EpicTitleStorageQueryFileListCallbackInfo](title_storage#epictitlestoragequeryfilelistcallbackinfo)
+* [EpicTitleStorageReadFileCallbackInfo](title_storage#epictitlestoragereadfilecallbackinfo)
+* [EpicTitleStorageReadFileProgressCallbackInfo](title_storage#epictitlestoragereadfileprogresscallbackinfo)
+* [EpicTitleStorageDeleteCacheCallbackInfo](title_storage#epictitlestoragedeletecachecallbackinfo)
+
+## Constants
+
+These are the constants used by this API:
+
+* [EpicTitleStorageReadResult](title_storage#epictitlestoragereadresult)
 
 <br>
 
@@ -31,583 +50,526 @@ These are the structures used by this API:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_title_storage_copy_file_metadata_at_index
+# eos_titlestorage_query_file
 
-**Epic Online Services Function:** [EOS_TitleStorage_CopyFileMetadataAtIndex](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_CopyFileMetadataAtIndex/index.html)
+**Epic Online Services Function:** [EOS_TitleStorage_QueryFile](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-query-file)
 
-This function gets the cached copy of a file's metadata by index. The metadata will be for the last retrieved version.
+Requests the metadata for a specific file in title storage, updating the local metadata cache with the results. This does not download the file's contents - call [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file) for that.
 
-> [!NOTE]
->
->  Requires a previous call to [eos_title_storage_query_file_list](title_storage#eos_title_storage_query_file_list) to store values in cache.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_title_storage_copy_file_metadata_at_index(user_id, index)
+> eos_titlestorage_query_file(local_user_id, filename, callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is requesting file metadata (optional)|
-|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index to get data for|
-
-<br>
-
- <br>
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to query.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|A function to call once the request completes. See the `callback` event below.|
 
 <br>
 
 **Returns:**
 
-> [TitleFileMetadata](title_storage#titlefilemetadata)
+> N/A
 
 <br>
 
-**Example:**
+**Triggers:**
 
-```gml
-var _count = eos_title_storage_get_file_metadata_count(user_id);
-for(var i = 0 ; i < _count ; i ++)
-{
-    var _struct = eos_title_storage_copy_file_metadata_at_index(user_id, i);
-    var _filename = _struct.filename;
-}
-```
-The above code shows an example of how the function should be used. The title file metadata is returned for the provided file index.
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once, when the query completes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicTitleStorageQueryFileCallbackInfo](title_storage#epictitlestoragequeryfilecallbackinfo)||
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_title_storage_copy_file_metadata_by_filename
+# eos_titlestorage_query_file_list
 
-**Epic Online Services Function:** [EOS_TitleStorage_CopyFileMetadataByFilename](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_CopyFileMetadataByFilename/index.html)
+**Epic Online Services Function:** [EOS_TitleStorage_QueryFileList](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-query-file-list)
 
-This function creates a cached copy of a file's metadata by filename. The metadata will be for the last retrieved or successfully saved version, and will not include any changes that have not completed writing.
+Requests the metadata for every file in title storage tagged with any of the given tags, updating the local metadata cache. Use [eos_titlestorage_get_file_metadata_count](title_storage#eos_titlestorage_get_file_metadata_count) and [eos_titlestorage_copy_file_metadata_at_index](title_storage#eos_titlestorage_copy_file_metadata_at_index) to read the results once the callback fires.
 
-> [!NOTE]
->
->  Requires a previous call to [eos_title_storage_query_file_list](title_storage#eos_title_storage_query_file_list) to store values in cache.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_title_storage_copy_file_metadata_by_filename(user_id, name)
+> eos_titlestorage_query_file_list(local_user_id, tags, callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is requesting file metadata (optional)|
-|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file's name to get data for|
-
-<br>
-
- <br>
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+|tags|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Tags previously assigned to files in the Dev Portal, used to filter which files are returned. Pass an empty array to match every file.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|A function to call once the request completes. See the `callback` event below.|
 
 <br>
 
 **Returns:**
 
-> [TitleFileMetadata](title_storage#titlefilemetadata)
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once, when the query completes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicTitleStorageQueryFileListCallbackInfo](title_storage#epictitlestoragequeryfilelistcallbackinfo)||
 
 <br>
 
 **Example:**
 
 ```gml
-var _struct = eos_title_storage_copy_file_metadata_by_filename(user_id, "TheFile");
-if(_struct.status == EOS_RESULT.SUCCESS)
+eos_titlestorage_query_file_list(local_user_id, ["patch-notes"], function(_result)
 {
-    var _filename = _struct.filename;
-}
+    if (_result.result_code == EpicResult.Success)
+    {
+        show_debug_message($"{_result.file_count} title storage file(s) found");
+    }
+});
 ```
-The above code shows an example of how the function should be used. The title file metadata is returned for the provided file name.
+The above code queries every title storage file tagged `"patch-notes"`.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_title_storage_delete_cache
+# eos_titlestorage_get_file_metadata_count
 
-**Epic Online Services Function:** [EOS_TitleStorage_DeleteCache](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_DeleteCache/index.html)
+**Epic Online Services Function:** [EOS_TitleStorage_GetFileMetadataCount](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-get-file-metadata-count)
 
-This function clears previously cached file data. This operation will be done asynchronously. All cached files except those corresponding to the transfers in progress will be removed.
+Gets the number of files with cached metadata, following the most recent [eos_titlestorage_query_file](title_storage#eos_titlestorage_query_file)/[eos_titlestorage_query_file_list](title_storage#eos_titlestorage_query_file_list) call. Returns `0` if nothing has been queried yet.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_titlestorage_get_file_metadata_count(local_user_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_titlestorage_copy_file_metadata_at_index
+
+**Epic Online Services Function:** [EOS_TitleStorage_CopyFileMetadataAtIndex](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-copy-file-metadata-at-index)
+
+Fetches a locally cached metadata struct for a file, by index. `index` must be less than the value returned by [eos_titlestorage_get_file_metadata_count](title_storage#eos_titlestorage_get_file_metadata_count).
+
+> [!NOTE]
+>
+>  This reads from the local cache populated by the last query call - it does not talk to the backend.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_titlestorage_copy_file_metadata_at_index(local_user_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index into the cached file list, from `0` to [eos_titlestorage_get_file_metadata_count](title_storage#eos_titlestorage_get_file_metadata_count) - 1.|
+
+<br>
+
+**Returns:**
+
+> [EpicTitleStorageFileMetadata](title_storage#epictitlestoragefilemetadata)
+
+> [!NOTE]
+>
+>  Returns `undefined` if `index` is out of range or the underlying SDK call fails - check [eos_api_last_error](general#eos_api_last_error) for details.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_titlestorage_copy_file_metadata_by_filename
+
+**Epic Online Services Function:** [EOS_TitleStorage_CopyFileMetadataByFilename](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-copy-file-metadata-by-filename)
+
+Fetches a locally cached metadata struct for a file, by filename.
+
+> [!NOTE]
+>
+>  This reads from the local cache populated by the last query call - it does not talk to the backend.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_titlestorage_copy_file_metadata_by_filename(local_user_id, filename)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to look up.|
+
+<br>
+
+**Returns:**
+
+> [EpicTitleStorageFileMetadata](title_storage#epictitlestoragefilemetadata)
+
+> [!NOTE]
+>
+>  Returns `undefined` if this filename has no cached metadata (nothing has been queried for it yet) - check [eos_api_last_error](general#eos_api_last_error) for details.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_titlestorage_read_file
+
+**Epic Online Services Function:** [EOS_TitleStorage_ReadFile](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-read-file)
+
+Downloads a file from title storage straight to a local path on disk, streaming it in chunks rather than buffering the whole thing in memory.
+
+> [!NOTE]
+>
+>  `output_path` is a real filesystem path, not a GML buffer - the extension writes the downloaded bytes to disk itself. Load the file back into your game with GML's own file functions once the `callback` fires with `EpicResult.Success`.
 
 > [!WARNING]
 >
->  Use this with care. The cache system generally tries to clear old and unused cached files from time to time. Unnecessarily clearing the cache can degrade performance as the SDK will have to re-download data.
+>  If the transfer fails or is cancelled part-way through, the extension removes the partially-written file at `output_path` rather than leaving a corrupt fragment behind - it will never silently replace a previously-good file at that path with a broken one.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_title_storage_delete_cache(user_id=undefined)
+> eos_titlestorage_read_file(local_user_id, filename, output_path, callback=undefined, progress_callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is deleting his cache (optional)|
-
-<br>
-
- <br>
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to read.|
+|output_path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Local filesystem path the downloaded file is written to.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|A function to call once the download completes (success or failure). See the `callback` event below.|
+|progress_callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|A function to call repeatedly while the download is in progress. See the `Callback - progress` event below.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once, when the download finishes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_title_storage_delete_cache"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID.|
+|result|[EpicTitleStorageReadFileCallbackInfo](title_storage#epictitlestoragereadfilecallbackinfo)||
 
 <br>
 
-**Example:**
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm) - progress
 
-```gml
-identifier = eos_title_storage_delete_cache(user_id);
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Called zero or more times while the download is in progress, before the `callback` event fires.
 
-```gml
-if (async_load[? "type"] == "eos_title_storage_delete_cache")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicTitleStorageReadFileProgressCallbackInfo](title_storage#epictitlestoragereadfileprogresscallbackinfo)||
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_title_storage_get_file_metadata_count
+# eos_titlestorage_file_transfer_request_cancel_request
 
-**Epic Online Services Function:** [EOS_TitleStorage_GetFileMetadataCount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_GetFileMetadataCount/index.html)
+**Epic Online Services Function:** [EOS_TitleStorageFileTransferRequest_CancelRequest](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-file-transfer-request-cancel-request)
 
-This function gets the count of files we have previously queried information for and files we have previously read from / written to.
+Cancels an in-progress [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file) transfer for the given filename. The transfer's `callback` will still fire, reporting a non-success result code.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_titlestorage_file_transfer_request_cancel_request(filename)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filename of the transfer to cancel, as passed to [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file).<br><br>> [!NOTE]<br>><br>>  Fails silently (sets [eos_api_last_error](general#eos_api_last_error)) if there is no active transfer for this filename.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_titlestorage_delete_cache
+
+**Epic Online Services Function:** [EOS_TitleStorage_DeleteCache](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-title-storage-delete-cache)
+
+Removes previously cached data for a given user from the local filesystem cache used internally by the SDK. This does not touch the copies stored on Epic's backend.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_titlestorage_delete_cache(local_user_id, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request. May be `""` - see the `local_user_id` note on [Title Storage](title_storage).|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|A function to call once the request completes. See the `callback` event below.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once, when the cache-clear operation completes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicTitleStorageDeleteCacheCallbackInfo](title_storage#epictitlestoragedeletecachecallbackinfo)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicTitleStorageReadResult
+
+**Epic Online Services Enum:** [EOS_TitleStorage_EReadResult](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-title-storage-e-read-result) - describes how a single chunk of a file read completed, at the SDK level.
 
 > [!NOTE]
 >
->  Requires a previous call to [eos_title_storage_query_file_list](title_storage#eos_title_storage_query_file_list) to store values in cache.
+>  This extension handles read-chunk streaming to disk internally (see [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file)) - this constant isn't currently surfaced through any GML function or callback parameter, it's documented here for completeness against the generated API surface.
 
 <br>
 
-**Syntax:**
-
-> ```gml
-> eos_title_storage_get_file_metadata_count(user_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is requesting file metadata.|
+|Member|Description|
+|----|----|
+|`ContinueReading`|The read operation should continue.|
+|`FailRequest`|The read operation should terminate in failure.|
+|`CancelRequest`|The read operation should terminate as cancelled.|
 
 <br>
 
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-var _count = eos_title_storage_get_file_metadata_count(user_id);
-for(var i = 0 ; i < _count ; i ++)
-{
-    var _struct = eos_title_storage_copy_file_metadata_at_index(user_id, i);
-    var _filename = _struct.filename;
-}
-```
-The above code shows an example of how the function should be used. After a successful call to [eos_title_storage_query_file_list](title_storage#eos_title_storage_query_file_list), the function [eos_title_storage_get_file_metadata_count](title_storage#eos_title_storage_get_file_metadata_count) will return the number of entries in the query array which can then be accessed using the [eos_title_storage_copy_file_metadata_at_index](title_storage#eos_title_storage_copy_file_metadata_at_index) function.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_title_storage_query_file
+# EpicTitleStorageFileMetadata
 
-**Epic Online Services Function:** [EOS_TitleStorage_QueryFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_QueryFile/index.html)
-
-This function queries a specific file's metadata, such as file names, size, and a MD5 hash of the data. This is not required before a file may be opened.
-
-Once a file has been queried, its metadata will be available by the [eos_title_storage_copy_file_metadata_at_index](title_storage#eos_title_storage_copy_file_metadata_at_index) and [eos_title_storage_copy_file_metadata_by_filename](title_storage#eos_title_storage_copy_file_metadata_by_filename) functions.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_title_storage_query_file(user_id, filename)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user requesting file metadata|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The requested file's name|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_title_storage_query_file"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_title_storage_query_file(user_id, "myFile.dat");
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_title_storage_query_file")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_title_storage_query_file_list
-
-**Epic Online Services Function:** [EOS_TitleStorage_QueryFileList](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_QueryFileList/index.html)
-
-This function queries the file metadata, such as file names, size, and a MD5 hash of the data, for all files available for current user based on their settings (such as game role) and tags provided. This is not required before a file can be downloaded by name.
-
-Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call one of the following functions:
-
-* [eos_title_storage_copy_file_metadata_at_index](title_storage#eos_title_storage_copy_file_metadata_at_index)
-* [eos_title_storage_copy_file_metadata_by_filename](title_storage#eos_title_storage_copy_file_metadata_by_filename)
-* [eos_title_storage_get_file_metadata_count](title_storage#eos_title_storage_get_file_metadata_count)
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_title_storage_query_file_list(user_id, tag)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who requested file metadata|
-|tag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) or [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|List of tags to use for lookup, either a [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) (single tag) or an [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of strings (multiple tags)|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_title_storage_query_file_list"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_title_storage_query_file_list(user_id, "Tag1");
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_title_storage_query_file_list")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_title_storage_read_file
-
-**Epic Online Services Function:** [EOS_TitleStorage_ReadFile](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorage_ReadFile/index.html)
-
-This function retrieves the contents of a specific file, potentially downloading the contents if we do not have a local copy, from the cloud. This request will occur asynchronously, potentially over multiple frames.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_title_storage_read_file(user_id, filename, path)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID of the local user who is reading the requested file|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file name to read; this file must already exist|
-|path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Local path where save the file|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_title_storage_read_file"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_title_storage_read_file(user_id, "Preferences.json", "/path/to/save/Preferences.json");
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_title_storage_read_file")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_title_storage_file_transfer_request_cancel_request
-
-**Epic Online Services Function:** [EOS_TitleStorageFileTransferRequest_CancelRequest](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/TitleStorage/EOS_TitleStorageFileTransferRequest_CancelRequest/index.html)
-
-This function attempts to cancel this file request in progress. This is a best-effort command and is not guaranteed to be successful if the request has completed before this function is called.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_title_storage_file_transfer_request_cancel_request(filename)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Filename contained in the process to cancel|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_title_storage_file_transfer_request_cancel_request"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_title_storage_file_transfer_request_cancel_request("myFile.txt");
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_title_storage_file_transfer_request_cancel_request")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# TitleFileMetadata
-
-The player file metadata is represented by a struct and contains metadata information for a specific title file.
+Cached metadata for a single file in title storage, as last reported by [eos_titlestorage_query_file](title_storage#eos_titlestorage_query_file)/[eos_titlestorage_query_file_list](title_storage#eos_titlestorage_query_file_list).
 
 This struct is referenced by the following functions:
 
-* [eos_title_storage_copy_file_metadata_at_index](title_storage#eos_title_storage_copy_file_metadata_at_index)
-* [eos_title_storage_copy_file_metadata_by_filename](title_storage#eos_title_storage_copy_file_metadata_by_filename)
+* [eos_titlestorage_copy_file_metadata_at_index](title_storage#eos_titlestorage_copy_file_metadata_at_index)
+* [eos_titlestorage_copy_file_metadata_by_filename](title_storage#eos_titlestorage_copy_file_metadata_by_filename)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|status|[EOS_RESULT](general#eos_result)|The status code of the request|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A text representation of the status code|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file's name|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total size of the file in bytes (includes the file header in addition to the file contents)|
-|md5_hash|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The MD5 Hash of the entire file (including additional file header), in hex digits|
-|size_unencrypted|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data (payload) in file in unencrypted (original) form.|
+|file_size_bytes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Size, in bytes, of the file as stored (possibly encrypted) in the cloud.|
+|md5_hash|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|MD5 hash of the file's contents.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the file.|
+|unencrypted_data_size_bytes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Size, in bytes, of the file's contents once decrypted.|
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicTitleStorageQueryFileCallbackInfo
+
+Result of a call to [eos_titlestorage_query_file](title_storage#eos_titlestorage_query_file).
+
+This struct is referenced by the following functions:
+
+* [eos_titlestorage_query_file](title_storage#eos_titlestorage_query_file)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the query succeeded; an error code otherwise.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID that made the request.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicTitleStorageQueryFileListCallbackInfo
+
+Result of a call to [eos_titlestorage_query_file_list](title_storage#eos_titlestorage_query_file_list).
+
+This struct is referenced by the following functions:
+
+* [eos_titlestorage_query_file_list](title_storage#eos_titlestorage_query_file_list)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the query succeeded; an error code otherwise.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID that made the request.|
+|file_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of files found, matching what [eos_titlestorage_get_file_metadata_count](title_storage#eos_titlestorage_get_file_metadata_count) will return.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicTitleStorageReadFileCallbackInfo
+
+Result of a call to [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file).
+
+This struct is referenced by the following functions:
+
+* [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the file downloaded and was written to disk successfully; an error code otherwise (including if the local write failed or the transfer was cancelled).|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID that made the request.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file that was being downloaded.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicTitleStorageReadFileProgressCallbackInfo
+
+Progress update for an in-flight [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file) download.
+
+This struct is referenced by the following functions:
+
+* [eos_titlestorage_read_file](title_storage#eos_titlestorage_read_file)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID that made the request.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file being downloaded.|
+|bytes_transferred|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of bytes downloaded so far.|
+|total_file_size_bytes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Total size of the file being downloaded, in bytes.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicTitleStorageDeleteCacheCallbackInfo
+
+Result of a call to [eos_titlestorage_delete_cache](title_storage#eos_titlestorage_delete_cache).
+
+This struct is referenced by the following functions:
+
+* [eos_titlestorage_delete_cache](title_storage#eos_titlestorage_delete_cache)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the cache was cleared successfully; an error code otherwise.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID whose cache was cleared.|
+
+<br>
+
+
+---

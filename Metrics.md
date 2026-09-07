@@ -4,7 +4,7 @@
 
 **Epic Online Services Interface:** [Metrics Interface](https://dev.epicgames.com/docs/game-services/eos-metrics-interface)
 
-The [Metrics Interface](https://dev.epicgames.com/docs/game-services/eos-metrics-interface) tracks your game's usage and populates the **Game Analytics dashboard** in the **Developer Portal**. This data includes active, online instances of the game's client and server, and past sessions played by local players.
+The [Metrics Interface](https://dev.epicgames.com/docs/game-services/eos-metrics-interface) reports your game's play-session activity to the **Game Analytics** dashboard in the Developer Portal, tracking active client/server instances and past local-player sessions.
 
 ## Functions
 
@@ -15,10 +15,10 @@ These functions are provided for handling metrics:
 
 ## Constants
 
-These are the constants used by this API:
+These are the constants used by this module:
 
-* [EOS_METRICS_ACCOUNT_ID_TYPE](metrics#eos_metrics_account_id_type)
-* [EOS_USER_CONTROLLER_TYPE](metrics#eos_user_controller_type)
+* [EpicMetricsAccountIdType](metrics#epicmetricsaccountidtype)
+* [EpicUserControllerType](metrics#epicusercontrollertype)
 
 <br>
 
@@ -30,28 +30,24 @@ These are the constants used by this API:
 
 **Epic Online Services Function:** [EOS_Metrics_BeginPlayerSession](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Metrics/EOS_Metrics_BeginPlayerSession/index.html)
 
-This function logs the start of a new game session for a local player. The game client should call this function whenever it joins into a new multiplayer, peer-to-peer or single player game session. Each call to [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session) must be matched with a corresponding call to [eos_metrics_end_player_session](metrics#eos_metrics_end_player_session).
+This function logs the start of a new game session for a local player. Call it whenever the game client joins a new multiplayer, peer-to-peer, or single-player session. Each call must be matched with a corresponding call to [eos_metrics_end_player_session](metrics#eos_metrics_end_player_session).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_metrics_begin_player_session(account_id, display_name, account_id_type, controller_type, server_ip, game_session_id=undefined)
+> eos_metrics_begin_player_session(account_id, account_id_type, display_name, controller_type, server_ip, game_session_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An Epic Account ID. Set this field when `account_id_type` is set to `EOS_METRICS_ACCOUNT_ID_TYPE.EPIC`.|
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An Epic Account ID or an external service account ID, depending on `account_id_type`.|
+|account_id_type|[EpicMetricsAccountIdType](metrics#epicmetricsaccountidtype)|Whether `account_id` is an Epic Account ID or an external account ID.|
 |display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The in-game display name for the user.|
-|account_id_type|[EOS_METRICS_ACCOUNT_ID_TYPE](metrics#eos_metrics_account_id_type)|Account ID type that is set in the union.|
-|controller_type|[EOS_USER_CONTROLLER_TYPE](metrics#eos_user_controller_type)|The user's game controller type.|
-|server_ip|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|IP address of the game server hosting the game session. For a localhost session, set to `undefined`. If both IPv4 and IPv6 addresses are available, use the **IPv6** address.|
-|game_session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Optional, application-defined custom match session identifier. If the identifier is not used, set to `undefined` which will be shown in the Played Sessions listing at the user profile dashboard.|
-
-<br>
-
- <br>
+|controller_type|[EpicUserControllerType](metrics#epicusercontrollertype)|The user's game controller type.|
+|server_ip|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|IP address of the game server hosting the session. Pass an empty string for a local/host session.|
+|game_session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Application-defined match/session identifier shown in the Played Sessions listing on the user's profile dashboard. Pass an empty string if unused.|
 
 <br>
 
@@ -64,24 +60,23 @@ This function logs the start of a new game session for a local player. The game 
 **Example:**
 
 ```gml
-var _struct = eos_metrics_begin_player_session(
-        account_id,
-        "YYEpicGames",
-        EOS_METRICS_ACCOUNT_ID_TYPE.EPIC,
-        EOS_USER_CONTROLLER_TYPE.MOUSE_KEYBOARD,
-        "No Server",
-        "AnyRandomIDString");
+var _result = eos_metrics_begin_player_session(
+    account_id,
+    EpicMetricsAccountIdType.Epic,
+    "PlayerOne",
+    EpicUserControllerType.MouseKeyboard,
+    "",
+    "");
 
-if(_struct.status != EOS_RESULT.SUCCESS)
+if (_result != EpicResult.Success)
 {
     show_debug_message("eos_metrics_begin_player_session failed");
 }
 ```
-The above code shows an example of how the function should be used.
+The above code begins a metrics session for the local Epic account, playing with mouse and keyboard on a local session.
 
 <br>
 
-<br>
 
 ---
 
@@ -91,24 +86,23 @@ The above code shows an example of how the function should be used.
 
 **Epic Online Services Function:** [EOS_Metrics_EndPlayerSession](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Metrics/EOS_Metrics_EndPlayerSession/index.html)
 
-This function logs the end of a game session for a local player. Call once when the game client leaves the active game session. Each call to [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session) must be matched with a corresponding call to [eos_metrics_end_player_session](metrics#eos_metrics_end_player_session).
+This function logs the end of a game session for a local player. Call once when the game client leaves the session started by [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_metrics_end_player_session(account_id, account_id_type)
+> eos_metrics_end_player_session(account_id, account_id_type, controller_type, server_ip, game_session_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Set this field when `account_id_type` is set to `EOS_METRICS_ACCOUNT_ID_TYPE.EPIC`|
-|account_id_type|[EOS_METRICS_ACCOUNT_ID_TYPE](metrics#eos_metrics_account_id_type)|The Account ID type that is set in the union|
-
-<br>
-
- <br>
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The same account identifier passed to [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session) for this session.|
+|account_id_type|[EpicMetricsAccountIdType](metrics#epicmetricsaccountidtype)|Whether `account_id` is an Epic Account ID or an external account ID. Must match what was passed to [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session).|
+|controller_type|[EpicUserControllerType](metrics#epicusercontrollertype)|The user's game controller type.|
+|server_ip|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|IP address of the game server hosting the session.|
+|game_session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Application-defined match/session identifier.|
 
 <br>
 
@@ -116,29 +110,38 @@ This function logs the end of a game session for a local player. Call once when 
 
 > [EpicResult](general#epicresult)
 
+> [!NOTE]
+>
+>  The SDK's End Player Session call only requires the account and its type; `controller_type`/`server_ip`/`game_session_id` are accepted by this function for symmetry with [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session) but are not sent as part of the end-session request.
+
 <br>
 
 **Example:**
 
 ```gml
-var _struct = eos_metrics_end_player_session(account_id, EOS_METRICS_ACCOUNT_ID_TYPE.EPIC);
-show_debug_message("eos_metrics_end_player_session: " + string(_struct.status_message));
+var _result = eos_metrics_end_player_session(
+    account_id,
+    EpicMetricsAccountIdType.Epic,
+    EpicUserControllerType.MouseKeyboard,
+    "",
+    "");
+
+show_debug_message("eos_metrics_end_player_session: " + string(_result));
 ```
-The above code shows an example of how the function should be used.
+The above code ends the metrics session started earlier for the local Epic account.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_METRICS_ACCOUNT_ID_TYPE
+# EpicUserControllerType
 
-**Epic Online Services Enum:** [EOS_EMetricsAccountIdType](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-metrics-account-id-type)
+**Epic Online Services Enum:** [EOS_EUserControllerType](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-user-controller-type)
 
-These constants are used to describe the account ID type.
+Describes the type of controller in use during the player session.
 
 These constants are referenced by the following functions:
 
@@ -149,32 +152,37 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`EPIC`|An Epic Account ID|
-|`EXTERNAL`|An external service Account ID|
+|`Unknown`|The controller type is unknown.|
+|`MouseKeyboard`|Mouse and keyboard.|
+|`GamepadControl`|Gamepad.|
+|`TouchControl`|Touch controls.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_USER_CONTROLLER_TYPE
+# EpicMetricsAccountIdType
 
-**Epic Online Services Enum:** [EOS_EUserControllerType](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-user-controller-type)
+**Epic Online Services Enum:** [EOS_EMetricsAccountIdType](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-metrics-account-id-type)
 
-These constants are used to describe the type of controller being used during the current player session.
+Describes which kind of account identifier is being passed to [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session)/[eos_metrics_end_player_session](metrics#eos_metrics_end_player_session).
 
 These constants are referenced by the following functions:
 
 * [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session)
+* [eos_metrics_end_player_session](metrics#eos_metrics_end_player_session)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`UNKNOWN`|The game controller type is unknown|
-|`MOUSE_KEYBOARD`|Mouse and keyboard controller|
-|`GAMEPAD_CONTROL`|Gamepad controller|
-|`TOUCH_CONTROL`|Touch controller|
+|`Epic`|An Epic Account ID.|
+|`External`|An external service account ID.|
 
 <br>
+
+
+---

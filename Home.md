@@ -11,8 +11,9 @@ See the [official page](https://dev.epicgames.com/docs/services/en-US/index.html
 
 Follow these guides to get yourself going on everything you need for your new game:
 
-* [Setup Guide](setup)
+* [Getting Started](getting_started)
 * [Logging In](logging_in)
+* [Extension Options](extension_options)
 
 ## Modules
 
@@ -25,15 +26,19 @@ This extension API presents a variety of modules that can be used to push your g
 * [Achievements](achievements)
 * [Auth](auth)
 * [Connect](connect)
+* [Custom Invites](custom_invites)
 * [Ecom](ecom)
 * [Friends](friends)
 * [Leaderboards](leaderboards)
 * [Lobbies](lobbies)
+* [Logging](logging)
 * [Metrics](metrics)
 * [P2P](p2p)
 * [Platform](platform)
 * [Player Data Storage](player_data_storage)
+* [Presence](presence)
 * [Progression Snapshot](progression_snapshot)
+* [Reports](reports)
 * [RTC](rtc)
 * [Sanctions](sanctions)
 * [Sessions](sessions)
@@ -45,7 +50,8 @@ This extension API presents a variety of modules that can be used to push your g
 
 ## Result Constants
 
-This extension API can return a large set of result constants depending on the function being called. See [EOS_RESULT](general#eos_result) for the full list.
+This extension API can return a large set of result constants depending on the function being called. See [EpicResult](general#epicresult) for the full list.
+
 
 <br>
 

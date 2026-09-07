@@ -2,152 +2,111 @@
 
 # **Sessions**
 
-**Epic Online Services Interface**: [Sessions Interface](https://dev.epicgames.com/docs/api-ref/interfaces/sessions)
+**Epic Online Services Interface:** [Sessions Interface](https://dev.epicgames.com/docs/game-services/eos-sessions-interface)
 
-Epic Online Services (EOS) gives players the ability to host, find, and interact with online gaming sessions through the Sessions Interface. A session can be short, like filling a certain number of player slots before starting a game, then disbanding after the game ends, or it could be longer, like keeping track of a game that cycles through matches on multiple maps or levels. The Sessions Interface also manages game-specific data that supports the back-end service searching and matchmaking functionality. For more information on the considerations you should take for matchmaking, see the documentation: [Security Considerations](https://dev.epicgames.com/docs/en-US/game-services/lobbies-and-sessions/security-considerations) section.
+The [Sessions Interface](https://dev.epicgames.com/docs/game-services/eos-sessions-interface) lets
+players create, search for, join, and leave online game sessions - the general-purpose matchmaking
+building block for match-based games. If you need a persistent group of players who stick together
+across matches, see [Lobbies](lobbies) instead.
 
 > [!NOTE]
 >
->  See the [Sessions Introduction](https://dev.epicgames.com/docs/game-services/lobbies-and-sessions/sessions/sessions-intro) for a more detailed guide.
-
-## Session Handles
-
-Sessions in Epic Online Services make use of session handles. Before you can use certain functions you need to obtain a valid handle for that which you're trying to do. The handles themselves are kept by the extension. However, whenever you request a handle, you should still manually release it afterwards, once you are done using it.
-
-The following is an overview of the different session handles and the functions you can use to obtain and release them and the functions that require them.
-
-### OutSessionSearchHandle
-
-* Obtain:
-  * [eos_sessions_create_session_search](sessions#eos_sessions_create_session_search)
-* Used by:
-  * [eos_session_search_copy_search_result_by_index](sessions#eos_session_search_copy_search_result_by_index)
-  * [eos_session_search_find](sessions#eos_session_search_find)
-  * [eos_session_search_get_search_result_count](sessions#eos_session_search_get_search_result_count)
-  * [eos_session_search_remove_parameter](sessions#eos_session_search_remove_parameter)
-  * [eos_session_search_set_max_results](sessions#eos_session_search_set_max_results)
-  * [eos_session_search_set_parameter](sessions#eos_session_search_set_parameter)
-  * [eos_session_search_set_session_id](sessions#eos_session_search_set_session_id)
-  * [eos_session_search_set_target_user_id](sessions#eos_session_search_set_target_user_id)
-* Release:
-  * [eos_session_search_release](sessions#eos_session_search_release)
-
-### SessionDetails
-
-* Obtain:
-  * [eos_sessions_copy_session_handle_by_invite_id](sessions#eos_sessions_copy_session_handle_by_invite_id)
-  * [eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id)
-  * [eos_sessions_copy_session_handle_for_presence](sessions#eos_sessions_copy_session_handle_for_presence)
-  * [eos_session_search_copy_search_result_by_index](sessions#eos_session_search_copy_search_result_by_index)
-* Used by:
-  * [eos_session_details_copy_info](sessions#eos_session_details_copy_info)
-  * [eos_session_details_copy_session_attribute_by_index](sessions#eos_session_details_copy_session_attribute_by_index)
-  * [eos_session_details_copy_session_attribute_by_key](sessions#eos_session_details_copy_session_attribute_by_key)
-  * [eos_session_details_get_session_attribute_count](sessions#eos_session_details_get_session_attribute_count)
-  * [eos_sessions_join_session](sessions#eos_sessions_join_session)
-* Release:
-  * [eos_session_details_release](sessions#eos_session_details_release)
-
-### SessionModification
-
-* Obtain:
-  * [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification)
-  * [eos_sessions_update_session_modification](sessions#eos_sessions_update_session_modification)
-* Used by:
-  * [eos_session_modification_add_attribute](sessions#eos_session_modification_add_attribute)
-  * [eos_session_modification_remove_attribute](sessions#eos_session_modification_remove_attribute)
-  * [eos_session_modification_set_allowed_platform_ids](sessions#eos_session_modification_set_allowed_platform_ids)
-  * [eos_session_modification_set_bucket_id](sessions#eos_session_modification_set_bucket_id)
-  * [eos_session_modification_set_host_address](sessions#eos_session_modification_set_host_address)
-  * [eos_session_modification_set_invites_allowed](sessions#eos_session_modification_set_invites_allowed)
-  * [eos_session_modification_set_join_in_progress_allowed](sessions#eos_session_modification_set_join_in_progress_allowed)
-  * [eos_session_modification_set_max_players](sessions#eos_session_modification_set_max_players)
-  * [eos_session_modification_set_permission_level](sessions#eos_session_modification_set_permission_level)
-  * [eos_sessions_update_session](sessions#eos_sessions_update_session)
-* Release:
-  * [eos_session_modification_release](sessions#eos_session_modification_release)
+>  A session is built/modified through a "session modification" handle: create one with [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification), configure it with the `eos_sessions_session_modification_*` setters, then publish it with [eos_sessions_update_session](sessions#eos_sessions_update_session).
 
 ## Functions
 
-This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
+Notifications:
 
-* [eos_active_session_copy_info](sessions#eos_active_session_copy_info)
-* [eos_active_session_get_registered_player_by_index](sessions#eos_active_session_get_registered_player_by_index)
-* [eos_active_session_get_registered_player_count](sessions#eos_active_session_get_registered_player_count)
-* [eos_session_details_copy_info](sessions#eos_session_details_copy_info)
-* [eos_session_details_copy_session_attribute_by_index](sessions#eos_session_details_copy_session_attribute_by_index)
-* [eos_session_details_copy_session_attribute_by_key](sessions#eos_session_details_copy_session_attribute_by_key)
-* [eos_session_details_get_session_attribute_count](sessions#eos_session_details_get_session_attribute_count)
-* [eos_session_details_release](sessions#eos_session_details_release)
-* [eos_session_modification_add_attribute](sessions#eos_session_modification_add_attribute)
-* [eos_session_modification_release](sessions#eos_session_modification_release)
-* [eos_session_modification_remove_attribute](sessions#eos_session_modification_remove_attribute)
-* [eos_session_modification_set_allowed_platform_ids](sessions#eos_session_modification_set_allowed_platform_ids)
-* [eos_session_modification_set_bucket_id](sessions#eos_session_modification_set_bucket_id)
-* [eos_session_modification_set_host_address](sessions#eos_session_modification_set_host_address)
-* [eos_session_modification_set_invites_allowed](sessions#eos_session_modification_set_invites_allowed)
-* [eos_session_modification_set_join_in_progress_allowed](sessions#eos_session_modification_set_join_in_progress_allowed)
-* [eos_session_modification_set_max_players](sessions#eos_session_modification_set_max_players)
-* [eos_session_modification_set_permission_level](sessions#eos_session_modification_set_permission_level)
-* [eos_session_search_copy_search_result_by_index](sessions#eos_session_search_copy_search_result_by_index)
-* [eos_session_search_find](sessions#eos_session_search_find)
-* [eos_session_search_get_search_result_count](sessions#eos_session_search_get_search_result_count)
-* [eos_session_search_release](sessions#eos_session_search_release)
-* [eos_session_search_remove_parameter](sessions#eos_session_search_remove_parameter)
-* [eos_session_search_set_max_results](sessions#eos_session_search_set_max_results)
-* [eos_session_search_set_parameter](sessions#eos_session_search_set_parameter)
-* [eos_session_search_set_session_id](sessions#eos_session_search_set_session_id)
-* [eos_session_search_set_target_user_id](sessions#eos_session_search_set_target_user_id)
-* [eos_sessions_add_notify_join_session_accepted](sessions#eos_sessions_add_notify_join_session_accepted)
-* [eos_sessions_add_notify_leave_session_requested](sessions#eos_sessions_add_notify_leave_session_requested)
-* [eos_sessions_add_notify_send_session_native_invite_requested](sessions#eos_sessions_add_notify_send_session_native_invite_requested)
-* [eos_sessions_add_notify_session_invite_accepted](sessions#eos_sessions_add_notify_session_invite_accepted)
-* [eos_sessions_add_notify_session_invite_rejected](sessions#eos_sessions_add_notify_session_invite_rejected)
+* [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification)
+* [eos_sessions_session_modification_release](sessions#eos_sessions_session_modification_release)
+* [eos_sessions_update_session](sessions#eos_sessions_update_session)
+* [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session)
+* [eos_sessions_start_session](sessions#eos_sessions_start_session)
+* [eos_sessions_end_session](sessions#eos_sessions_end_session)
+* [eos_sessions_join_session](sessions#eos_sessions_join_session)
+* [eos_sessions_register_players](sessions#eos_sessions_register_players)
+* [eos_sessions_unregister_players](sessions#eos_sessions_unregister_players)
+* [eos_sessions_create_session_search](sessions#eos_sessions_create_session_search)
+* [eos_sessions_session_search_release](sessions#eos_sessions_session_search_release)
+* [eos_sessions_session_search_set_session_id](sessions#eos_sessions_session_search_set_session_id)
+* [eos_sessions_session_search_set_target_user_id](sessions#eos_sessions_session_search_set_target_user_id)
+* [eos_sessions_session_search_set_parameter](sessions#eos_sessions_session_search_set_parameter)
+* [eos_sessions_session_search_remove_parameter](sessions#eos_sessions_session_search_remove_parameter)
+* [eos_sessions_session_search_find](sessions#eos_sessions_session_search_find)
+* [eos_sessions_session_search_get_search_result_count](sessions#eos_sessions_session_search_get_search_result_count)
+* [eos_sessions_session_search_copy_search_result_by_index](sessions#eos_sessions_session_search_copy_search_result_by_index)
+* [eos_sessions_session_details_release](sessions#eos_sessions_session_details_release)
+* [eos_sessions_copy_active_session_handle](sessions#eos_sessions_copy_active_session_handle)
+* [eos_sessions_active_session_release](sessions#eos_sessions_active_session_release)
+* [eos_sessions_active_session_copy_info](sessions#eos_sessions_active_session_copy_info)
 * [eos_sessions_copy_session_handle_by_invite_id](sessions#eos_sessions_copy_session_handle_by_invite_id)
 * [eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id)
-* [eos_sessions_copy_session_handle_for_presence](sessions#eos_sessions_copy_session_handle_for_presence)
-* [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification)
-* [eos_sessions_create_session_search](sessions#eos_sessions_create_session_search)
-* [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session)
-* [eos_sessions_dump_session_state](sessions#eos_sessions_dump_session_state)
-* [eos_sessions_end_session](sessions#eos_sessions_end_session)
+* [eos_sessions_session_details_copy_info](sessions#eos_sessions_session_details_copy_info)
+* [eos_sessions_session_details_get_session_attribute_count](sessions#eos_sessions_session_details_get_session_attribute_count)
+* [eos_sessions_session_details_copy_session_attribute_by_index](sessions#eos_sessions_session_details_copy_session_attribute_by_index)
+* [eos_sessions_session_details_copy_session_attribute_by_key](sessions#eos_sessions_session_details_copy_session_attribute_by_key)
+* [eos_sessions_active_session_get_registered_player_count](sessions#eos_sessions_active_session_get_registered_player_count)
+* [eos_sessions_active_session_get_registered_player_by_index](sessions#eos_sessions_active_session_get_registered_player_by_index)
+* [eos_sessions_session_modification_set_bucket_id](sessions#eos_sessions_session_modification_set_bucket_id)
+* [eos_sessions_session_modification_set_host_address](sessions#eos_sessions_session_modification_set_host_address)
+* [eos_sessions_session_modification_set_permission_level](sessions#eos_sessions_session_modification_set_permission_level)
+* [eos_sessions_session_modification_set_join_in_progress_allowed](sessions#eos_sessions_session_modification_set_join_in_progress_allowed)
+* [eos_sessions_session_modification_set_max_players](sessions#eos_sessions_session_modification_set_max_players)
+* [eos_sessions_session_modification_set_invites_allowed](sessions#eos_sessions_session_modification_set_invites_allowed)
+* [eos_sessions_session_modification_add_attribute_string](sessions#eos_sessions_session_modification_add_attribute_string)
+* [eos_sessions_session_modification_add_attribute_bool](sessions#eos_sessions_session_modification_add_attribute_bool)
+* [eos_sessions_session_modification_add_attribute_double](sessions#eos_sessions_session_modification_add_attribute_double)
+* [eos_sessions_session_modification_remove_attribute](sessions#eos_sessions_session_modification_remove_attribute)
+* [eos_sessions_send_invite](sessions#eos_sessions_send_invite)
+* [eos_sessions_reject_invite](sessions#eos_sessions_reject_invite)
+* [eos_sessions_query_invites](sessions#eos_sessions_query_invites)
 * [eos_sessions_get_invite_count](sessions#eos_sessions_get_invite_count)
 * [eos_sessions_get_invite_id_by_index](sessions#eos_sessions_get_invite_id_by_index)
-* [eos_sessions_is_user_in_session](sessions#eos_sessions_is_user_in_session)
-* [eos_sessions_join_session](sessions#eos_sessions_join_session)
-* [eos_sessions_query_invites](sessions#eos_sessions_query_invites)
-* [eos_sessions_register_players](sessions#eos_sessions_register_players)
-* [eos_sessions_reject_invite](sessions#eos_sessions_reject_invite)
-* [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted)
-* [eos_sessions_remove_notify_leave_session_requested](sessions#eos_sessions_remove_notify_leave_session_requested)
-* [eos_sessions_remove_notify_send_session_native_invite_requested](sessions#eos_sessions_remove_notify_send_session_native_invite_requested)
-* [eos_sessions_remove_notify_session_invite_accepted](sessions#eos_sessions_remove_notify_session_invite_accepted)
+* [eos_sessions_add_notify_session_invite_received](sessions#eos_sessions_add_notify_session_invite_received)
 * [eos_sessions_remove_notify_session_invite_received](sessions#eos_sessions_remove_notify_session_invite_received)
+* [eos_sessions_add_notify_session_invite_accepted](sessions#eos_sessions_add_notify_session_invite_accepted)
+* [eos_sessions_remove_notify_session_invite_accepted](sessions#eos_sessions_remove_notify_session_invite_accepted)
+* [eos_sessions_add_notify_join_session_accepted](sessions#eos_sessions_add_notify_join_session_accepted)
+* [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted)
+* [eos_sessions_add_notify_session_invite_rejected](sessions#eos_sessions_add_notify_session_invite_rejected)
 * [eos_sessions_remove_notify_session_invite_rejected](sessions#eos_sessions_remove_notify_session_invite_rejected)
-* [eos_sessions_send_invite](sessions#eos_sessions_send_invite)
-* [eos_sessions_start_session](sessions#eos_sessions_start_session)
-* [eos_sessions_unregister_players](sessions#eos_sessions_unregister_players)
-* [eos_sessions_update_session](sessions#eos_sessions_update_session)
-* [eos_sessions_update_session_modification](sessions#eos_sessions_update_session_modification)
+* [eos_sessions_add_notify_leave_session_requested](sessions#eos_sessions_add_notify_leave_session_requested)
+* [eos_sessions_remove_notify_leave_session_requested](sessions#eos_sessions_remove_notify_leave_session_requested)
+* [eos_sessions_add_notify_send_session_native_invite_requested](sessions#eos_sessions_add_notify_send_session_native_invite_requested)
+* [eos_sessions_remove_notify_send_session_native_invite_requested](sessions#eos_sessions_remove_notify_send_session_native_invite_requested)
 
 ## Structs
 
 This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
-* [ActiveSessionInfo](sessions#activesessioninfo)
-* [SessionAttribute](sessions#sessionattribute)
-* [SessionDetails_Info](sessions#sessiondetails_info)
-* [SessionDetails_Settings](sessions#sessiondetails_settings)
+* [EpicSessionsUpdateSessionCallbackInfo](sessions#epicsessionsupdatesessioncallbackinfo)
+* [EpicSessionsDestroySessionCallbackInfo](sessions#epicsessionsdestroysessioncallbackinfo)
+* [EpicSessionsStartSessionCallbackInfo](sessions#epicsessionsstartsessioncallbackinfo)
+* [EpicSessionsEndSessionCallbackInfo](sessions#epicsessionsendsessioncallbackinfo)
+* [EpicSessionsJoinSessionCallbackInfo](sessions#epicsessionsjoinsessioncallbackinfo)
+* [EpicSessionsRegisterPlayersCallbackInfo](sessions#epicsessionsregisterplayerscallbackinfo)
+* [EpicSessionsUnregisterPlayersCallbackInfo](sessions#epicsessionsunregisterplayerscallbackinfo)
+* [EpicSessionsFindCallbackInfo](sessions#epicsessionsfindcallbackinfo)
+* [EpicSessionDetailsInfo](sessions#epicsessiondetailsinfo)
+* [EpicActiveSessionInfo](sessions#epicactivesessioninfo)
+* [EpicSessionsSessionInviteReceivedCallbackInfo](sessions#epicsessionssessioninvitereceivedcallbackinfo)
+* [EpicSessionsSessionInviteAcceptedCallbackInfo](sessions#epicsessionssessioninviteacceptedcallbackinfo)
+* [EpicSessionsJoinSessionAcceptedCallbackInfo](sessions#epicsessionsjoinsessionacceptedcallbackinfo)
+* [EpicSessionDetailsAttribute](sessions#epicsessiondetailsattribute)
+* [EpicSessionsSendInviteCallbackInfo](sessions#epicsessionssendinvitecallbackinfo)
+* [EpicSessionsRejectInviteCallbackInfo](sessions#epicsessionsrejectinvitecallbackinfo)
+* [EpicSessionsQueryInvitesCallbackInfo](sessions#epicsessionsqueryinvitescallbackinfo)
+* [EpicSessionsSessionInviteRejectedCallbackInfo](sessions#epicsessionssessioninviterejectedcallbackinfo)
+* [EpicSessionsLeaveSessionRequestedCallbackInfo](sessions#epicsessionsleavesessionrequestedcallbackinfo)
+* [EpicSessionsSendSessionNativeInviteRequestedCallbackInfo](sessions#epicsessionssendsessionnativeinviterequestedcallbackinfo)
 
 ## Constants
 
 This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-* [EOS_ATTRIBUTE_TYPE](sessions#eos_attribute_type)
-* [EOS_ONLINE_SESSION_PERMISSION_LEVEL](sessions#eos_online_session_permission_level)
-* [EOS_ONLINE_SESSION_STATE](sessions#eos_online_session_state)
-* [EOS_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE](sessions#eos_session_attribute_advertisement_type)
-* [EOS_SESSIONS_MAX_SEARCH_RESULTS](sessions#eos_sessions_max_search_results)
+* [EpicOnlineSessionState](sessions#epiconlinesessionstate)
+* [EpicSessionAttributeAdvertisementType](sessions#epicsessionattributeadvertisementtype)
+* [EpicOnlineSessionPermissionLevel](sessions#epiconlinesessionpermissionlevel)
 
 <br>
 
@@ -155,100 +114,36 @@ This module includes a set of predefined constants that can be utilized for vari
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_active_session_copy_info
+# eos_sessions_create_session_modification
 
-**Epic Online Services Function:** [EOS_ActiveSession_CopyInfo](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-active-session-copy-info)
+**Epic Online Services Function:** [EOS_Sessions_CreateSessionModification](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-create-session-modification)
 
-This function is used to immediately retrieve a copy of active session information. The returned struct will be empty if the result is not `EOS_RESULT.SUCCESS`.
+Creates a session modification handle. This handle is used to build up the settings for a brand new
+session (an empty `session_id` lets the backend assign one) before calling [eos_sessions_update_session](sessions#eos_sessions_update_session)
+to publish it. Configure the modification with the `eos_sessions_session_modification_*` functions below.
 
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_active_session_copy_info(session_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [ActiveSessionInfo](sessions#activesessioninfo)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_active_session_get_registered_player_by_index
-
-**Epic Online Services Function:** [EOS_ActiveSession_GetRegisteredPlayerByIndex](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-active-session-get-registered-player-by-index)
-
-This function is used to immediately retrieve individual players registered with the active session.
+> [!NOTE]
+>
+>  `session_id`, when provided, must be 16-64 characters. An empty string is invalid; pass an empty string only when you want the backend to assign an id.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_active_session_get_registered_player_by_index(session_name, player_index)
+> eos_sessions_create_session_modification(session_name, session_id, bucket_id, max_players, local_user_id, presence_enabled, sanctions_enabled, allowed_platform_ids)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session|
-|player_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the registered player to retrieve|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_active_session_get_registered_player_count
-
-**Epic Online Services Function:** [EOS_ActiveSession_GetRegisteredPlayerCount](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-active-session-get-registered-player-count)
-
-This function gets the number of registered players associated with this active session. It returns the number of registered players in the active session or 0 if there is an error.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_active_session_get_registered_player_count(session_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session|
-
-<br>
-
- <br>
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A local, client-side label for this session. Must be unique among your currently active sessions.|
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Backend session id, or an empty string to let the backend assign one.|
+|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A logical bucket for filtering search results (e.g. region/gamemode).|
+|max_players|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Maximum number of players allowed in the session.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID creating the session.|
+|presence_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this is the user's presence session (only one presence session may exist per local user).|
+|sanctions_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether joining players are checked against [Sanctions](sanctions).|
+|allowed_platform_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Platform ids (`EOS_EOnlineExternalAccountType`-style) allowed to join, or an empty array to allow every platform.|
 
 <br>
 
@@ -256,167 +151,49 @@ This function gets the number of registered players associated with this active 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
+A session modification handle (`0` on failure), consumed by [eos_sessions_update_session](sessions#eos_sessions_update_session) or released with [eos_sessions_session_modification_release](sessions#eos_sessions_session_modification_release).
 
 <br>
+
+**Example:**
+
+```gml
+var _mod = eos_sessions_create_session_modification("MySession", "", "region-eu", 4, local_user_id, true, false, []);
+eos_sessions_session_modification_set_permission_level(_mod, EOS_ONLINE_SESSION_PERMISSION_LEVEL.PUBLIC_ADVERTISED);
+eos_sessions_update_session(_mod, function(_result) {
+    show_debug_message($"Session created: {_result.result_code}");
+});
+```
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_session_details_copy_info
+# eos_sessions_session_modification_release
 
-**Epic Online Services Function:** [EOS_SessionDetails_CopyInfo](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-details-copy-info)
+**Epic Online Services Function:** [EOS_SessionModificationHandle_Release](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-handle-release)
 
-This function is used to immediately retrieve a copy of session information from a given source such as a active session or a search result.
+Releases a session modification handle without publishing it. Call this if you decide not to commit
+changes built up with [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification).
+
+> [!NOTE]
+>
+>  You do NOT need to call this after [eos_sessions_update_session](sessions#eos_sessions_update_session) - that function releases the handle internally once it hands the modification off to the SDK.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_session_details_copy_info()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [SessionDetails_Info](sessions#sessiondetails_info)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_details_copy_session_attribute_by_index
-
-**Epic Online Services Function:** [EOS_SessionDetails_CopySessionAttributeByIndex](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-details-copy-session-attribute-by-index)
-
-This function is used to immediately retrieve a copy of session attribution from a given source such as a active session or a search result.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_details_copy_session_attribute_by_index(attr_index)
+> eos_sessions_session_modification_release(modification_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|attr_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the attribute to retrieve|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [SessionAttribute](sessions#sessionattribute)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_details_copy_session_attribute_by_key
-
-**Epic Online Services Function:** [EOS_SessionDetails_CopySessionAttributeByKey](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-details-copy-session-attribute-by-key)
-
-This function is used to immediately retrieve a copy of session attribution from a given source such as a active session or a search result.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_details_copy_session_attribute_by_key(attr_key)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|attr_key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the key to get the session attribution for|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [SessionAttribute](sessions#sessionattribute)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_details_get_session_attribute_count
-
-**Epic Online Services Function:** [EOS_SessionDetails_GetSessionAttributeCount](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-details-get-session-attribute-count)
-
-This function gets the number of attributes associated with this session. It returns the number of attributes on the session or 0 if there is an error.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_details_get_session_attribute_count()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_details_release
-
-**Epic Online Services Function:** [EOS_SessionDetails_Release](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-details-release)
-
-This function releases the memory associated with a single session. This must be called on data retrieved from [eos_session_search_copy_search_result_by_index](sessions#eos_session_search_copy_search_result_by_index).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_details_release()
-> ```
-
-<br>
-
- <br>
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
 
 <br>
 
@@ -426,72 +203,40 @@ This function releases the memory associated with a single session. This must be
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_session_modification_release(_mod);
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_session_modification_add_attribute
+# eos_sessions_update_session
 
-**Epic Online Services Function:** [EOS_SessionModification_AddAttribute](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-add-attribute)
+**Epic Online Services Function:** [EOS_Sessions_UpdateSession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-update-session)
 
-This function associates an attribute with this session. An attribute is something that may or may not be advertised with the session. If advertised, it can be queried for in a search, otherwise the data remains local to the client.
+Publishes a session modification, creating the session on the first call or applying changes on later
+calls. This function consumes and releases `modification_id` - don't call [eos_sessions_session_modification_release](sessions#eos_sessions_session_modification_release) on it afterward.
 
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the attribution is missing information or otherwise invalid
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_session_modification_add_attribute(type, attribute)
+> eos_sessions_update_session(modification_id, callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|type|[EOS_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE](sessions#eos_session_attribute_advertisement_type)|Whether this attribute is advertised with the backend or simply stored locally|
-|attribute|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|A struct with two variables `key` and `value`, representing the key/value pair that describes the attribute to add to the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_release
-
-**Epic Online Services Function:** [EOS_SessionModification_Release](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-release)
-
-This function releases the memory associated with session modification. This must be called on data retrieved from [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification) or [eos_sessions_update_session_modification](sessions#eos_sessions_update_session_modification).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_release()
-> ```
-
-<br>
-
- <br>
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle from [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification).|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
 
 <br>
 
@@ -501,600 +246,804 @@ This function releases the memory associated with session modification. This mus
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once with the outcome of the update.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsUpdateSessionCallbackInfo](sessions#epicsessionsupdatesessioncallbackinfo)||
+
 <br>
+
+**Example:**
+
+```gml
+eos_sessions_update_session(_mod, function(_result) {
+    if (_result.result_code == EPIC_RESULT.SUCCESS)
+    {
+        show_debug_message($"Session '{_result.session_name}' is live ({_result.session_id}).");
+    }
+});
+```
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_session_modification_remove_attribute
+# eos_sessions_destroy_session
 
-**Epic Online Services Function:** [EOS_SessionModification_RemoveAttribute](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-remove-attribute)
+**Epic Online Services Function:** [EOS_Sessions_DestroySession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-destroy-session)
 
-This function removes an attribute from this session.
+Destroys a session that this client is currently in, unregistering every player from it.
 
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if removing this parameter was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the key is empty
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_session_modification_remove_attribute(key)
+> eos_sessions_destroy_session(session_name, callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The session attribute to remove from the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_allowed_platform_ids
-
-**Epic Online Services Function:** [EOS_SessionModification_SetAllowedPlatformIds](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-allowed-platform-ids)
-
-This function sets the Allowed Platform IDs for the session.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-* `EOS_RESULT.INVALID_PARAMETERS` if the attribution is missing information or otherwise invalid
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_allowed_platform_ids(array_ids)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|array_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [EOS_ONLINE_PLATFORM_TYPE](lobbies#eos_online_platform_type)|An array of platform IDs indicating the player platforms allowed to register with the session. The session will be unrestricted if you pass `undefined`.|
-
-<br>
-
- <br>
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
 
 <br>
 
 **Returns:**
 
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_bucket_id
-
-**Epic Online Services Function:** [EOS_SessionModification_SetBucketId](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-bucket-id)
-
-This function sets the bucket ID associated with this session. Values such as region, game mode, etc., can be combined here depending on game need. Setting this is strongly recommended to improve search performance.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the bucket ID is invalid
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_bucket_id(bucket_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The new bucket ID associated with the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_host_address
-
-**Epic Online Services Function:** [EOS_SessionModification_SetHostAddress](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-host-address)
-
-This function sets the host address associated with this session. Setting this is optional, if the value is not set, the SDK will fill the value in from the service. It is useful to set if other addressing mechanisms are desired or if LAN addresses are preferred during development.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the host ID is an empty string
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-> [!NOTE]
->
->  No validation of this value occurs to allow for flexibility in addressing methods.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_host_address(host_address)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|host_address|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string representing the host address for the session, its meaning is up to the application|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_invites_allowed
-
-**Epic Online Services Function:** [EOS_SessionModification_SetInvitesAllowed](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-invites-allowed)
-
-This function allows enabling or disabling invites for this session. The session will also need to have `presence_enabled` true.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_invites_allowed(invites_allowed)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|invites_allowed|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true` then invites can currently be sent for the associated session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_join_in_progress_allowed
-
-**Epic Online Services Function:** [EOS_SessionModification_SetJoinInProgressAllowed](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-join-in-progress-allowed)
-
-This function sets whether or not join in progress is allowed. Once a session is started, it will no longer be visible to search queries unless this flag is set or the session returns to the pending or ended state.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_join_in_progress_allowed(allow_join_in_progress)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|allow_join_in_progress|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the session allows join in progress|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_max_players
-
-**Epic Online Services Function:** [EOS_SessionModification_SetMaxPlayers](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-max-players)
-
-This function sets the maximum number of players allowed in this session. When updating the session, it is not possible to reduce this number below the current number of existing players.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_max_players(max_players)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|max_players|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The max number of players to allow in the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_modification_set_permission_level
-
-**Epic Online Services Function:** [EOS_SessionModification_SetPermissionLevel](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-modification-set-permission-level)
-
-This function sets the session permissions associated with this session. The permissions range from "public" to "invite only" and are described by [EOS_ONLINE_SESSION_PERMISSION_LEVEL](sessions#eos_online_session_permission_level).
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this parameter was successful
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_modification_set_permission_level(permission_level)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|permission_level|[EOS_ONLINE_SESSION_PERMISSION_LEVEL](sessions#eos_online_session_permission_level)|The permission level to set on the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_add_notify_join_session_accepted
-
-**Epic Online Services Function:** [EOS_Sessions_AddNotifyJoinSessionAccepted](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-join-session-accepted)
-
-This function registers to receive notifications when a user accepts a session join game via the social overlay.
-
-> [!NOTE]
->
->  If the returned notification ID is valid, you must call [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted) when you no longer wish to have the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) called.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_add_notify_join_session_accepted()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_add_notify_join_session_accepted"`|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user who initialized the game|
-|ui_event_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UI Event associated with this Join Game event. This should be used with [eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id) to get a handle to be used when calling [eos_sessions_join_session](sessions#eos_sessions_join_session).|
+|result|[EpicSessionsDestroySessionCallbackInfo](sessions#epicsessionsdestroysessioncallbackinfo)||
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_destroy_session("MySession", function(_result) {
+    show_debug_message($"Destroy result: {_result.result_code}");
+});
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_add_notify_leave_session_requested
+# eos_sessions_start_session
 
-**Epic Online Services Function:** [EOS_Sessions_AddNotifyLeaveSessionRequested](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-leave-session-requested)
+**Epic Online Services Function:** [EOS_Sessions_StartSession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-start-session)
 
-This function registers to receive notifications about leave session requests performed by local user via the overlay. When user requests to leave the session in the social overlay, the SDK does not automatically leave the session, it is up to the game to perform any necessary cleanup and call the [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session) method using the `session_name` sent in the notification function.
+Marks a session as started (in progress), which prevents any further joins if `join_in_progress_allowed`
+is false. Only the owning client should call this once gameplay begins.
 
-> [!NOTE]
->
->  If the returned notification ID is valid, you must call [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted) when you no longer wish to have the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) called.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_add_notify_leave_session_requested()
+> eos_sessions_start_session(session_name, callback=undefined)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_add_notify_leave_session_requested"`|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who received the leave session notification.|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session associated with the leave session request.|
+|result|[EpicSessionsStartSessionCallbackInfo](sessions#epicsessionsstartsessioncallbackinfo)||
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_start_session("MySession", function(_result) {
+    show_debug_message($"Start result: {_result.result_code}");
+});
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_add_notify_send_session_native_invite_requested
+# eos_sessions_end_session
 
-**Epic Online Services Function:** [EOS_Sessions_AddNotifySendSessionNativeInviteRequested](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-send-session-native-invite-requested)
+**Epic Online Services Function:** [EOS_Sessions_EndSession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-end-session)
 
-This function registers to receive notifications about a session "INVITE" performed by a local user via the overlay. This is only needed when a configured integrated platform has EOS_IPMF_DisableSDKManagedSessions set. The EOS SDK will then use the state of EOS_IPMF_PreferEOSIdentity and EOS_IPMF_PreferIntegratedIdentity to determine when the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) is triggered.
+Marks a session as no longer in progress (e.g. back to a lobby/waiting state), re-opening it to joins.
 
-> [!NOTE]
->
->  If the returned notification ID is valid, you must call [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted) when you no longer wish to have the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) called.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_add_notify_send_session_native_invite_requested()
+> eos_sessions_end_session(session_name, callback=undefined)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_add_notify_send_session_native_invite_requested"`|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is inviting|
-|target_native_account_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Native Platform Account Type. If only a single integrated platform is configured then this will always reference that platform.|
-|target_user_native_account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Native Platform Account ID of the target user being invited|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The session ID that the user is being invited to|
-|ui_event_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifies this event which will need to be acknowledged with [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id).|
+|result|[EpicSessionsEndSessionCallbackInfo](sessions#epicsessionsendsessioncallbackinfo)||
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_end_session("MySession", function(_result) {
+    show_debug_message($"End result: {_result.result_code}");
+});
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_add_notify_session_invite_accepted
+# eos_sessions_join_session
 
-**Epic Online Services Function:** [EOS_Sessions_AddNotifySessionInviteAccepted](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-session-invite-accepted)
+**Epic Online Services Function:** [EOS_Sessions_JoinSession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-join-session)
 
-This function registers to receive notifications when a user accepts a session invite via the social overlay.
+Joins a session using a session details handle obtained from a search result ([eos_sessions_session_search_copy_search_result_by_index](sessions#eos_sessions_session_search_copy_search_result_by_index))
+or an invite ([eos_sessions_copy_session_handle_by_invite_id](sessions#eos_sessions_copy_session_handle_by_invite_id)/[eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id)).
 
-> [!NOTE]
->
->  If the returned notification ID is valid, you must call [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted) when you no longer wish to have the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) called.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_add_notify_session_invite_accepted()
+> eos_sessions_join_session(session_name, session_details_id, local_user_id, presence_enabled, callback=undefined)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A local label for the joined session, unique among your currently active sessions.|
+|session_details_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session details handle describing the session to join.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID joining the session.|
+|presence_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this becomes the user's presence session.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_add_notify_session_invite_accepted"`|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who accepted the invitation|
-|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invite ID that was accepted|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The session ID that should be used for joining|
-|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who sent the invitation|
+|result|[EpicSessionsJoinSessionCallbackInfo](sessions#epicsessionsjoinsessioncallbackinfo)||
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_join_session("MySession", _session_details_id, local_user_id, true, function(_result) {
+    show_debug_message($"Join result: {_result.result_code}");
+});
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_add_notify_session_invite_rejected
+# eos_sessions_register_players
 
-**Epic Online Services Function:** [EOS_Sessions_AddNotifySessionInviteRejected](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-session-invite-rejected)
+**Epic Online Services Function:** [EOS_Sessions_RegisterPlayers](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-register-players)
 
-This function registers to receive notifications when a user rejects a session invite.
+Registers additional players (e.g. local split-screen players, or players who joined outside of the
+SDK's own join flow) as members of an existing session, so they count toward `max_players` and can be
+enumerated via [eos_sessions_active_session_get_registered_player_by_index](sessions#eos_sessions_active_session_get_registered_player_by_index).
 
-> [!NOTE]
->
->  If the returned notification ID is valid, you must call [eos_sessions_remove_notify_join_session_accepted](sessions#eos_sessions_remove_notify_join_session_accepted) when you no longer wish to have the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) called.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_add_notify_session_invite_rejected()
+> eos_sessions_register_players(session_name, target_user_ids, callback=undefined)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+|target_user_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User IDs to register.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once with the registration outcome. If [Sanctions](sanctions) checking is enabled on the session, sanctioned players are reported separately and are NOT added to `registered_players`.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_add_notify_session_invite_rejected"`|
-|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invite ID|
-|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user who sent the invitation|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Session ID|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who rejected the invitation|
+|result|[EpicSessionsRegisterPlayersCallbackInfo](sessions#epicsessionsregisterplayerscallbackinfo)||
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_register_players("MySession", [target_user_id], function(_result) {
+    show_debug_message($"Registered: {_result.registered_players}, sanctioned: {_result.sanctioned_players}");
+});
+```
+
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_unregister_players
+
+**Epic Online Services Function:** [EOS_Sessions_UnregisterPlayers](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-unregister-players)
+
+Removes previously registered players from a session.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_unregister_players(session_name, target_user_ids, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+|target_user_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User IDs to unregister.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsUnregisterPlayersCallbackInfo](sessions#epicsessionsunregisterplayerscallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_unregister_players("MySession", [target_user_id], function(_result) {
+    show_debug_message($"Unregistered: {_result.unregistered_players}");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_create_session_search
+
+**Epic Online Services Function:** [EOS_Sessions_CreateSessionSearch](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-create-session-search)
+
+Creates a session search handle. Configure it with the `eos_sessions_session_search_set_*` functions
+below, then call [eos_sessions_session_search_find](sessions#eos_sessions_session_search_find) to run the search.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_create_session_search(max_search_results)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|max_search_results|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Maximum number of results the search should return.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A session search handle (`0` on failure), released with [eos_sessions_session_search_release](sessions#eos_sessions_session_search_release).
+
+<br>
+
+**Example:**
+
+```gml
+var _search = eos_sessions_create_session_search(10);
+eos_sessions_session_search_set_parameter(_search, "region", "eu", EPIC_COMPARISON_OP.EQUAL);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_release
+
+**Epic Online Services Function:** [EOS_SessionSearch_Release](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-release)
+
+Releases a session search handle and every search result it produced. Session details handles copied
+out via [eos_sessions_session_search_copy_search_result_by_index](sessions#eos_sessions_session_search_copy_search_result_by_index) remain valid after this
+call - release them separately with [eos_sessions_session_details_release](sessions#eos_sessions_session_details_release).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_release(search_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_search_release(_search);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_set_session_id
+
+**Epic Online Services Function:** [EOS_SessionSearch_SetSessionId](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-set-session-id)
+
+Restricts a session search to a single, known session id.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_set_session_id(search_id, session_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The session id to search for.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_search_set_session_id(_search, _session_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_set_target_user_id
+
+**Epic Online Services Function:** [EOS_SessionSearch_SetTargetUserId](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-set-target-user-id)
+
+Restricts a session search to a single user's presence session.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_set_target_user_id(search_id, target_user_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID whose presence session to search for.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_search_set_target_user_id(_search, _target_user_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_find
+
+**Epic Online Services Function:** [EOS_SessionSearch_Find](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-find)
+
+Executes a configured session search.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_find(search_id, local_user_id, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID performing the search.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsFindCallbackInfo](sessions#epicsessionsfindcallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_search_find(_search, local_user_id, function(_result) {
+    if (_result.result_code == EPIC_RESULT.SUCCESS)
+    {
+        var _count = eos_sessions_session_search_get_search_result_count(_search);
+        show_debug_message($"Found {_count} sessions.");
+    }
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_copy_search_result_by_index
+
+**Epic Online Services Function:** [EOS_SessionSearch_CopySearchResultByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-copy-search-result-by-index)
+
+Copies a session details handle for one of the search results.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_copy_search_result_by_index(search_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index in `[0, [eos_sessions_session_search_get_search_result_count](sessions#eos_sessions_session_search_get_search_result_count)())`.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A session details handle (`0` on failure), released with [eos_sessions_session_details_release](sessions#eos_sessions_session_details_release).
+
+<br>
+
+**Example:**
+
+```gml
+var _details_id = eos_sessions_session_search_copy_search_result_by_index(_search, 0);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_details_release
+
+**Epic Online Services Function:** [EOS_SessionDetails_Release](https://dev.epicgames.com/docs/api-ref/functions/eos-session-details-release)
+
+Releases a session details handle obtained from a search result or an invite.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_details_release(session_details_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_details_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session details handle.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_details_release(_details_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_copy_active_session_handle
+
+**Epic Online Services Function:** [EOS_Sessions_CopyActiveSessionHandle](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-copy-active-session-handle)
+
+Copies a handle to a session this client is currently in, by its local session name.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_copy_active_session_handle(session_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+An active session handle (`0` on failure), released with [eos_sessions_active_session_release](sessions#eos_sessions_active_session_release).
+
+<br>
+
+**Example:**
+
+```gml
+var _active_id = eos_sessions_copy_active_session_handle("MySession");
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_active_session_release
+
+**Epic Online Services Function:** [EOS_ActiveSession_Release](https://dev.epicgames.com/docs/api-ref/functions/eos-active-session-release)
+
+Releases an active session handle.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_active_session_release(active_session_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|active_session_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An active session handle.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_active_session_release(_active_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_active_session_copy_info
+
+**Epic Online Services Function:** [EOS_ActiveSession_CopyInfo](https://dev.epicgames.com/docs/api-ref/functions/eos-active-session-copy-info)
+
+Copies the current info for an active session.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_active_session_copy_info(active_session_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|active_session_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An active session handle.|
+
+<br>
+
+**Returns:**
+
+> [EpicActiveSessionInfo](sessions#epicactivesessioninfo)
+
+`undefined` if the handle is invalid or the info couldn't be copied.
+
+<br>
+
+**Example:**
+
+```gml
+var _info = eos_sessions_active_session_copy_info(_active_id);
+if (!is_undefined(_info)) { show_debug_message(_info.session_id); }
+```
+
+<br>
+
 
 ---
 
@@ -1102,16 +1051,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 # eos_sessions_copy_session_handle_by_invite_id
 
-**Epic Online Services Function:** [EOS_Sessions_CopySessionHandleByInviteId](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-copy-session-handle-by-invite-id)
+**Epic Online Services Function:** [EOS_Sessions_CopySessionHandleByInviteId](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-copy-session-handle-by-invite-id)
 
-This function is used to immediately retrieve a handle to the session information from after notification of an invite. If the call returns an `EOS_RESULT.SUCCESS` result, a handle has been created and you need to manually free it afterwards by calling [eos_session_details_release](sessions#eos_session_details_release) to release the memory associated with it.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the information is available
-* `EOS_RESULT.INVALID_PARAMETERS` if you pass an invalid invite ID
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-* `EOS_RESULT.NOT_FOUND` if the invite ID cannot be found
+Copies a session details handle for a pending invite, typically used from an
+[eos_sessions_add_notify_session_invite_received](sessions#eos_sessions_add_notify_session_invite_received) callback.
 
 <br>
 
@@ -1123,21 +1066,26 @@ The function returns one of the following:
 
 |Argument|Type|Description|
 |----|----|----|
-|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invite ID for which to retrieve a session handle|
-
-<br>
-
- <br>
+|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invite id.|
 
 <br>
 
 **Returns:**
 
-> [EOS_RESULT](general#eos_result)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A session details handle (`0` on failure), released with [eos_sessions_session_details_release](sessions#eos_sessions_session_details_release).
 
 <br>
 
+**Example:**
+
+```gml
+var _details_id = eos_sessions_copy_session_handle_by_invite_id(_invite_id);
+```
+
 <br>
+
 
 ---
 
@@ -1145,16 +1093,14 @@ The function returns one of the following:
 
 # eos_sessions_copy_session_handle_by_ui_event_id
 
-**Epic Online Services Function:** [EOS_Sessions_CopySessionHandleByUiEventId](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-copy-session-handle-by-ui-event-id)
+**Epic Online Services Function:** [EOS_Sessions_CopySessionHandleByUiEventId](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-copy-session-handle-by-ui-event-id)
 
-This function is used to immediately retrieve a handle to the session information from after notification of a join game event. If the call returns an `EOS_RESULT.SUCCESS` result, a handle has been created and you need to manually free it afterwards by calling [eos_session_details_release](sessions#eos_session_details_release) to release the memory associated with it.
+Copies a session details handle for a join request that originated from the Epic overlay, typically
+used from an [eos_sessions_add_notify_join_session_accepted](sessions#eos_sessions_add_notify_join_session_accepted) callback.
 
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the information is available
-* `EOS_RESULT.INVALID_PARAMETERS` if you pass an invalid invite ID
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-* `EOS_RESULT.NOT_FOUND` if the invite ID cannot be found
+> [!WARNING]
+>
+>  After using `ui_event_id` to look up the session, you must still call [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id) with the same id once your join attempt resolves, or the overlay is left waiting indefinitely.
 
 <br>
 
@@ -1166,178 +1112,7 @@ The function returns one of the following:
 
 |Argument|Type|Description|
 |----|----|----|
-|ui_event_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UI Event associated with the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_copy_session_handle_for_presence
-
-**Epic Online Services Function:** [EOS_Sessions_CopySessionHandleForPresence](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-copy-session-handle-for-presence)
-
-This function is used to immediately retrieve a handle to the session information which was marked with `presence_enabled` on create or join. If the call returns an `EOS_RESULT.SUCCESS` result, a handle has been created and you need to manually free it afterwards by calling [eos_session_details_release](sessions#eos_session_details_release) to release the memory associated with it.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the information is available
-* `EOS_RESULT.INVALID_PARAMETERS` if you pass an invalid invite ID
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-* `EOS_RESULT.NOT_FOUND` if there is no session with `presence_enabled`
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_copy_session_handle_for_presence(local)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|local|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user associated with the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_create_session_modification
-
-**Epic Online Services Function:** [EOS_Sessions_CreateSessionModification](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-create-session-modification)
-
-This function creates a session modification handle. The session modification handle is used to build a new session and can be applied with [eos_sessions_update_session](sessions#eos_sessions_update_session). The handle must be released by calling [eos_session_modification_release](sessions#eos_session_modification_release) once it is no longer needed.
-
-The function returns `EOS_RESULT.SUCCESS` if we successfully created the session modification handle, or an error result if the input data was invalid.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_create_session_modification(allowed_platform_ids, presence_enabled, sanctions_enabled, bucket_id, local_user_id, max_players, session_id, session_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|allowed_platform_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [EOS_ONLINE_PLATFORM_TYPE](lobbies#eos_online_platform_type)|An array of platform IDs indicating the player platforms allowed to register with the session. The session will be unrestricted if you pass `undefined`.|
-|presence_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Determines whether or not this session should be the one associated with the local user's presence information. If `true`, this session will be associated with presence. Only one session at a time can have this flag set to `true`. This affects the ability of the Social Overlay to show game related actions to take in the user's social graph. * using the `presence_enabled` flags within the Sessions interface * using the `presence_enabled` flags within the Lobby interface * using [eos_presence_modification_set_join_info](presence#eos_presence_modification_set_join_info).|
-|sanctions_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, sanctioned players can neither join nor register with this session and, in the case of join, will return [EOS_RESULT](general#eos_result) code `EOS_RESULT.SESSIONS_PLAYER_SANCTIONED`.|
-|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The bucket ID associated with the session|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user associated with the session|
-|max_players|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of players allowed in the session|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An optional session ID - set to a globally unique value to override the backend assignment. If not specified, the backend service will assign one to the session. Do not mix and match. This value can be of size [EOS_SESSIONMODIFICATION_MIN_SESSIONIDOVERRIDE_LENGTH, EOS_SESSIONMODIFICATION_MAX_SESSIONIDOVERRIDE_LENGTH]|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session to create|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_create_session_search
-
-**Epic Online Services Function:** [EOS_Sessions_CreateSessionSearch](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-create-session-search)
-
-This function creates a session search handle. This handle may be modified to include various search parameters. Searching is possible in three methods, all mutually exclusive:
-
-* set the session ID to find a specific session
-* set the target user ID to find a specific user
-* set session parameters to find an array of sessions that match the search criteria
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the search creation completes successfully
-* `EOS_RESULT.INVALID_PARAMETERS` if any of the options are incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_create_session_search()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_destroy_session
-
-**Epic Online Services Function:** [EOS_Sessions_DestroySession](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-destroy-session)
-
-This function destroys a session given a session name.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_destroy_session(session_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session to destroy|
-
-<br>
-
- <br>
+|ui_event_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UI event id from [EpicSessionsJoinSessionAcceptedCallbackInfo](sessions#epicsessionsjoinsessionacceptedcallbackinfo).|
 
 <br>
 
@@ -1345,94 +1120,84 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_destroy_session"`|
-|status|[EOS_RESULT](general#eos_result)|The result of the function call|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned in the original call to the function|
+A session details handle (`0` on failure), released with [eos_sessions_session_details_release](sessions#eos_sessions_session_details_release).
 
 <br>
 
+**Example:**
+
+```gml
+var _details_id = eos_sessions_copy_session_handle_by_ui_event_id(_ui_event_id);
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_dump_session_state
+# eos_sessions_session_details_copy_info
 
-**Epic Online Services Function:** [EOS_Sessions_DumpSessionState](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-dump-session-state)
+**Epic Online Services Function:** [EOS_SessionDetails_CopyInfo](https://dev.epicgames.com/docs/api-ref/functions/eos-session-details-copy-info)
 
-This function dumps the contents of active sessions that exist locally to the log output, purely for debug purposes.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the output operation completes successfully
-* `EOS_RESULT.NOT_FOUND` if the session specified does not exist
-* `EOS_RESULT.INVALID_PARAMETERS` if any of the options are incorrect
+Copies the info for a session details handle.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_dump_session_state(session_name)
+> eos_sessions_session_details_copy_info(session_details_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session|
-
-<br>
-
- <br>
+|session_details_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session details handle.|
 
 <br>
 
 **Returns:**
 
-> [EOS_RESULT](general#eos_result)
+> [EpicSessionDetailsInfo](sessions#epicsessiondetailsinfo)
+
+`undefined` if the handle is invalid or the info couldn't be copied.
 
 <br>
 
+**Example:**
+
+```gml
+var _info = eos_sessions_session_details_copy_info(_details_id);
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_end_session
+# eos_sessions_add_notify_session_invite_received
 
-**Epic Online Services Function:** [EOS_Sessions_EndSession](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-end-session)
+**Epic Online Services Function:** [EOS_Sessions_AddNotifySessionInviteReceived](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-session-invite-received)
 
-This function marks a session as ended, making it available to find if "join in progress" was disabled. The session may be started again if desired.
+Registers to be notified when a session invite is received. Call [eos_sessions_remove_notify_session_invite_received](sessions#eos_sessions_remove_notify_session_invite_received)
+with the returned id when you no longer need it.
 
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_end_session(session_name)
+> eos_sessions_add_notify_session_invite_received(callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session to set as no longer in progress|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called each time an invite is received.|
 
 <br>
 
@@ -1440,502 +1205,32 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_end_session"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned in the original call to the function|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_get_invite_count
-
-**Epic Online Services Function:** [EOS_Sessions_GetInviteCount](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-get-invite-count)
-
-This function gets the number of known invites for a given user. It returns the number of known invites for a given user or 0 if there is an error.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_get_invite_count(local)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|local|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who has one or more invitations in the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_get_invite_id_by_index
-
-**Epic Online Services Function:** [EOS_Sessions_GetInviteIdByIndex](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-get-invite-id-by-index)
-
-This function retrieves an invite ID from a list of active invites for a given user.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_get_invite_id_by_index(local_user_id, index)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who has an invitation in the cache|
-|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the invite ID to retrieve|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_is_user_in_session
-
-**Epic Online Services Function:** [EOS_Sessions_IsUserInSession](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-is-user-in-session)
-
-This function returns whether or not a given user can be found in a specified session.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the user is found in the specified session
-* `EOS_RESULT.NOT_FOUND` if the user is not found in the specified session
-* `EOS_RESULT.INVALID_PARAMETERS` if you pass an invalid invite ID
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-* `EOS_RESULT.INVALID_PRODUCT_USER_ID` if an invalid target user is specified
-* `EOS_RESULT.SESSIONS_INVALID_SESSION` if the session specified is invalid
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_is_user_in_session(session_name, target_user_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The active session name to search within|
-|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The product User ID to search for in the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_join_session
-
-**Epic Online Services Function:** [EOS_Sessions_JoinSession](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-join-session)
-
-This function joins a session, creating a local session under a given session name. The backend will validate various conditions to make sure it is possible to join the session.
-
-The function returns the async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_join_session(presence_enabled, local_user_id, session_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|presence_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Determines whether or not this session should be the one associated with the local user's presence information. If true, this session will be associated with presence. Only one session at a time can have this flag true. This affects the ability of the Social Overlay to show game related actions to take in the user's social graph. * using the `presence_enabled` flags within the Sessions interface * using the `presence_enabled` flags within the Lobby interface * using [eos_presence_modification_set_join_info](presence#eos_presence_modification_set_join_info)|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is joining the session|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the session to create after joining session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+A notification id (`0` on failure).
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_join_session"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
+|result|[EpicSessionsSessionInviteReceivedCallbackInfo](sessions#epicsessionssessioninvitereceivedcallbackinfo)||
 
 <br>
 
-<br>
+**Example:**
 
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_query_invites
-
-**Epic Online Services Function:** [EOS_Sessions_QueryInvites](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-query-invites)
-
-This function retrieves all existing invites for a single user.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+```gml
+global.notify_id = eos_sessions_add_notify_session_invite_received(function(_result) {
+    var _details_id = eos_sessions_copy_session_handle_by_invite_id(_result.invite_id);
+});
+```
 
 <br>
 
-**Syntax:**
-
-> ```gml
-> eos_sessions_query_invites(target_user_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID to query for invitations|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_query_invites"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User of the local user who made the request|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_register_players
-
-**Epic Online Services Function:** [EOS_Sessions_RegisterPlayers](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-register-players)
-
-This function registers a group of players with the session, allowing them to invite others or otherwise indicate they are part of the session for determining a full session.
-
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_register_players(session_name, array_product_user_ids)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session for which to register players|
-|array_product_user_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|Array of players to register with the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_register_players"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-|registered_players|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The players that were successfully registered|
-|sanctioned_players|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The players that failed to register because they are sanctioned|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_reject_invite
-
-**Epic Online Services Function:** [EOS_Sessions_RejectInvite](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-reject-invite)
-
-This function rejects an invite from another player.
-
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_reject_invite(local_user_id, invite_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user rejecting the invitation|
-|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invite ID to reject|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_reject_invite"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_remove_notify_join_session_accepted
-
-**Epic Online Services Function:** [EOS_Sessions_RemoveNotifyJoinSessionAccepted](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-remove-notify-join-session-accepted)
-
-This function unregisters from receiving notifications when a user accepts a session join game via the social overlay.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_remove_notify_join_session_accepted(notification_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle representing the registered callback|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_remove_notify_leave_session_requested
-
-**Epic Online Services Function:** [EOS_Sessions_RemoveNotifyLeaveSessionRequested](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-remove-notify-leave-session-requested)
-
-This function unregisters from receiving notifications when a user performs a leave lobby action via the overlay.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_remove_notify_leave_session_requested(notification_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle representing the registered callback|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_remove_notify_send_session_native_invite_requested
-
-**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySendSessionNativeInviteRequested](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-remove-notify-send-session-native-invite-requested)
-
-This function unregisters from receiving notifications when a user requests a send invite via the overlay.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_remove_notify_send_session_native_invite_requested(notification_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle representing the registered callback|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_remove_notify_session_invite_accepted
-
-**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySessionInviteAccepted](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-remove-notify-session-invite-accepted)
-
-This function unregisters from receiving notifications when a user accepts a session invite via the social overlay.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_remove_notify_session_invite_accepted(notification_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle representing the registered callback|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-<br>
 
 ---
 
@@ -1943,9 +1238,7 @@ This function unregisters from receiving notifications when a user accepts a ses
 
 # eos_sessions_remove_notify_session_invite_received
 
-**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySessionInviteReceived](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-remove-notify-session-invite-received)
-
-This function unregisters from receiving session invites.
+**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySessionInviteReceived](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-remove-notify-session-invite-received)
 
 <br>
 
@@ -1957,11 +1250,7 @@ This function unregisters from receiving session invites.
 
 |Argument|Type|Description|
 |----|----|----|
-|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle representing the registered callback|
-
-<br>
-
- <br>
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A notification id from [eos_sessions_add_notify_session_invite_received](sessions#eos_sessions_add_notify_session_invite_received).|
 
 <br>
 
@@ -1971,7 +1260,1201 @@ This function unregisters from receiving session invites.
 
 <br>
 
+**Example:**
+
+```gml
+eos_sessions_remove_notify_session_invite_received(global.notify_id);
+```
+
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_add_notify_session_invite_accepted
+
+**Epic Online Services Function:** [EOS_Sessions_AddNotifySessionInviteAccepted](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-session-invite-accepted)
+
+Registers to be notified when a session invite this client sent is accepted.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_add_notify_session_invite_accepted(callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called each time a sent invite is accepted.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A notification id (`0` on failure).
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsSessionInviteAcceptedCallbackInfo](sessions#epicsessionssessioninviteacceptedcallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_add_notify_session_invite_accepted(function(_result) {
+    show_debug_message($"{_result.target_user_id} accepted our invite");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_remove_notify_session_invite_accepted
+
+**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySessionInviteAccepted](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-remove-notify-session-invite-accepted)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_remove_notify_session_invite_accepted(notification_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A notification id from [eos_sessions_add_notify_session_invite_accepted](sessions#eos_sessions_add_notify_session_invite_accepted).|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_add_notify_join_session_accepted
+
+**Epic Online Services Function:** [EOS_Sessions_AddNotifyJoinSessionAccepted](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-join-session-accepted)
+
+Registers to be notified when the local user accepts a session join request from the Epic overlay.
+Use [eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id) to look up the session, join it, then
+call [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id) with `ui_event_id` once the join resolves.
+
+> [!WARNING]
+>
+>  Failing to acknowledge `ui_event_id` leaves the social overlay's join UI stuck waiting.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_add_notify_join_session_accepted(callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called each time a join is accepted from the overlay.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A notification id (`0` on failure).
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsJoinSessionAcceptedCallbackInfo](sessions#epicsessionsjoinsessionacceptedcallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_add_notify_join_session_accepted(function(_result) {
+    var _details_id = eos_sessions_copy_session_handle_by_ui_event_id(_result.ui_event_id);
+    eos_sessions_join_session("MySession", _details_id, local_user_id, true, function(_join_result) {
+        eos_ui_acknowledge_event_id(_result.ui_event_id, _join_result.result_code);
+    });
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_remove_notify_join_session_accepted
+
+**Epic Online Services Function:** [EOS_Sessions_RemoveNotifyJoinSessionAccepted](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-remove-notify-join-session-accepted)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_remove_notify_join_session_accepted(notification_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A notification id from [eos_sessions_add_notify_join_session_accepted](sessions#eos_sessions_add_notify_join_session_accepted).|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_set_bucket_id
+
+**Epic Online Services Function:** [EOS_SessionModification_SetBucketId](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-set-bucket-id)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_set_bucket_id(modification_id, bucket_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A non-empty bucket id.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_set_bucket_id(_mod, "region-eu");
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_set_host_address
+
+**Epic Online Services Function:** [EOS_SessionModification_SetHostAddress](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-set-host-address)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_set_host_address(modification_id, host_address)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|host_address|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Free-form connect address for players to use after joining (your own format - EOS doesn't interpret it). Pass an empty string to clear it.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_set_host_address(_mod, "203.0.113.4:7777");
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_set_permission_level
+
+**Epic Online Services Function:** [EOS_SessionModification_SetPermissionLevel](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-set-permission-level)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_set_permission_level(modification_id, permission_level)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|permission_level|[EpicOnlineSessionPermissionLevel](sessions#epiconlinesessionpermissionlevel)|Who can find/join the session.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_set_permission_level(_mod, EPIC_ONLINE_SESSION_PERMISSION_LEVEL.PUBLIC_ADVERTISED);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_set_join_in_progress_allowed
+
+**Epic Online Services Function:** [EOS_SessionModification_SetJoinInProgressAllowed](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-set-join-in-progress-allowed)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_set_join_in_progress_allowed(modification_id, allow_join_in_progress)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|allow_join_in_progress|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether players can join after [eos_sessions_start_session](sessions#eos_sessions_start_session) has been called.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_set_join_in_progress_allowed(_mod, true);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_set_max_players
+
+**Epic Online Services Function:** [EOS_SessionModification_SetMaxPlayers](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-set-max-players)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_set_max_players(modification_id, max_players)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|max_players|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|New player cap.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_set_max_players(_mod, 8);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_set_invites_allowed
+
+**Epic Online Services Function:** [EOS_SessionModification_SetInvitesAllowed](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-set-invites-allowed)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_set_invites_allowed(modification_id, invites_allowed)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|invites_allowed|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether [eos_sessions_send_invite](sessions#eos_sessions_send_invite) can be used for this session.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_set_invites_allowed(_mod, true);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_add_attribute_string
+
+**Epic Online Services Function:** [EOS_SessionModification_AddAttribute](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-add-attribute)
+
+Sets a string-valued session attribute, searchable via [eos_sessions_session_search_set_parameter](sessions#eos_sessions_session_search_set_parameter)
+when `advertisement_type` is `EPIC_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE.ADVERTISE`.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_add_attribute_string(modification_id, key, value, advertisement_type)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Attribute key.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Attribute value.|
+|advertisement_type|[EpicSessionAttributeAdvertisementType](sessions#epicsessionattributeadvertisementtype)|Whether this attribute is visible to searches or private to the session.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_add_attribute_string(_mod, "gamemode", "deathmatch", EPIC_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE.ADVERTISE);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_add_attribute_bool
+
+**Epic Online Services Function:** [EOS_SessionModification_AddAttribute](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-add-attribute)
+
+Bool-valued equivalent of [eos_sessions_session_modification_add_attribute_string](sessions#eos_sessions_session_modification_add_attribute_string).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_add_attribute_bool(modification_id, key, value, advertisement_type)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Attribute key.|
+|value|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Attribute value.|
+|advertisement_type|[EpicSessionAttributeAdvertisementType](sessions#epicsessionattributeadvertisementtype)|Whether this attribute is visible to searches or private to the session.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_add_attribute_bool(_mod, "ranked", true, EPIC_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE.ADVERTISE);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_add_attribute_double
+
+**Epic Online Services Function:** [EOS_SessionModification_AddAttribute](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-add-attribute)
+
+Numeric-valued equivalent of [eos_sessions_session_modification_add_attribute_string](sessions#eos_sessions_session_modification_add_attribute_string).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_add_attribute_double(modification_id, key, value, advertisement_type)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Attribute key.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Attribute value.|
+|advertisement_type|[EpicSessionAttributeAdvertisementType](sessions#epicsessionattributeadvertisementtype)|Whether this attribute is visible to searches or private to the session.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_add_attribute_double(_mod, "skill_rating", 1500, EPIC_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE.ADVERTISE);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_modification_remove_attribute
+
+**Epic Online Services Function:** [EOS_SessionModification_RemoveAttribute](https://dev.epicgames.com/docs/api-ref/functions/eos-session-modification-remove-attribute)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_modification_remove_attribute(modification_id, key)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|modification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session modification handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The attribute key to remove.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_modification_remove_attribute(_mod, "gamemode");
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_details_get_session_attribute_count
+
+**Epic Online Services Function:** [EOS_SessionDetails_GetSessionAttributeCount](https://dev.epicgames.com/docs/api-ref/functions/eos-session-details-get-session-attribute-count)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_details_get_session_attribute_count(session_details_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_details_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session details handle.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _count = eos_sessions_session_details_get_session_attribute_count(_details_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_details_copy_session_attribute_by_index
+
+**Epic Online Services Function:** [EOS_SessionDetails_CopySessionAttributeByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-session-details-copy-session-attribute-by-index)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_details_copy_session_attribute_by_index(session_details_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_details_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session details handle.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index in `[0, [eos_sessions_session_details_get_session_attribute_count](sessions#eos_sessions_session_details_get_session_attribute_count)())`.|
+
+<br>
+
+**Returns:**
+
+> [EpicSessionDetailsAttribute](sessions#epicsessiondetailsattribute)
+
+`undefined` on an out-of-range index or copy failure.
+
+<br>
+
+**Example:**
+
+```gml
+var _attr = eos_sessions_session_details_copy_session_attribute_by_index(_details_id, 0);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_details_copy_session_attribute_by_key
+
+**Epic Online Services Function:** [EOS_SessionDetails_CopySessionAttributeByKey](https://dev.epicgames.com/docs/api-ref/functions/eos-session-details-copy-session-attribute-by-key)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_details_copy_session_attribute_by_key(session_details_id, key)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_details_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session details handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The attribute key to look up.|
+
+<br>
+
+**Returns:**
+
+> [EpicSessionDetailsAttribute](sessions#epicsessiondetailsattribute)
+
+`undefined` if `key` doesn't exist on this session.
+
+<br>
+
+**Example:**
+
+```gml
+var _attr = eos_sessions_session_details_copy_session_attribute_by_key(_details_id, "gamemode");
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_active_session_get_registered_player_count
+
+**Epic Online Services Function:** [EOS_ActiveSession_GetRegisteredPlayerCount](https://dev.epicgames.com/docs/api-ref/functions/eos-active-session-get-registered-player-count)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_active_session_get_registered_player_count(active_session_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|active_session_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An active session handle.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _count = eos_sessions_active_session_get_registered_player_count(_active_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_active_session_get_registered_player_by_index
+
+**Epic Online Services Function:** [EOS_ActiveSession_GetRegisteredPlayerByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-active-session-get-registered-player-by-index)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_active_session_get_registered_player_by_index(active_session_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|active_session_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An active session handle.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index in `[0, [eos_sessions_active_session_get_registered_player_count](sessions#eos_sessions_active_session_get_registered_player_count)())`.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+An empty string on an out-of-range index.
+
+<br>
+
+**Example:**
+
+```gml
+var _player_id = eos_sessions_active_session_get_registered_player_by_index(_active_id, 0);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_send_invite
+
+**Epic Online Services Function:** [EOS_Sessions_SendInvite](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-send-invite)
+
+Sends a session invite. Requires `invites_allowed` to be set on the session (see
+[eos_sessions_session_modification_set_invites_allowed](sessions#eos_sessions_session_modification_set_invites_allowed)).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_send_invite(session_name, local_user_id, target_user_id, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local session name.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The inviting Product User ID.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invited Product User ID.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsSendInviteCallbackInfo](sessions#epicsessionssendinvitecallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_send_invite("MySession", local_user_id, target_user_id, function(_result) {
+    show_debug_message($"Invite result: {_result.result_code}");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_reject_invite
+
+**Epic Online Services Function:** [EOS_Sessions_RejectInvite](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-reject-invite)
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_reject_invite(local_user_id, invite_id, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID rejecting the invite.|
+|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The invite id, typically from [EpicSessionsSessionInviteReceivedCallbackInfo](sessions#epicsessionssessioninvitereceivedcallbackinfo).|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsRejectInviteCallbackInfo](sessions#epicsessionsrejectinvitecallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_reject_invite(local_user_id, _invite_id, function(_result) {
+    show_debug_message($"Reject result: {_result.result_code}");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_query_invites
+
+**Epic Online Services Function:** [EOS_Sessions_QueryInvites](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-query-invites)
+
+Refreshes the local cache of pending invites for a user, read afterward via
+[eos_sessions_get_invite_count](sessions#eos_sessions_get_invite_count)/[eos_sessions_get_invite_id_by_index](sessions#eos_sessions_get_invite_id_by_index).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_query_invites(local_user_id, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID to query invites for.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called once with the result.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsQueryInvitesCallbackInfo](sessions#epicsessionsqueryinvitescallbackinfo)||
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_query_invites(local_user_id, function(_result) {
+    var _n = eos_sessions_get_invite_count(_result.local_user_id);
+    show_debug_message($"{_n} pending invites");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_get_invite_count
+
+**Epic Online Services Function:** [EOS_Sessions_GetInviteCount](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-get-invite-count)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_get_invite_count(local_user_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID to check.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _n = eos_sessions_get_invite_count(local_user_id);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_get_invite_id_by_index
+
+**Epic Online Services Function:** [EOS_Sessions_GetInviteIdByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-get-invite-id-by-index)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_get_invite_id_by_index(local_user_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID that owns the invite.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index in `[0, [eos_sessions_get_invite_count](sessions#eos_sessions_get_invite_count)())`.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+An empty string on an out-of-range index.
+
+<br>
+
+**Example:**
+
+```gml
+var _invite_id = eos_sessions_get_invite_id_by_index(local_user_id, 0);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_set_parameter
+
+**Epic Online Services Function:** [EOS_SessionSearch_SetParameter](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-set-parameter)
+
+Adds a string-valued attribute filter to a session search (compares against attributes set via
+[eos_sessions_session_modification_add_attribute_string](sessions#eos_sessions_session_modification_add_attribute_string) on the target sessions).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_set_parameter(search_id, key, value, comparison_op)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The attribute key to filter on.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value to compare against.|
+|comparison_op|[EpicComparisonOp](general#epiccomparisonop)|How `value` should be compared against each session's attribute.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_search_set_parameter(_search, "gamemode", "deathmatch", EPIC_COMPARISON_OP.EQUAL);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_remove_parameter
+
+**Epic Online Services Function:** [EOS_SessionSearch_RemoveParameter](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-remove-parameter)
+
+Removes a previously added attribute filter, matched by key and comparison operator.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_remove_parameter(search_id, key, comparison_op)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The attribute key to remove.|
+|comparison_op|[EpicComparisonOp](general#epiccomparisonop)|The comparison operator the filter was added with.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+<br>
+
+**Example:**
+
+```gml
+eos_sessions_session_search_remove_parameter(_search, "gamemode", EPIC_COMPARISON_OP.EQUAL);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_session_search_get_search_result_count
+
+**Epic Online Services Function:** [EOS_SessionSearch_GetSearchResultCount](https://dev.epicgames.com/docs/api-ref/functions/eos-session-search-get-search-result-count)
+
+Gets the number of results from the last completed [eos_sessions_session_search_find](sessions#eos_sessions_session_search_find) call.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_session_search_get_search_result_count(search_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|search_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A session search handle.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _count = eos_sessions_session_search_get_search_result_count(_search);
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_sessions_add_notify_session_invite_rejected
+
+**Epic Online Services Function:** [EOS_Sessions_AddNotifySessionInviteRejected](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-session-invite-rejected)
+
+Registers to be notified when a session invite this client sent is rejected.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_add_notify_session_invite_rejected(callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called each time a sent invite is rejected.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A notification id (`0` on failure).
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsSessionInviteRejectedCallbackInfo](sessions#epicsessionssessioninviterejectedcallbackinfo)||
+
+<br>
+
 
 ---
 
@@ -1979,9 +2462,7 @@ This function unregisters from receiving session invites.
 
 # eos_sessions_remove_notify_session_invite_rejected
 
-**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySessionInviteReceived](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-remove-notify-session-invite-rejected)
-
-This function unregisters from receiving notifications when a user rejects a session invite via the social overlay.
+**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySessionInviteRejected](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-remove-notify-session-invite-rejected)
 
 <br>
 
@@ -1993,11 +2474,7 @@ This function unregisters from receiving notifications when a user rejects a ses
 
 |Argument|Type|Description|
 |----|----|----|
-|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle representing the registered callback|
-
-<br>
-
- <br>
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A notification id from [eos_sessions_add_notify_session_invite_rejected](sessions#eos_sessions_add_notify_session_invite_rejected).|
 
 <br>
 
@@ -2007,408 +2484,75 @@ This function unregisters from receiving notifications when a user rejects a ses
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_send_invite
+# eos_sessions_add_notify_leave_session_requested
 
-**Epic Online Services Function:** [EOS_Sessions_SendInvite](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-send-invite)
+**Epic Online Services Function:** [EOS_Sessions_AddNotifyLeaveSessionRequested](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-leave-session-requested)
 
-This function sends an invite to another player. User must have created the session or be registered in the session or else the call will fail.
+Registers to be notified when the platform (e.g. the Epic overlay, or a console's system UI) requests
+that the local user leave a session. Respond by calling [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session) (if
+you own the session) or otherwise removing the user from it.
 
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_send_invite(local_user_id, session_name, target_user_id)
+> eos_sessions_add_notify_leave_session_requested(callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user sending the invitation|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session associated with the invite|
-|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User of the remote user receiving the invitation|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called each time a leave is requested.|
 
 <br>
 
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A notification id (`0` on failure).
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_send_invite"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
+|result|[EpicSessionsLeaveSessionRequestedCallbackInfo](sessions#epicsessionsleavesessionrequestedcallbackinfo)||
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_sessions_start_session
+# eos_sessions_remove_notify_leave_session_requested
 
-**Epic Online Services Function:** [EOS_Sessions_StartSession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-start-session)
-
-This function marks a session as started, making it unable to find if session properties indicate "join in progress" is not available.
-
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+**Epic Online Services Function:** [EOS_Sessions_RemoveNotifyLeaveSessionRequested](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-remove-notify-leave-session-requested)
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_sessions_start_session(session_name)
+> eos_sessions_remove_notify_leave_session_requested(notification_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session to set in progress|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_start_session"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_unregister_players
-
-**Epic Online Services Function:** [EOS_Sessions_UnregisterPlayers](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-unregister-players)
-
-This function unregisters a group of players with the session, freeing up space for others to join.
-
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_unregister_players(session_name, array_product_user_ids)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session for which to unregister players|
-|array_product_user_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|An array of players to unregister from the session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_unregister_players"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-|unregistered_players|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The players that successfully unregistered|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_update_session
-
-**Epic Online Services Function:** [EOS_Sessions_UpdateSession](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-update-session)
-
-This function updates a session given a session modification handle created by [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification) or [eos_sessions_update_session_modification](sessions#eos_sessions_update_session_modification).
-
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_update_session()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_sessions_update_session"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the session that was created/modified|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the session that was created/modified|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_sessions_update_session_modification
-
-**Epic Online Services Function:** [EOS_Sessions_UpdateSessionModification](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-sessions-update-session-modification)
-
-This function creates a session modification handle. The session modification handle is used to modify an existing session and can be applied with [eos_sessions_update_session](sessions#eos_sessions_update_session). The handle must be released by calling [eos_session_modification_release](sessions#eos_session_modification_release) once it is no longer needed.
-
-The function returns `EOS_RESULT.SUCCESS` if the session modification handle could be successfully created, or an error result if the input data was invalid.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_sessions_update_session_modification(session_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session to update|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_copy_search_result_by_index
-
-**Epic Online Services Function:** [EOS_SessionSearch_CopySearchResultByIndex](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-copy-search-result-by-index)
-
-This function is used to immediately retrieve a handle to the session information from a given search result. If the call returns an `EOS_RESULT.SUCCESS` result, a handle has been created and you need to manually free it afterwards by calling [eos_session_details_release](sessions#eos_session_details_release) to release the memory associated with it.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if the information is available
-* `EOS_RESULT.INVALID_PARAMETERS` if you pass an invalid index
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_copy_search_result_by_index(session_index)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the session to retrieve within the completed search query|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_find
-
-**Epic Online Services Function:** [EOS_SessionSearch_Find](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-find)
-
-This function finds sessions matching the search criteria set up via this session search handle. When the operation completes, this handle will have the search results that can be parsed.
-
-The function returns an async identifier.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_find(local_user_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the local user who is searching|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string `"eos_session_search_find"`|
-|status|[EOS_RESULT](general#eos_result)|The result code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors.|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identifier returned by the original call to the function|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_get_search_result_count
-
-**Epic Online Services Function:** [EOS_SessionSearch_GetSearchResultCount](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-get-search-result-count)
-
-This function gets the number of search results found by the search parameters in this search. It returns the number of search results found by the query or 0 if the search is not complete.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_get_search_result_count()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_release
-
-**Epic Online Services Function:** [EOS_SessionSearch_Release](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-release)
-
-This function releases the memory associated with a session search. This must be called on data retrieved from [eos_sessions_create_session_search](sessions#eos_sessions_create_session_search).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_release()
-> ```
-
-<br>
-
- <br>
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A notification id from [eos_sessions_add_notify_leave_session_requested](sessions#eos_sessions_add_notify_leave_session_requested).|
 
 <br>
 
@@ -2418,446 +2562,629 @@ This function releases the memory associated with a session search. This must be
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_session_search_remove_parameter
+# eos_sessions_add_notify_send_session_native_invite_requested
 
-**Epic Online Services Function:** [EOS_SessionSearch_RemoveParameter](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-remove-parameter)
+**Epic Online Services Function:** [EOS_Sessions_AddNotifySendSessionNativeInviteRequested](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-add-notify-send-session-native-invite-requested)
 
-This function removes a parameter from the array of search criteria.
+Registers to be notified when the local platform's own native invite UI (e.g. a console's system
+invite flow) is used to invite someone to a session, so you can mirror it into an EOS session invite.
 
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if removing this search parameter was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the search key is invalid
-* `EOS_RESULT.NOT_FOUND` if the parameter was not a part of the search criteria
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_remove_parameter(key, comparison_op)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The search parameter key to remove from the search|
-|comparison_op|[EOS_COMPARISON_OP](general#eos_comparison_op)|The search comparison operation associated with the key to remove|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_set_max_results
-
-**Epic Online Services Function:** [EOS_SessionSearch_SetMaxResults](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-set-max-results)
-
-This function sets the maximum number of search results to return in the query, can't be more than [EOS_SESSIONS_MAX_SEARCH_RESULTS](sessions#eos_sessions_max_search_results).
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting the max results was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the number of results requested is invalid
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_set_max_results(max_search_results)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|max_search_results|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of search results returned with this query, may not exceed [EOS_SESSIONS_MAX_SEARCH_RESULTS](sessions#eos_sessions_max_search_results)|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_set_parameter
-
-**Epic Online Services Function:** [EOS_SessionSearch_SetParameter](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-set-parameter)
-
-This function adds a parameter to an array of search criteria combined via an implicit AND operator. Setting SessionId or TargetUserId will result in [eos_session_search_find](sessions#eos_session_search_find) failing.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this search parameter was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the search criteria is invalid
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_set_parameter(comparison_op, attribute)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|comparison_op|[EOS_COMPARISON_OP](general#eos_comparison_op)|The type of comparison to make against the search parameter|
-|attribute|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|A struct with two variables `key` and `value`, representing the key/value pair that describes the search parameter|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_set_session_id
-
-**Epic Online Services Function:** [EOS_SessionSearch_SetSessionId](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-set-session-id)
-
-This function sets a session ID to find and will return at most one search result. Setting TargetUserId or SearchParameters will result in [eos_session_search_find](sessions#eos_session_search_find) failing.
-
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this session ID was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the session ID is invalid
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_session_search_set_session_id(session_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Search sessions for a specific session ID, returning at most one session|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [EOS_RESULT](general#eos_result)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_session_search_set_target_user_id
-
-**Epic Online Services Function:** [EOS_SessionSearch_SetTargetUserId](https://dev.epicgames.com/docs/en-US/api-ref/functions/eos-session-search-set-target-user-id)
-
-This function sets a target user ID to find and will return at most one search result. Setting SessionId or SearchParameters will result in [eos_session_search_find](sessions#eos_session_search_find) failing.
-
-> [!NOTE]
+> [!WARNING]
 >
->  A search result will only be found if this user is in a public session.
+>  You must call [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id) with `ui_event_id` once you've handled the request, or the native invite UI is left waiting.
 
-The function returns one of the following:
-
-* `EOS_RESULT.SUCCESS` if setting this target user ID was successful
-* `EOS_RESULT.INVALID_PARAMETERS` if the target user ID is invalid
-* `EOS_RESULT.INCOMPATIBLE_VERSION` if the API version passed in is incorrect
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_session_search_set_target_user_id(target_user_id)
+> eos_sessions_add_notify_send_session_native_invite_requested(callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID to find; return any sessions where the user matching this ID is currently registered|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Called each time a native invite is requested.|
 
 <br>
 
 **Returns:**
 
-> [EOS_RESULT](general#eos_result)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+A notification id (`0` on failure).
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicSessionsSendSessionNativeInviteRequestedCallbackInfo](sessions#epicsessionssendsessionnativeinviterequestedcallbackinfo)||
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_ATTRIBUTE_TYPE
+# eos_sessions_remove_notify_send_session_native_invite_requested
 
-This enumeration holds the supported types of data that can be stored inside an attribute (used by sessions/lobbies/etc.).
+**Epic Online Services Function:** [EOS_Sessions_RemoveNotifySendSessionNativeInviteRequested](https://dev.epicgames.com/docs/api-ref/functions/eos-sessions-remove-notify-send-session-native-invite-requested)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_sessions_remove_notify_send_session_native_invite_requested(notification_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A notification id from [eos_sessions_add_notify_send_session_native_invite_requested](sessions#eos_sessions_add_notify_send_session_native_invite_requested).|
 
 <br>
 
-|Member|Description|
-|----|----|
-|`BOOLEAN`|A boolean value (`true`/`false`)|
-|`INT64`|A 64 bit integer|
-|`DOUBLE`|A double precision floating point value|
-|`STRING`|A UTF-8 string|
+**Returns:**
+
+> N/A
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_ONLINE_SESSION_STATE
+# EpicOnlineSessionState
 
-**Epic Online Services Enum:** [EOS_EOnlineSessionState](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-online-session-state)
+**Epic Online Services Enum:** [EOS_EOnlineSessionState](https://dev.epicgames.com/docs/api-ref/enums/eos-e-online-session-state)
 
-This enum contains all possible states of an existing named session.
+The lifecycle state of a session.
 
 These constants are referenced by the following structs:
 
-* [ActiveSessionInfo](sessions#activesessioninfo)
+* [EpicActiveSessionInfo](sessions#epicactivesessioninfo)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`NO_SESSION`|An online session has not been created yet|
-|`CREATING`|An online session is in the process of being created|
-|`PENDING`|Session has been created but the session hasn't started (pre match lobby)|
-|`STARTING`|Session has been asked to start (may take time due to communication with backend)|
-|`IN_PROGRESS`|The current session has started. Sessions with join in progress disabled are no longer joinable|
-|`ENDING`|The session is still valid, but the session is no longer being played (post match lobby)|
-|`ENDED`|The session is closed and any stats committed|
-|`DESTROYING`|The session is being destroyed|
+|`NoSession`||
+|`Creating`||
+|`Pending`||
+|`Starting`||
+|`InProgress`||
+|`Ending`||
+|`Ended`||
+|`Destroying`||
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE
+# EpicSessionAttributeAdvertisementType
 
-**Epic Online Services Enum:** [EOS_ESessionAttributeAdvertisementType](https://dev.epicgames.com/docs/ja/api-ref/enums/eos-e-session-attribute-advertisement-type)
-
-This enum holds the possible advertisement properties for a single attribute associated with a session.
+**Epic Online Services Enum:** [EOS_ESessionAttributeAdvertisementType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-session-attribute-advertisement-type)
 
 These constants are referenced by the following functions:
 
-* [eos_session_modification_add_attribute](sessions#eos_session_modification_add_attribute)
+* [eos_sessions_session_modification_add_attribute_string](sessions#eos_sessions_session_modification_add_attribute_string)
+* [eos_sessions_session_modification_add_attribute_bool](sessions#eos_sessions_session_modification_add_attribute_bool)
+* [eos_sessions_session_modification_add_attribute_double](sessions#eos_sessions_session_modification_add_attribute_double)
 
 These constants are referenced by the following structs:
 
-* [SessionAttribute](sessions#sessionattribute)
+* [EpicSessionDetailsAttribute](sessions#epicsessiondetailsattribute)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`DONT_ADVERTISE`|Don't advertise via the online service|
-|`ADVERTISE`|Advertise via the online service only|
+|`DontAdvertise`|The attribute is stored on the session but not searchable.|
+|`Advertise`|The attribute is included in session search results and can be filtered on.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_ONLINE_SESSION_PERMISSION_LEVEL
+# EpicOnlineSessionPermissionLevel
 
-**Epic Online Services Enum:** [EOS_EOnlineSessionState](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-online-session-state)
-
-This enum holds the possible permission levels for a session. The permission level gets more restrictive further down.
+**Epic Online Services Enum:** [EOS_EOnlineSessionPermissionLevel](https://dev.epicgames.com/docs/api-ref/enums/eos-e-online-session-permission-level)
 
 These constants are referenced by the following functions:
 
-* [eos_session_modification_set_permission_level](sessions#eos_session_modification_set_permission_level)
+* [eos_sessions_session_modification_set_permission_level](sessions#eos_sessions_session_modification_set_permission_level)
 
 These constants are referenced by the following structs:
 
-* [SessionDetails_Settings](sessions#sessiondetails_settings)
+* [EpicSessionDetailsInfo](sessions#epicsessiondetailsinfo)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`PUBLIC_ADVERTISED`|Anyone can find this session as long as it isn't full|
-|`JOIN_VIA_PRESENCE`|Players who have access to presence can see this session|
-|`INVITE_ONLY`|Only players with invites registered can see this session|
+|`PublicAdvertised`|Anyone can find and join the session.|
+|`JoinViaPresence`|Only friends who can see the owner's presence can join.|
+|`InviteOnly`|Only players who receive an explicit invite can join.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_SESSIONS_MAX_SEARCH_RESULTS
+# EpicSessionsUpdateSessionCallbackInfo
 
-This macro defines the maximum number of session search results.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# ActiveSessionInfo
-
-**Epic Online Services Struct:** [EOS_ActiveSession_Info](https://dev.epicgames.com/docs/api-ref/structs/eos-active-session-info)
-
-This struct holds top level details about an active session.
+Result of [eos_sessions_update_session](sessions#eos_sessions_update_session).
 
 This struct is referenced by the following functions:
 
-* [eos_active_session_copy_info](sessions#eos_active_session_copy_info)
+* [eos_sessions_update_session](sessions#eos_sessions_update_session)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session|
-|state|[EOS_ONLINE_SESSION_STATE](sessions#eos_online_session_state)|The current state of the session|
-|details|[SessionDetails_Info](sessions#sessiondetails_info)|Details about the session|
-|settings|[SessionDetails_Settings](sessions#sessiondetails_settings)|The session's settings|
+|result_code|[EpicResult](general#epicresult)||
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# SessionDetails_Info
+# EpicSessionsDestroySessionCallbackInfo
 
-**Epic Online Services Struct:** [EOS_SessionDetails_Info](https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-session-details-info)
-
-This struct holds internal details about a session, found on both active sessions and within search results.
+Result of [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session).
 
 This struct is referenced by the following functions:
 
-* [eos_session_details_copy_info](sessions#eos_session_details_copy_info)
-
-This struct is referenced by the following structs:
-
-* [ActiveSessionInfo](sessions#activesessioninfo)
+* [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|host_address|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The IP address of this session as visible by the backend service|
-|num_open_public_connections|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of remaining open spaces on the session (`num_public_connections` - `registered_players`)|
-|owner_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the session owner. Pass an empty string `""` if the session is not owned by a user.|
-|owner_server_client_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The client ID of the session owner. Pass an empty string `""` if the session is not owned by a server. The session is owned by a server if EOS_Platform_Options::bIsServer is `true`.|
-|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The session ID assigned by the backend service|
-|settings|[SessionDetails_Settings](sessions#sessiondetails_settings)|The additional settings associated with this session|
+|result_code|[EpicResult](general#epicresult)||
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# SessionDetails_Settings
+# EpicSessionsStartSessionCallbackInfo
 
-**Epic Online Services Struct:** [EOS_SessionDetails_Settings](https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-session-details-settings)
-
-This struct holds common settings associated with a single session.
-
-This struct is referenced by the following structs:
-
-* [ActiveSessionInfo](sessions#activesessioninfo)
-* [SessionDetails_Info](sessions#sessiondetails_info)
-
-<br>
-
-|Member|Type|Description|
-|----|----|----|
-|allowed_platform_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [EOS_ONLINE_PLATFORM_TYPE](lobbies#eos_online_platform_type)|An array of platform IDs indicating the player platforms allowed to register with the session. The session will be unrestricted if you pass an empty array.|
-|allow_join_in_progress|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether players are allowed to join the session while it is in the "in progress" state|
-|invites_allowed|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether players are allowed to send invites for the session|
-|sanctions_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether sanctioned players are allowed to join or not - sanctioned players will be rejected if set to `true`|
-|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The main indexed parameter for this session, can be any string (i.e. `"Region:GameMode"`)|
-|num_public_connections|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of total players allowed in the session|
-|permission_level|[EOS_ONLINE_SESSION_PERMISSION_LEVEL](sessions#eos_online_session_permission_level)|The permission level describing allowed access to the session when joining or searching for the session|
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# SessionAttribute
-
-**Epic Online Services Struct:** [EOS_SessionDetails_Attribute](https://dev.epicgames.com/docs/api-ref/structs/eos-session-details-attribute)
-
-This struct holds an attribution value and its advertisement setting stored with a session.
+Result of [eos_sessions_start_session](sessions#eos_sessions_start_session).
 
 This struct is referenced by the following functions:
 
-* [eos_session_details_copy_session_attribute_by_index](sessions#eos_session_details_copy_session_attribute_by_index)
-* [eos_session_details_copy_session_attribute_by_key](sessions#eos_session_details_copy_session_attribute_by_key)
+* [eos_sessions_start_session](sessions#eos_sessions_start_session)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|advertisement_type|[EOS_SESSION_ATTRIBUTE_ADVERTISEMENT_TYPE](sessions#eos_session_attribute_advertisement_type)|Whether this attribution is advertised with the backend or simply stored locally|
-|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the session attribute|
-|value|[Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value of the session attribute|
+|result_code|[EpicResult](general#epicresult)||
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsEndSessionCallbackInfo
+
+Result of [eos_sessions_end_session](sessions#eos_sessions_end_session).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_end_session](sessions#eos_sessions_end_session)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsJoinSessionCallbackInfo
+
+Result of [eos_sessions_join_session](sessions#eos_sessions_join_session).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_join_session](sessions#eos_sessions_join_session)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsRegisterPlayersCallbackInfo
+
+Result of [eos_sessions_register_players](sessions#eos_sessions_register_players).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_register_players](sessions#eos_sessions_register_players)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+|registered_players|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Players successfully registered.|
+|sanctioned_players|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Players rejected due to an active [Sanctions](sanctions) sanction.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsUnregisterPlayersCallbackInfo
+
+Result of [eos_sessions_unregister_players](sessions#eos_sessions_unregister_players).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_unregister_players](sessions#eos_sessions_unregister_players)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+|unregistered_players|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsFindCallbackInfo
+
+Result of [eos_sessions_session_search_find](sessions#eos_sessions_session_search_find).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_session_search_find](sessions#eos_sessions_session_search_find)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionDetailsInfo
+
+Returned by [eos_sessions_session_details_copy_info](sessions#eos_sessions_session_details_copy_info).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_session_details_copy_info](sessions#eos_sessions_session_details_copy_info)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|host_address|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|owner_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|num_open_public_connections|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|owner_server_client_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The main indexed parameter for this session, e.g. `"Region:GameMode"`.|
+|num_public_connections|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Total number of players allowed in the session.|
+|allow_join_in_progress|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether players may join while the session is in progress.|
+|permission_level|[EpicOnlineSessionPermissionLevel](sessions#epiconlinesessionpermissionlevel)|Who is allowed to find and join the session.|
+|invites_allowed|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether players are allowed to send invites for the session.|
+|sanctions_enabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether sanctioned players are rejected when they try to join.|
+|allowed_platform_ids_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of entries in `allowed_platform_ids`.|
+|allowed_platform_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Platform IDs allowed to register with the session. Empty means unrestricted.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicActiveSessionInfo
+
+Returned by [eos_sessions_active_session_copy_info](sessions#eos_sessions_active_session_copy_info).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_active_session_copy_info](sessions#eos_sessions_active_session_copy_info)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|bucket_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|owner_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Empty if the session is owned by a dedicated server rather than a user.|
+|host_address|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|state|[EpicOnlineSessionState](sessions#epiconlinesessionstate)|Current state of the session.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsSessionInviteReceivedCallbackInfo
+
+Fired by [eos_sessions_add_notify_session_invite_received](sessions#eos_sessions_add_notify_session_invite_received).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_add_notify_session_invite_received](sessions#eos_sessions_add_notify_session_invite_received)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsSessionInviteAcceptedCallbackInfo
+
+Fired by [eos_sessions_add_notify_session_invite_accepted](sessions#eos_sessions_add_notify_session_invite_accepted).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_add_notify_session_invite_accepted](sessions#eos_sessions_add_notify_session_invite_accepted)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsJoinSessionAcceptedCallbackInfo
+
+Fired by [eos_sessions_add_notify_join_session_accepted](sessions#eos_sessions_add_notify_join_session_accepted).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_add_notify_join_session_accepted](sessions#eos_sessions_add_notify_join_session_accepted)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|ui_event_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Pass to [eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id) and, once the join resolves, to [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionDetailsAttribute
+
+A single session attribute, returned by the `session_details_copy_session_attribute_*` functions.
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_session_details_copy_session_attribute_by_index](sessions#eos_sessions_session_details_copy_session_attribute_by_index)
+* [eos_sessions_session_details_copy_session_attribute_by_key](sessions#eos_sessions_session_details_copy_session_attribute_by_key)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|String form of the value regardless of `value_type` (numeric/bool values are formatted as strings).|
+|value_type|[EpicAttributeType](general#epicattributetype)|The attribute's real data type.|
+|advertisement_type|[EpicSessionAttributeAdvertisementType](sessions#epicsessionattributeadvertisementtype)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsSendInviteCallbackInfo
+
+Result of [eos_sessions_send_invite](sessions#eos_sessions_send_invite).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_send_invite](sessions#eos_sessions_send_invite)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsRejectInviteCallbackInfo
+
+Result of [eos_sessions_reject_invite](sessions#eos_sessions_reject_invite).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_reject_invite](sessions#eos_sessions_reject_invite)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsQueryInvitesCallbackInfo
+
+Result of [eos_sessions_query_invites](sessions#eos_sessions_query_invites).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_query_invites](sessions#eos_sessions_query_invites)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)||
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsSessionInviteRejectedCallbackInfo
+
+Fired by [eos_sessions_add_notify_session_invite_rejected](sessions#eos_sessions_add_notify_session_invite_rejected).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_add_notify_session_invite_rejected](sessions#eos_sessions_add_notify_session_invite_rejected)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|invite_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsLeaveSessionRequestedCallbackInfo
+
+Fired by [eos_sessions_add_notify_leave_session_requested](sessions#eos_sessions_add_notify_leave_session_requested).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_add_notify_leave_session_requested](sessions#eos_sessions_add_notify_leave_session_requested)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|session_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicSessionsSendSessionNativeInviteRequestedCallbackInfo
+
+Fired by [eos_sessions_add_notify_send_session_native_invite_requested](sessions#eos_sessions_add_notify_send_session_native_invite_requested).
+
+This struct is referenced by the following functions:
+
+* [eos_sessions_add_notify_send_session_native_invite_requested](sessions#eos_sessions_add_notify_send_session_native_invite_requested)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|ui_event_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Pass to [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id) once handled.|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|session_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+
+---

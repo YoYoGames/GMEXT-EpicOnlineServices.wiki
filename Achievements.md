@@ -2,33 +2,50 @@
 
 # **Achievements**
 
-**Epic Online Services Interface:** [Achievements Interface](https://dev.epicgames.com/docs/game-services/achievements)
+**Epic Online Services Interface:** [Achievements Interface](https://dev.epicgames.com/docs/game-services/eos-achievements-interface)
 
-The **[Achievements Interface](https://dev.epicgames.com/docs/game-services/achievements)** provides a way for developers to retrieve data about a player's Epic Online Services achievements, unlock achievements for that player, and retrieve data about all of the Epic Online Services achievements belonging to an application.
+The Achievements Interface lets you query achievement definitions and player progress, unlock achievements
+directly, and listen for unlocks that happen automatically as stats cross their thresholds.
+
+> [!NOTE]
+>
+>  Query the achievement definitions with [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions) and a player's
+> progress with [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements) before reading either - the accessor
+> functions below read from the most recently cached query result.
 
 ## Functions
 
-These functions are provided for handling achievements:
+Provided functions:
 
-* [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2)
-* [eos_achievements_copy_achievement_definition_v2_by_achievement_id](achievements#eos_achievements_copy_achievement_definition_v2_by_achievement_id)
-* [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index)
-* [eos_achievements_copy_player_achievement_by_achievement_id](achievements#eos_achievements_copy_player_achievement_by_achievement_id)
-* [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)
-* [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count)
-* [eos_achievements_get_player_achievement_count](achievements#eos_achievements_get_player_achievement_count)
 * [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions)
 * [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements)
+* [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count)
+* [eos_achievements_get_player_achievement_count](achievements#eos_achievements_get_player_achievement_count)
+* [eos_achievements_copy_achievement_definition_by_index](achievements#eos_achievements_copy_achievement_definition_by_index)
+* [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index)
+* [eos_achievements_copy_achievement_definition_by_id](achievements#eos_achievements_copy_achievement_definition_by_id)
+* [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)
+* [eos_achievements_copy_player_achievement_by_id](achievements#eos_achievements_copy_player_achievement_by_id)
+* [eos_achievements_copy_stat_threshold_by_index](achievements#eos_achievements_copy_stat_threshold_by_index)
+* [eos_achievements_copy_player_stat_info_by_index](achievements#eos_achievements_copy_player_stat_info_by_index)
+* [eos_achievements_unlock_achievements](achievements#eos_achievements_unlock_achievements)
+* [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2)
 * [eos_achievements_remove_notify_achievements_unlocked](achievements#eos_achievements_remove_notify_achievements_unlocked)
-* [eos_achievements_unlock_achievement](achievements#eos_achievements_unlock_achievement)
 
 ## Structs
 
-These are the structures used by this API:
+These are the structs used by this module:
 
-* [AchievementDefinition](achievements#achievementdefinition)
-* [PlayerAchievement](achievements#playerachievement)
-* [PlayerStatInfo](achievements#playerstatinfo)
+* [EpicAchievementsQueryDefinitionsCallbackInfo](achievements#epicachievementsquerydefinitionscallbackinfo)
+* [EpicAchievementsQueryPlayerAchievementsCallbackInfo](achievements#epicachievementsqueryplayerachievementscallbackinfo)
+* [EpicStatThreshold](achievements#epicstatthreshold)
+* [EpicPlayerStatInfo](achievements#epicplayerstatinfo)
+* [EpicAchievementsStatThresholds](achievements#epicachievementsstatthresholds)
+* [EpicAchievementsUnlockAchievementsCallbackInfo](achievements#epicachievementsunlockachievementscallbackinfo)
+* [EpicAchievementsDefinition](achievements#epicachievementsdefinition)
+* [EpicAchievementsDefinitionV2](achievements#epicachievementsdefinitionv2)
+* [EpicPlayerAchievement](achievements#epicplayerachievement)
+* [EpicAchievementsUnlockedV2CallbackInfo](achievements#epicachievementsunlockedv2callbackinfo)
 
 <br>
 
@@ -36,295 +53,133 @@ These are the structures used by this API:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_achievements_add_notify_achievements_unlocked_v2
+# eos_achievements_query_definitions
 
-**Epic Online Services Function:** [EOS_Achievements_AddNotifyAchievementsUnlockedV2](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_AddNotifyAchievementsUnlockedV2/index.html)
+**Epic Online Services Function:** [EOS_Achievements_QueryDefinitions](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-query-definitions)
 
-This function registers to receive achievement unlocked notifications.
+Queries the list of achievement definitions for the running application, optionally including localized text
+for the locale configured for `local_user_id`. Call this once at startup (or whenever you need fresh
+definitions) before using [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count),
+[eos_achievements_copy_achievement_definition_by_index](achievements#eos_achievements_copy_achievement_definition_by_index), [eos_achievements_copy_achievement_definition_by_id](achievements#eos_achievements_copy_achievement_definition_by_id)
+or [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index) - those accessors read from the
+results of the most recent successful query.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_add_notify_achievements_unlocked_v2()
+> eos_achievements_query_definitions(local_user_id, callback=undefined)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user querying the definitions.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Function invoked when the query completes.|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once when the definitions query completes.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_achievements_add_notify_achievements_unlocked_v2"`|
-|unlock_time|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|POSIX timestamp when the achievement was unlocked|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The achievement ID for the achievement that was unlocked. Pass this to [eos_achievements_copy_player_achievement_by_achievement_id](achievements#eos_achievements_copy_player_achievement_by_achievement_id) to get the full achievement information.|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user who received the unlocked achievements notification|
+|result|[EpicAchievementsQueryDefinitionsCallbackInfo](achievements#epicachievementsquerydefinitionscallbackinfo)|The result of the query.|
 
 <br>
 
 **Example:**
 
 ```gml
-identifier = eos_achievements_add_notify_achievements_unlocked_v2();
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_achievements_add_notify_achievements_unlocked_v2")
-if(async_load[? "identifier"] == identifier)
+eos_achievements_query_definitions(local_user_id, function(_result)
 {
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
+    if (_result.result_code == EpicResult.Success)
     {
-        show_debug_message(async_load[? "type"] + " succeeded!");
+        var _count = eos_achievements_get_achievement_definition_count();
+        show_debug_message($"Loaded {_count} achievement definitions");
     }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
+});
 ```
-The code above matches the response against the correct event **type** and logs the success of the task.
+The above code queries the achievement definitions and reports how many were loaded once the query succeeds.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_achievements_copy_achievement_definition_v2_by_achievement_id
+# eos_achievements_query_player_achievements
 
-**Epic Online Services Function:** [EOS_Achievements_CopyAchievementDefinitionV2ByAchievementId](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_CopyAchievementDefinitionV2ByAchi/index.html)
+**Epic Online Services Function:** [EOS_Achievements_QueryPlayerAchievements](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-query-player-achievements)
 
-This function fetches an [AchievementDefinition](achievements#achievementdefinition) from a given achievement ID.
+Queries a player's achievement progress. `target_user_id` doesn't need to be the same as `local_user_id` -
+you can query another player's progress as long as `local_user_id` has permission to see it. Call this
+before using [eos_achievements_get_player_achievement_count](achievements#eos_achievements_get_player_achievement_count), [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)
+or [eos_achievements_copy_player_achievement_by_id](achievements#eos_achievements_copy_player_achievement_by_id) for that `target_user_id`.
 
-> [!NOTE]
->
->  Requires a previous call to [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions) to store values in cache.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_copy_achievement_definition_v2_by_achievement_id(achievement_id)
+> eos_achievements_query_player_achievements(local_user_id, target_user_id, callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Achievement ID to look for when copying the definition from the cache|
-
-<br>
-
- <br>
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user performing the query.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the player whose achievements to query.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Function invoked when the query completes.|
 
 <br>
 
 **Returns:**
 
-> [AchievementDefinition](achievements#achievementdefinition)
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once when the query completes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicAchievementsQueryPlayerAchievementsCallbackInfo](achievements#epicachievementsqueryplayerachievementscallbackinfo)|The result of the query.|
 
 <br>
 
 **Example:**
 
 ```gml
-var _struct = eos_achievements_copy_achievement_definition_v2_by_achievement_id("MyAchievement1");
-if(_struct.status == EOS_RESULT.SUCCESS)
+eos_achievements_query_player_achievements(local_user_id, local_user_id, function(_result)
 {
-    var _achievement_id = _struct.achievement_id;
-}
-```
-The above code will show an example of how the function should be used. The achievement definition data is returned providing an achievement ID.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_achievements_copy_achievement_definition_v2_by_index
-
-**Epic Online Services Function:** [EOS_Achievements_CopyAchievementDefinitionV2ByIndex](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_CopyAchievementDefinitionV2ByIndex/index.html)
-
-This function fetches an [AchievementDefinition](achievements#achievementdefinition) from a given index.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_achievements_copy_achievement_definition_v2_by_index(index)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the achievement definition to retrieve from the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [AchievementDefinition](achievements#achievementdefinition)
-
-<br>
-
-**Example:**
-
-```gml
-for(var i = 0 ; i < eos_achievements_get_achievement_definition_count() ; i ++)
-{
-    var _struct = eos_achievements_copy_achievement_definition_v2_by_index(i);
-    if(_struct.status == EOS_RESULT.SUCCESS)
+    if (_result.result_code == EpicResult.Success)
     {
-        var _achievement_id = _struct.achievement_id;
+        show_debug_message($"Loaded {eos_achievements_get_player_achievement_count(_result.user_id, _result.target_user_id)} achievements for {_result.target_user_id}");
     }
-}
+});
 ```
-The above code shows an example of how the function should be used. The achievement definition data is returned providing an achievement index.
+The above code queries the local player's own achievement progress.
 
 <br>
 
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_achievements_copy_player_achievement_by_achievement_id
-
-**Epic Online Services Function:** [EOS_Achievements_CopyPlayerAchievementByAchievementId](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_CopyPlayerAchievementByAchievemen/index.html)
-
-This function fetches a player achievement from a given achievement ID.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_achievements_copy_player_achievement_by_achievement_id(user_id, user_id_target, achievement_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user who is querying for a player achievement. For a Dedicated Server this value will not be present in the struct.|
-|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose achievement is to be retrieved|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Achievement ID to search for when retrieving player achievement data from the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [PlayerAchievement](achievements#playerachievement)
-
-<br>
-
-**Example:**
-
-```gml
-var _struct = eos_achievements_copy_player_achievement_by_achievement_id(user_id, user_id_target, achievement_id);
-if(_struct.status == EOS_RESULT.SUCCESS)
-{
-    var _achievement_id = _struct.achievement_id;
-}
-```
-The above code will show an example of how the function should be used. The player achievement data is returned providing an achievement ID.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_achievements_copy_player_achievement_by_index
-
-**Epic Online Services Function:** [EOS_Achievements_CopyPlayerAchievementByIndex](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_CopyPlayerAchievementByAchievemen/index.html)
-
-This function fetches a player achievement from a given index.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements) to store values in cache.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_achievements_copy_player_achievement_by_index(user_id, user_id_target, index)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user who is querying for a player achievement. For a Dedicated Server this value will not be present in the struct.|
-|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose achievement is to be retrieved|
-|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the player achievement data to retrieve from the cache|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [PlayerAchievement](achievements#playerachievement)
-
-<br>
-
-**Example:**
-
-```gml
-for(var i = 0 ; i < eos_achievements_get_player_achievement_count(userID) ; i ++)
-{
-    var _struct = eos_achievements_copy_player_achievement_by_index(i);
-    if(_struct.status == EOS_RESULT.SUCCESS)
-    {
-        var _achievement_id = _struct.achievement_id;
-    }
-}
-```
-The above code will show an example of how the function should be used. The player achievement data is returned providing an achievement index.
-
-<br>
-
-<br>
 
 ---
 
@@ -332,13 +187,10 @@ The above code will show an example of how the function should be used. The play
 
 # eos_achievements_get_achievement_definition_count
 
-**Epic Online Services Function:** [EOS_Achievements_GetAchievementDefinitionCount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_GetAchievementDefinitionCount/index.html)
+**Epic Online Services Function:** [EOS_Achievements_GetAchievementDefinitionCount](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-get-achievement-definition-count)
 
-This function fetches the number of achievement definitions that are cached locally.
-
-> [!NOTE]
->
->  Requires a previous call to [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions) to store values in cache.
+Returns the number of achievement definitions available, from the last successful call to
+[eos_achievements_query_definitions](achievements#eos_achievements_query_definitions).
 
 <br>
 
@@ -350,33 +202,12 @@ This function fetches the number of achievement definitions that are cached loca
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-**Example:**
-
-```gml
-for(var i = 0 ; i < eos_achievements_get_achievement_definition_count() ; i ++)
-{
-    var _struct = eos_achievements_copy_achievement_definition_v2_by_index(i);
-    if(_struct.status == EOS_RESULT.SUCCESS)
-    {
-        var _achievement_id = _struct.achievement_id;
-    }
-}
-```
-The above code will show an example of how the function should be used. After a successful call to [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions), the function [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count) will return the number of entries in the query array which can then be accessed using the [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index) function.
-
-<br>
-
-<br>
 
 ---
 
@@ -384,247 +215,325 @@ The above code will show an example of how the function should be used. After a 
 
 # eos_achievements_get_player_achievement_count
 
-**Epic Online Services Function:** [EOS_Achievements_GetPlayerAchievementCount](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_GetPlayerAchievementCount/index.html)
+**Epic Online Services Function:** [EOS_Achievements_GetPlayerAchievementCount](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-get-player-achievement-count)
 
-This function fetches the number of player achievements that are cached locally.
+Returns the number of achievements associated with `target_user_id`, from the last successful call to
+[eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements) for that user.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_achievements_get_player_achievement_count(local_user_id, target_user_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the player whose achievement count to fetch.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_achievements_copy_achievement_definition_by_index
+
+**Epic Online Services Function:** [EOS_Achievements_CopyAchievementDefinitionByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-achievement-definition-by-index)
+
+Fetches an achievement definition by index from the cached data populated by [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions).
 
 > [!NOTE]
 >
->  Requires a previous call to [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements) to store values in cache.
+>  This is the deprecated (V1) definition shape - prefer [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index) for new code, which reports separate unlocked/locked display text instead of a single ambiguous pair.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_get_player_achievement_count(user_id)
+> eos_achievements_copy_achievement_definition_by_index(index)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose achievement count is being retrieved|
-
-<br>
-
- <br>
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the definition, between 0 and [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count) - 1.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [EpicAchievementsDefinition](achievements#epicachievementsdefinition)
+
+> [!WARNING]
+>
+>  Returns `undefined` if `index` is out of range or no definitions have been queried yet - check [eos_api_last_error](general#eos_api_last_error) for the reason.
 
 <br>
 
-**Example:**
-
-```gml
-for(var i = 0 ; i < eos_achievements_get_player_achievement_count(userID) ; i ++)
-{
-    var _struct = eos_achievements_copy_player_achievement_by_index(i);
-    if(_struct.status == EOS_RESULT.SUCCESS)
-    {
-        var _achievement_id = _struct.achievement_id;
-    }
-}
-```
-The above code will show an example of how the function should be used. After a successful call to [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements), the function [eos_achievements_get_player_achievement_count](achievements#eos_achievements_get_player_achievement_count) will return the number of entries in the query array which can then be accessed using the [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index) function.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_achievements_query_definitions
+# eos_achievements_copy_achievement_definition_v2_by_index
 
-**Epic Online Services Function:** [EOS_Achievements_QueryDefinitions](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_QueryDefinitions/index.html)
+**Epic Online Services Function:** [EOS_Achievements_CopyAchievementDefinitionV2ByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-achievement-definition-v2-by-index)
 
-This function queries for a list of definitions for all existing achievements, including localized text, icon IDs and whether an achievement is hidden.
-Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call one of the following functions:
-
-* [eos_achievements_copy_achievement_definition_v2_by_achievement_id](achievements#eos_achievements_copy_achievement_definition_v2_by_achievement_id)
-* [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index)
-* [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count)
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Fetches an achievement definition (V2 shape, with separate unlocked/locked display text) by index from the
+cached data populated by [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_query_definitions(user_id)
+> eos_achievements_copy_achievement_definition_v2_by_index(index)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Product User ID for user who is querying definitions.|
-
-<br>
-
- <br>
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the definition, between 0 and [eos_achievements_get_achievement_definition_count](achievements#eos_achievements_get_achievement_definition_count) - 1.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [EpicAchievementsDefinitionV2](achievements#epicachievementsdefinitionv2)
+
+> [!WARNING]
+>
+>  Returns `undefined` if `index` is out of range or no definitions have been queried yet - check [eos_api_last_error](general#eos_api_last_error) for the reason.
 
 <br>
 
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_achievements_query_definitions"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_achievements_query_definitions(user_id);
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_achievements_query_definitions")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_achievements_query_player_achievements
+# eos_achievements_copy_achievement_definition_by_id
 
-**Epic Online Services Function:** [EOS_Achievements_QueryPlayerAchievements](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_QueryPlayerAchievements/index.html)
+**Epic Online Services Function:** [EOS_Achievements_CopyAchievementDefinitionByAchievementId](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-achievement-definition-by-achievement-id)
 
-This function queries for a list of achievements for a specific player, including progress towards completion for each achievement.
-
-Once the callback has been fired with a successful [EOS_RESULT](general#eos_result), it is possible to call one of the following functions:
-
-* [eos_achievements_copy_player_achievement_by_achievement_id](achievements#eos_achievements_copy_player_achievement_by_achievement_id)
-* [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)
-* [eos_achievements_get_player_achievement_count](achievements#eos_achievements_get_player_achievement_count)
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Fetches an achievement definition (V1 shape) by its achievement ID, from the cached data populated by
+[eos_achievements_query_definitions](achievements#eos_achievements_query_definitions).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_query_player_achievements(user_id, user_id_target)
+> eos_achievements_copy_achievement_definition_by_id(achievement_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user who is querying for player achievements. For a Dedicated Server this value will not be present in the struct.|
-|user_id_target|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose achievements are to be retrieved|
-
-<br>
-
- <br>
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the achievement definition to fetch.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [EpicAchievementsDefinition](achievements#epicachievementsdefinition)
+
+> [!WARNING]
+>
+>  Returns `undefined` if `achievement_id` doesn't match any queried definition - check [eos_api_last_error](general#eos_api_last_error) for the reason.
 
 <br>
 
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"eos_achievements_query_player_achievements"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
-
-<br>
-
-**Example:**
-
-```gml
-identifier = eos_achievements_query_player_achievements(user_id, user_id);
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_achievements_query_player_achievements")
-if (async_load[? "identifier"] == identifier)
-{
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
-```
-The code above matches the response against the correct event **type** and logs the success of the task.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_achievements_remove_notify_achievements_unlocked
+# eos_achievements_copy_player_achievement_by_index
 
-**Epic Online Services Function:** [EOS_Achievements_RemoveNotifyAchievementsUnlocked](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_RemoveNotifyAchievementsUnlocked/index.html)
+**Epic Online Services Function:** [EOS_Achievements_CopyPlayerAchievementByIndex](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-player-achievement-by-index)
 
-This function unregisters from receiving achievement unlocked notifications, should be passed the identifier returned from the function:
-
-* [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2)
+Fetches a player's achievement progress by index, from the cached data populated by
+[eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_remove_notify_achievements_unlocked(id)
+> eos_achievements_copy_player_achievement_by_index(local_user_id, target_user_id, index)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The notification registration handle (returned by [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2))|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the player whose achievement to fetch.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the achievement, between 0 and [eos_achievements_get_player_achievement_count](achievements#eos_achievements_get_player_achievement_count) - 1.|
 
 <br>
 
- <br>
+**Returns:**
+
+> [EpicPlayerAchievement](achievements#epicplayerachievement)
+
+> [!WARNING]
+>
+>  Returns `undefined` if `index` is out of range or the ids are invalid - check [eos_api_last_error](general#eos_api_last_error) for the reason.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_achievements_copy_player_achievement_by_id
+
+**Epic Online Services Function:** [EOS_Achievements_CopyPlayerAchievementByAchievementId](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-player-achievement-by-achievement-id)
+
+Fetches a player's achievement progress by achievement ID, from the cached data populated by
+[eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_achievements_copy_player_achievement_by_id(local_user_id, target_user_id, achievement_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the player whose achievement to fetch.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the achievement to fetch.|
+
+<br>
+
+**Returns:**
+
+> [EpicPlayerAchievement](achievements#epicplayerachievement)
+
+> [!WARNING]
+>
+>  Returns `undefined` if `achievement_id` doesn't match a queried achievement or the ids are invalid - check [eos_api_last_error](general#eos_api_last_error) for the reason.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_achievements_copy_stat_threshold_by_index
+
+**Epic Online Services Function:** [EOS_Achievements_CopyAchievementDefinitionV2ByAchievementId](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-achievement-definition-v2-by-achievement-id)
+
+Fetches one stat threshold entry (a stat name and the value it must reach) from the given achievement's
+definition, by index. Internally this fetches the achievement's V2 definition and indexes into its embedded
+threshold list - it does not require you to have called [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions)
+again beforehand, but the achievement itself must exist on the backend.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_achievements_copy_stat_threshold_by_index(achievement_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the achievement whose thresholds to read.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the threshold entry, between 0 and the achievement's `stat_thresholds_count`.|
+
+<br>
+
+**Returns:**
+
+> [EpicStatThreshold](achievements#epicstatthreshold)
+
+> [!WARNING]
+>
+>  Returns `undefined` if `achievement_id` is invalid or `index` is out of range - check [eos_api_last_error](general#eos_api_last_error) for the reason.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_achievements_copy_player_stat_info_by_index
+
+**Epic Online Services Function:** [EOS_Achievements_CopyPlayerAchievementByAchievementId](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-copy-player-achievement-by-achievement-id)
+
+Fetches one stat progress entry (current value vs. threshold) from a player's achievement progress, by
+index. Requires [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements) to have completed for `target_user_id`.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_achievements_copy_player_stat_info_by_index(local_user_id, target_user_id, achievement_id, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the user making the request.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the player whose stat info to read.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the achievement whose stat info to read.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the stat info entry, between 0 and the achievement's `stat_info_count`.|
+
+<br>
+
+**Returns:**
+
+> [EpicPlayerStatInfo](achievements#epicplayerstatinfo)
+
+> [!WARNING]
+>
+>  Returns `undefined` if the ids are invalid or `index` is out of range - check [eos_api_last_error](general#eos_api_last_error) for the reason.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_achievements_unlock_achievements
+
+**Epic Online Services Function:** [EOS_Achievements_UnlockAchievements](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-unlock-achievements)
+
+Directly unlocks one or more achievements for a player. Most games instead unlock achievements
+automatically on the backend once the underlying stats reach their thresholds - use this for achievements
+that aren't stat-driven.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_achievements_unlock_achievements(user_id, achievement_ids, callback=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID of the player to unlock achievements for.|
+|achievement_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The IDs of the achievements to unlock.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Function invoked when the request completes.|
 
 <br>
 
@@ -634,49 +543,60 @@ This function unregisters from receiving achievement unlocked notifications, sho
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once when the unlock request completes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[EpicAchievementsUnlockAchievementsCallbackInfo](achievements#epicachievementsunlockachievementscallbackinfo)|The result of the request.|
+
+<br>
+
 **Example:**
 
 ```gml
-handle = eos_achievements_add_notify_achievements_unlocked_v2();
-//...
-//later...
-//...
-eos_achievements_remove_notify_achievements_unlocked(handle);
+eos_achievements_unlock_achievements(user_id, ["ach_first_win", "ach_no_deaths"], function(_result)
+{
+    if (_result.result_code == EpicResult.Success)
+    {
+        show_debug_message($"Unlocked {_result.achievements_count} achievement(s)");
+    }
+});
 ```
-The code sample above enables the achievement unlock notifications ([eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2)) and later disables them by referring to the previously generated handle.
+The above code unlocks two achievements directly for the given player.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_achievements_unlock_achievement
+# eos_achievements_add_notify_achievements_unlocked_v2
 
-**Epic Online Services Function:** [EOS_Achievements_UnlockAchievements](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Achievements/EOS_Achievements_UnlockAchievements/index.html)
+**Epic Online Services Function:** [EOS_Achievements_AddNotifyAchievementsUnlockedV2](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-add-notify-achievements-unlocked-v2)
 
-This function unlocks an achievement for a specific player.
+Registers to be notified whenever an achievement is unlocked for any locally logged-in user, however it
+was unlocked (through [eos_achievements_unlock_achievements](achievements#eos_achievements_unlock_achievements) or automatically via stats). If the
+returned notification ID is valid, call [eos_achievements_remove_notify_achievements_unlocked](achievements#eos_achievements_remove_notify_achievements_unlocked)
+when you no longer need it (e.g. on room/game end).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_achievements_unlock_achievement(user_id, achievement_id)
+> eos_achievements_add_notify_achievements_unlocked_v2(callback=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID for the user whose achievements we want to unlock|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Achievement ID to unlock|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Function invoked every time an achievement unlocks.|
 
 <br>
 
@@ -684,145 +604,326 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
+A notification ID, or `0` if registration failed.
+
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Called once per achievement unlock.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"eos_achievements_unlock_achievement"`|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|identifier|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous listener ID|
+|result|[EpicAchievementsUnlockedV2CallbackInfo](achievements#epicachievementsunlockedv2callbackinfo)|Details of the unlocked achievement.|
 
 <br>
 
 **Example:**
 
 ```gml
-identifier = eos_achievements_unlock_achievement();
-```
-The code sample above saves the identifier that can be used inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-```gml
-if (async_load[? "type"] == "eos_achievements_unlock_achievement")
-if (async_load[? "identifier"] == identifier)
+global.achievement_notify_id = eos_achievements_add_notify_achievements_unlocked_v2(function(_result)
 {
-    if (async_load[? "status"] == EOS_RESULT.SUCCESS)
-    {
-        show_debug_message(async_load[? "type"] + " succeeded!");
-    }
-    else
-    {
-        show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
-    }
-}
+    show_debug_message($"Achievement unlocked: {_result.achievement_id}");
+});
 ```
-The code above matches the response against the correct event **type** and logs the success of the task.
+The above code registers a persistent listener for achievement unlocks.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# PlayerAchievement
+# eos_achievements_remove_notify_achievements_unlocked
 
-A player achievement is represented by a struct and contains information about a single player achievement.
+**Epic Online Services Function:** [EOS_Achievements_RemoveNotifyAchievementsUnlocked](https://dev.epicgames.com/docs/api-ref/functions/eos-achievements-remove-notify-achievements-unlocked)
 
-The status member present in the struct can be represented by one of the following values:
+Unregisters a notification previously registered with [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2).
 
-* `EOS_RESULT.SUCCESS` if the information is available and was correctly returned;
-* `EOS_RESULT.INVALID_PARAMETERS` (extension internal error, should never be returned);
-* `EOS_RESULT.NOT_FOUND` if the achievement definition is not found;
-* `EOS_RESULT.INVALID_PRODUCT_USER_ID` if you pass an invalid user ID;
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_achievements_remove_notify_achievements_unlocked(notification_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|notification_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The notification ID returned by [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2).|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAchievementsQueryDefinitionsCallbackInfo
+
+The result of [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions).
 
 This struct is referenced by the following functions:
 
-* [eos_achievements_copy_player_achievement_by_achievement_id](achievements#eos_achievements_copy_player_achievement_by_achievement_id)
-* [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)
+* [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|status|[EOS_RESULT](general#eos_result)|The result value of the task|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This achievement's unique identifier|
-|progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Progress towards completing this achievement (as a percentage)|
-|unlock_time|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The POSIX timestamp when the achievement was unlocked. If the achievement has not been unlocked, this value will be `EOS_ACHIEVEMENTS_ACHIEVEMENT_UNLOCKTIME_UNDEFINED`.|
-|stat_info_count|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The number of player stat info entries associated with this achievement.|
-|stat_info|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [PlayerStatInfo](achievements#playerstatinfo)|Array of [PlayerStatInfo](achievements#playerstatinfo) structures containing information about stat thresholds used to unlock the achievement and the player's current values for those stats|
-|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized display name for the achievement based on this specific player's current progress on the achievement|
-|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized description for the achievement based on this specific player's current progress on the achievement|
-|icon_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|URL of an icon to display for the achievement based on this specific player's current progress on the achievement. This value may not be present in the struct if there is no data configured in the developer portal|
-|flavor_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized flavor text that can be used by the game in an arbitrary manner. This value may not be present in the struct if there is no data configured in the developer portal|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the definitions were queried successfully.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# PlayerStatInfo
+# EpicAchievementsQueryPlayerAchievementsCallbackInfo
 
-**Epic Online Services Struct:** (EOS_Achievements_StatThresholds)[https://dev.epicgames.com/docs/en-US/api-ref/structs/eos-achievements-stat-thresholds]
+The result of [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements).
 
-This struct contains information about a collection of stat threshold data.
+This struct is referenced by the following functions:
 
-This struct is referenced by the following structs:
+* [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements)
 
-* [PlayerAchievement](achievements#playerachievement)
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the player's achievements were queried successfully.|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID that made the request.|
+|target_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID whose achievements were queried.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicStatThreshold
+
+One stat name/threshold pair required for an achievement to unlock, as returned by
+[eos_achievements_copy_stat_threshold_by_index](achievements#eos_achievements_copy_stat_threshold_by_index).
+
+This struct is referenced by the following functions:
+
+* [eos_achievements_copy_stat_threshold_by_index](achievements#eos_achievements_copy_stat_threshold_by_index)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the stat.|
-|api_version|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The API version.|
-|current_value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current value of the stat.|
-|threshold_value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value that the stat must surpass to satisfy the requirement for unlocking an achievement.|
+|threshold|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value the stat must reach to satisfy this part of the achievement.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AchievementDefinition
+# EpicPlayerStatInfo
 
-An achievement definition is represented by a struct and contains information about a single achievement definition with localised text.
-
-  The status member present in the struct can be represented by one of the following values:
-
-* `EOS_RESULT.SUCCESS` if the information is available and was correctly returned;
-* `EOS_RESULT.INVALID_PARAMETERS` (extension internal error, should never be returned);
-* `EOS_RESULT.NOT_FOUND` if the achievement definition is not found;
-* `EOS_RESULT.INVALID_PRODUCT_USER_ID` if any of the user_id options are incorrect;
+A player's current progress towards one of an achievement's stat thresholds, as returned by
+[eos_achievements_copy_player_stat_info_by_index](achievements#eos_achievements_copy_player_stat_info_by_index).
 
 This struct is referenced by the following functions:
 
-* [eos_achievements_copy_achievement_definition_v2_by_achievement_id](achievements#eos_achievements_copy_achievement_definition_v2_by_achievement_id)
+* [eos_achievements_copy_player_stat_info_by_index](achievements#eos_achievements_copy_player_stat_info_by_index)
+
+This struct is referenced by the following structs:
+
+* [EpicPlayerAchievement](achievements#epicplayerachievement)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the stat.|
+|current_value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The player's current value for this stat.|
+|threshold_value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value the stat must reach for this part of the achievement.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAchievementsStatThresholds
+
+One stat threshold entry embedded in a [EpicAchievementsDefinition](achievements#epicachievementsdefinition)'s `stat_thresholds` array.
+
+This struct is referenced by the following structs:
+
+* [EpicAchievementsDefinition](achievements#epicachievementsdefinition)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the stat.|
+|threshold|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value the stat must reach to satisfy this part of the achievement.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAchievementsUnlockAchievementsCallbackInfo
+
+The result of [eos_achievements_unlock_achievements](achievements#eos_achievements_unlock_achievements).
+
+This struct is referenced by the following functions:
+
+* [eos_achievements_unlock_achievements](achievements#eos_achievements_unlock_achievements)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_code|[EpicResult](general#epicresult)|`EpicResult.Success` if the achievements were unlocked successfully.|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID the achievements were unlocked for.|
+|achievements_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of achievements that were unlocked by this call.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAchievementsDefinition
+
+The deprecated (V1) achievement definition shape, as returned by
+[eos_achievements_copy_achievement_definition_by_index](achievements#eos_achievements_copy_achievement_definition_by_index)/[eos_achievements_copy_achievement_definition_by_id](achievements#eos_achievements_copy_achievement_definition_by_id).
+Prefer [EpicAchievementsDefinitionV2](achievements#epicachievementsdefinitionv2) for new code.
+
+This struct is referenced by the following functions:
+
+* [eos_achievements_copy_achievement_definition_by_index](achievements#eos_achievements_copy_achievement_definition_by_index)
+* [eos_achievements_copy_achievement_definition_by_id](achievements#eos_achievements_copy_achievement_definition_by_id)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the achievement.|
+|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unlocked display name.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unlocked description.|
+|locked_display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The locked display name.|
+|locked_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The locked description.|
+|hidden_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description shown for a hidden achievement before it's unlocked.|
+|completion_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Flavor text shown once the achievement completes.|
+|unlocked_icon_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the icon shown when unlocked.|
+|locked_icon_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|ID of the icon shown when locked.|
+|is_hidden|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the achievement is hidden until unlocked.|
+|stat_thresholds_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of entries in `stat_thresholds`.|
+|stat_thresholds|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [EpicAchievementsStatThresholds](achievements#epicachievementsstatthresholds)|The stat name/threshold pairs required to unlock this achievement.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAchievementsDefinitionV2
+
+The current achievement definition shape, as returned by
+[eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index). Unlike [EpicAchievementsDefinition](achievements#epicachievementsdefinition)
+this reports separate display text for the unlocked and locked states rather than one ambiguous pair.
+
+This struct is referenced by the following functions:
+
 * [eos_achievements_copy_achievement_definition_v2_by_index](achievements#eos_achievements_copy_achievement_definition_v2_by_index)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|status|[EOS_RESULT](general#eos_result)|The result value of the task|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Achievement ID that can be used to uniquely identify the achievement|
-|unlocked_display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized display name for the achievement when it has been unlocked|
-|unlocked_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized description for the achievement when it has been unlocked|
-|locked_display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized display name for the achievement when it is locked or hidden|
-|locked_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized description for the achievement when it is locked or hidden|
-|flavor_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Localized flavor text that can be used by the game in an arbitrary manner. This value may not be present in the struct if there is no data configured in the development portal|
-|unlocked_icon_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|URL of an icon to display for the achievement when it is unlocked. This value may not be present in the struct if there is no data configured in the development portal|
-|locked_icon_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|URL of an icon to display for the achievement when it is locked or hidden. This value may not be present in the struct if there is no data configured in the development portal|
-|is_hidden|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` if the achievement is hidden; `false` otherwise|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the achievement.|
+|unlocked_display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name shown once unlocked.|
+|unlocked_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description shown once unlocked.|
+|locked_display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name shown while locked.|
+|locked_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description shown while locked.|
+|flavor_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Flavor text for the achievement.|
+|unlocked_icon_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|URL of the icon shown when unlocked.|
+|locked_icon_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|URL of the icon shown when locked.|
+|is_hidden|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the achievement is hidden until unlocked.|
+|stat_thresholds_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of stat thresholds behind this achievement (fetch them individually with [eos_achievements_copy_stat_threshold_by_index](achievements#eos_achievements_copy_stat_threshold_by_index)).|
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicPlayerAchievement
+
+A player's progress towards a single achievement, as returned by
+[eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)/[eos_achievements_copy_player_achievement_by_id](achievements#eos_achievements_copy_player_achievement_by_id).
+
+This struct is referenced by the following functions:
+
+* [eos_achievements_copy_player_achievement_by_index](achievements#eos_achievements_copy_player_achievement_by_index)
+* [eos_achievements_copy_player_achievement_by_id](achievements#eos_achievements_copy_player_achievement_by_id)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the achievement.|
+|progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Progress towards completion, from `0` to `1`.|
+|unlock_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Unix timestamp the achievement was unlocked at, or `-1` if not yet unlocked.|
+|stat_info_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of entries in `stat_info`.|
+|stat_info|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [EpicPlayerStatInfo](achievements#epicplayerstatinfo)|Per-stat progress towards this achievement's thresholds.|
+|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name for the achievement's current state (locked/unlocked).|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description for the achievement's current state (locked/unlocked).|
+|icon_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|URL of the icon for the achievement's current state (locked/unlocked).|
+|flavor_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Flavor text for the achievement.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAchievementsUnlockedV2CallbackInfo
+
+Reported to a listener registered with [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2)
+whenever an achievement unlocks.
+
+This struct is referenced by the following functions:
+
+* [eos_achievements_add_notify_achievements_unlocked_v2](achievements#eos_achievements_add_notify_achievements_unlocked_v2)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID the achievement was unlocked for.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the achievement that was unlocked.|
+|unlock_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Unix timestamp the achievement was unlocked at.|
+
+<br>
+
+
+---

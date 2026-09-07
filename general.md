@@ -2,32 +2,58 @@
 
 # **General**
 
-This module provides miscellaneous/debug functions.
+This module covers the extension's top-level, no-interface functions - initialization,
+shutdown, version/ID helpers - plus the shared constants used across every other module
+([EpicResult](general#epicresult), comparison/attribute types for session/lobby search, and a handful of enums
+reserved for EOS interfaces this extension doesn't wrap yet).
 
 ## Functions
 
 Provided functions:
 
-* [eos_get_version](general#eos_get_version)
-* [eos_logging_set_log_level](general#eos_logging_set_log_level)
-* [eos_result_to_string](general#eos_result_to_string)
-* [eos_shutdown](general#eos_shutdown)
+* [eos_test](general#eos_test)
+* [eos_api_last_error](general#eos_api_last_error)
+* [eos_api_is_initialized](general#eos_api_is_initialized)
+* [eos_api_initialize](general#eos_api_initialize)
+* [eos_api_shutdown](general#eos_api_shutdown)
+* [eos_api_get_version](general#eos_api_get_version)
+* [eos_api_result_to_string](general#eos_api_result_to_string)
+* [eos_api_result_is_operation_complete](general#eos_api_result_is_operation_complete)
+* [eos_api_application_status_to_string](general#eos_api_application_status_to_string)
+* [eos_api_network_status_to_string](general#eos_api_network_status_to_string)
+* [eos_api_epic_account_id_is_valid](general#eos_api_epic_account_id_is_valid)
+* [eos_api_product_user_id_is_valid](general#eos_api_product_user_id_is_valid)
 
 ## Constants
 
 These are the constants used by this API:
 
-* [EOS_RESULT](general#eos_result)
-* [EOS_LOG_CATEGORY](general#eos_log_category)
-* [EOS_LOG_LEVEL](general#eos_log_level)
-* [EOS_INVALID_NOTIFICATIONID](general#eos_invalid_notificationid)
-* [EOS_COMPARISON_OP](general#eos_comparison_op)
-
-## Structs
-
-These are the structs used this API:
-
 * [EpicResult](general#epicresult)
+* [EpicApplicationStatus](general#epicapplicationstatus)
+* [EpicNetworkStatus](general#epicnetworkstatus)
+* [EpicDesktopCrossplayStatus](general#epicdesktopcrossplaystatus)
+* [EpicComparisonOp](general#epiccomparisonop)
+* [EpicAttributeType](general#epicattributetype)
+* [EpicAntiCheatClientMode](general#epicanticheatclientmode)
+* [EpicAntiCheatClientViolationType](general#epicanticheatclientviolationtype)
+* [EpicAntiCheatCommonClientType](general#epicanticheatcommonclienttype)
+* [EpicAntiCheatCommonClientPlatform](general#epicanticheatcommonclientplatform)
+* [EpicAntiCheatCommonClientAction](general#epicanticheatcommonclientaction)
+* [EpicAntiCheatCommonClientActionReason](general#epicanticheatcommonclientactionreason)
+* [EpicAntiCheatCommonClientAuthStatus](general#epicanticheatcommonclientauthstatus)
+* [EpicAntiCheatCommonClientFlags](general#epicanticheatcommonclientflags)
+* [EpicAntiCheatCommonClientInput](general#epicanticheatcommonclientinput)
+* [EpicAntiCheatCommonEventType](general#epicanticheatcommoneventtype)
+* [EpicAntiCheatCommonEventParamType](general#epicanticheatcommoneventparamtype)
+* [EpicAntiCheatCommonGameRoundCompetitionType](general#epicanticheatcommongameroundcompetitiontype)
+* [EpicAntiCheatCommonPlayerMovementState](general#epicanticheatcommonplayermovementstate)
+* [EpicAntiCheatCommonPlayerTakeDamageSource](general#epicanticheatcommonplayertakedamagesource)
+* [EpicAntiCheatCommonPlayerTakeDamageType](general#epicanticheatcommonplayertakedamagetype)
+* [EpicAntiCheatCommonPlayerTakeDamageResult](general#epicanticheatcommonplayertakedamageresult)
+* [EpicIntegratedPlatformManagementFlags](general#epicintegratedplatformmanagementflags)
+* [EpicIntegratedPlatformPreLogoutAction](general#epicintegratedplatformprelogoutaction)
+* [EpicKWSPermissionStatus](general#epickwspermissionstatus)
+* [EpicModEnumerationType](general#epicmodenumerationtype)
 
 <br>
 
@@ -35,116 +61,52 @@ These are the structs used this API:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_get_version
+# eos_test
 
-**Epic Online Services Function:** [EOS_Friends_AcceptInvite](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/Friends/EOS_Friends_AcceptInvite/index.html)
-
-This function gets the version of the EOSSDK binary.
+Internal sanity-check function that confirms the extension's native library has loaded and is
+callable. It always returns the constant `1993` and does not touch the EOS SDK in any way. Not part
+of the Epic Online Services API itself.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_get_version()
+> eos_test()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-**Example:**
-
-```gml
-show_debug_message($"EpicOnlineServices Version: {eos_get_version()}");
-```
-The above code shows an example of how the function should be used. The function [eos_get_version](general#eos_get_version) will return the current version of the SDK.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_logging_set_log_level
+# eos_api_last_error
 
-**Epic Online Services Function:** [EOS_Logging_SetLogLevel](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Logging_SetLogLevel/index.html)
-
-This function sets the logging level for the specified logging category.
+Returns the error message set by the most recent failed call into this extension, across every
+module. Most functions clear this at the start of the call and, on failure, set it to the SDK's own
+result-code text (see [eos_api_result_to_string](general#eos_api_result_to_string)) or a short internal validation message
+(e.g. a required parameter was empty).
 
 > [!NOTE]
 >
->  By default all log categories will callback for Warnings, Errors, and Fatals.
+>  This is a single shared value, not per-function or per-thread. Read it immediately after a
+> call fails, before making any other extension call.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_logging_set_log_level(category, log_level)
+> eos_api_last_error()
 > ```
-
-|Argument|Type|Description|
-|----|----|----|
-|category|[EOS_LOG_CATEGORY](general#eos_log_category)|The specific log category to configure. Use `EOS_LOG_CATEGORY.ALL_CATEGORIES` to configure all categories simultaneously to the same log level. Check the constants under [EOS_LOG_CATEGORY](general#eos_log_category).|
-|log_level|[EOS_LOG_LEVEL](general#eos_log_level)|the log level to use for the log category. Check the constants under [EOS_LOG_LEVEL](general#eos_log_level).|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-eos_logging_set_log_level(EOS_LC_ALL_CATEGORIES, EOS_LOG_OFF);
-```
-The above code shows an example of how the function should be used. This will turn off logging for all categories.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# eos_result_to_string
-
-This function returns a text representation of the status code passed to it.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> eos_result_to_string(result)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|result|[EOS_RESULT](general#eos_result)|The result code for which to get the text representation|
-
-<br>
-
- <br>
 
 <br>
 
@@ -154,39 +116,119 @@ This function returns a text representation of the status code passed to it.
 
 <br>
 
+**Example:**
+
+```gml
+if (eos_api_initialize("MyGame", "1.0") != EpicResult.Success)
+{
+    show_debug_message("Initialize failed: " + eos_api_last_error());
+}
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# eos_shutdown
+# eos_api_is_initialized
 
-**Epic Online Services Function:** [EOS_Shutdown](https://dev.epicgames.com/docs/services/en-US/API/Members/Functions/NoInterface/EOS_Shutdown/index.html)
+**Epic Online Services Function:** [EOS_Initialize](https://dev.epicgames.com/docs/api-ref/functions/eos-initialize)
 
-This function shuts down the Epic Online Services SDK. Once this function has been called, no more SDK calls are permitted.
-Calling anything after [eos_shutdown](general#eos_shutdown) will result in undefined behaviour.
-
-1. `EOS_RESULT.SUCCESS` is the returned status if the SDK is successfully torn down.
-2. `EOS_RESULT.NOT_CONFIGURED` is returned status if the extension didn't initialise correctly.
-3. `EOS_RESULT.UNEXPECTED_ERROR` is returned status if [eos_shutdown](general#eos_shutdown) has already been called.
-
-
-> [!WARNING]
->
->  This should be called at the end of your game.
+Returns whether [eos_api_initialize](general#eos_api_initialize) has already succeeded. The SDK can only be initialized
+once per process, so check this before calling [eos_api_initialize](general#eos_api_initialize) again.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> eos_shutdown()
+> eos_api_is_initialized()
 > ```
 
 <br>
 
- <br>
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_api_initialize
+
+**Epic Online Services Function:** [EOS_Initialize](https://dev.epicgames.com/docs/api-ref/functions/eos-initialize)
+
+Initializes the Epic Online Services SDK. This must be the first call you make into this extension,
+and must only be called once - call [eos_api_is_initialized](general#eos_api_is_initialized) first if you're not sure
+whether it has already run. Once this succeeds, create the platform handle with
+[eos_platform_create](platform#eos_platform_create).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_api_initialize(product_name, product_version)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|product_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of your product. Must be non-empty, at most 64 characters, and use<br>only `A-Z a-z 0-9 . _ space ! ? & - ( ) + :`.|
+|product_version|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Version string of your product, same character rules as `product_name`.|
+
+<br>
+
+**Returns:**
+
+> [EpicResult](general#epicresult)
+
+> [!NOTE]
+>
+>  `EpicResult.Success` is also returned (as a no-op) if the SDK is already initialized.
+
+<br>
+
+**Example:**
+
+```gml
+if (eos_api_initialize("MyGame", "1.0.0") == EpicResult.Success)
+{
+    eos_platform_create(working_directory);
+}
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_api_shutdown
+
+**Epic Online Services Function:** [EOS_Shutdown](https://dev.epicgames.com/docs/api-ref/functions/eos-shutdown)
+
+Shuts down the Epic Online Services SDK. Releases the platform handle first if one is still open, so
+you don't need to call [eos_platform_release](platform#eos_platform_release) yourself beforehand. No further calls into
+this extension are valid after this succeeds.
+
+> [!WARNING]
+>
+>  Call this once, right before your game closes.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_api_shutdown()
+> ```
 
 <br>
 
@@ -199,570 +241,237 @@ Calling anything after [eos_shutdown](general#eos_shutdown) will result in undef
 **Example:**
 
 ```gml
-var _struct = eos_shutdown();
-if(_struct.status == EOS_RESULT.SUCCESS)
-{
-     show_debug_message("Shutdown Success");
-}
-else
-{
-     show_debug_message("Shutdown Failed");
-}
+/// Game End Event
+eos_api_shutdown();
 ```
-The above code shows an example of how the function should be used. This should be called at the end of your game.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_RESULT
+# eos_api_get_version
 
-**Epic Online Services Enum:** [EOS_EResult](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-result)
+**Epic Online Services Function:** [EOS_GetVersion](https://dev.epicgames.com/docs/api-ref/functions/eos-get-version)
 
-This enum holds the available constants used as task results, for the entire API.
-
-These constants are referenced by the following functions:
-
-* [eos_achievements_query_definitions](achievements#eos_achievements_query_definitions)
-* [eos_achievements_query_player_achievements](achievements#eos_achievements_query_player_achievements)
-* [eos_achievements_unlock_achievement](achievements#eos_achievements_unlock_achievement)
-* [eos_auth_link_account](auth#eos_auth_link_account)
-* [eos_auth_login](auth#eos_auth_login)
-* [eos_auth_logout](auth#eos_auth_logout)
-* [eos_auth_query_id_token](auth#eos_auth_query_id_token)
-* [eos_auth_verify_id_token](auth#eos_auth_verify_id_token)
-* [eos_connect_create_user](connect#eos_connect_create_user)
-* [eos_connect_login](connect#eos_connect_login)
-* [eos_ecom_query_ownership](ecom#eos_ecom_query_ownership)
-* [eos_ecom_query_ownership_by_sandbox_ids](ecom#eos_ecom_query_ownership_by_sandbox_ids)
-* [eos_ecom_query_ownership_token](ecom#eos_ecom_query_ownership_token)
-* [eos_ecom_query_entitlements](ecom#eos_ecom_query_entitlements)
-* [eos_ecom_query_entitlement_token](ecom#eos_ecom_query_entitlement_token)
-* [eos_ecom_query_offers](ecom#eos_ecom_query_offers)
-* [eos_ecom_checkout](ecom#eos_ecom_checkout)
-* [eos_ecom_redeem_entitlements](ecom#eos_ecom_redeem_entitlements)
-* [eos_friends_accept_invite](friends#eos_friends_accept_invite)
-* [eos_friends_query_friends](friends#eos_friends_query_friends)
-* [eos_friends_reject_invite](friends#eos_friends_reject_invite)
-* [eos_friends_send_invite](friends#eos_friends_send_invite)
-* [eos_result_to_string](general#eos_result_to_string)
-* [eos_leaderboards_query_leaderboard_definitions](leaderboards#eos_leaderboards_query_leaderboard_definitions)
-* [eos_leaderboards_query_leaderboard_ranks](leaderboards#eos_leaderboards_query_leaderboard_ranks)
-* [eos_leaderboards_query_leaderboard_user_scores](leaderboards#eos_leaderboards_query_leaderboard_user_scores)
-* [eos_lobby_add_notify_rtc_room_connection_changed](lobbies#eos_lobby_add_notify_rtc_room_connection_changed)
-* [eos_lobby_copy_lobby_details_handle](lobbies#eos_lobby_copy_lobby_details_handle)
-* [eos_lobby_copy_lobby_details_handle_by_invite_id](lobbies#eos_lobby_copy_lobby_details_handle_by_invite_id)
-* [eos_lobby_copy_lobby_details_handle_by_ui_event_id](lobbies#eos_lobby_copy_lobby_details_handle_by_ui_event_id)
-* [eos_lobby_create_lobby](lobbies#eos_lobby_create_lobby)
-* [eos_lobby_create_lobby_search](lobbies#eos_lobby_create_lobby_search)
-* [eos_lobby_destroy_lobby](lobbies#eos_lobby_destroy_lobby)
-* [eos_lobby_hard_mute_member](lobbies#eos_lobby_hard_mute_member)
-* [eos_lobby_join_lobby](lobbies#eos_lobby_join_lobby)
-* [eos_lobby_join_lobby_by_id](lobbies#eos_lobby_join_lobby_by_id)
-* [eos_lobby_kick_member](lobbies#eos_lobby_kick_member)
-* [eos_lobby_leave_lobby](lobbies#eos_lobby_leave_lobby)
-* [eos_lobby_promote_member](lobbies#eos_lobby_promote_member)
-* [eos_lobby_query_invites](lobbies#eos_lobby_query_invites)
-* [eos_lobby_reject_invite](lobbies#eos_lobby_reject_invite)
-* [eos_lobby_send_invite](lobbies#eos_lobby_send_invite)
-* [eos_lobby_update_lobby](lobbies#eos_lobby_update_lobby)
-* [eos_lobby_update_lobby_modification](lobbies#eos_lobby_update_lobby_modification)
-* [eos_lobby_modification_add_attribute](lobbies#eos_lobby_modification_add_attribute)
-* [eos_lobby_modification_add_member_attribute](lobbies#eos_lobby_modification_add_member_attribute)
-* [eos_lobby_modification_remove_attribute](lobbies#eos_lobby_modification_remove_attribute)
-* [eos_lobby_modification_remove_member_attribute](lobbies#eos_lobby_modification_remove_member_attribute)
-* [eos_lobby_modification_set_allowed_platform_ids](lobbies#eos_lobby_modification_set_allowed_platform_ids)
-* [eos_lobby_modification_set_bucket_id](lobbies#eos_lobby_modification_set_bucket_id)
-* [eos_lobby_modification_set_invites_allowed](lobbies#eos_lobby_modification_set_invites_allowed)
-* [eos_lobby_modification_set_max_members](lobbies#eos_lobby_modification_set_max_members)
-* [eos_lobby_modification_set_permission_level](lobbies#eos_lobby_modification_set_permission_level)
-* [eos_lobby_search_copy_search_result_by_index](lobbies#eos_lobby_search_copy_search_result_by_index)
-* [eos_lobby_search_find](lobbies#eos_lobby_search_find)
-* [eos_lobby_search_set_lobby_id](lobbies#eos_lobby_search_set_lobby_id)
-* [eos_lobby_search_set_max_results](lobbies#eos_lobby_search_set_max_results)
-* [eos_lobby_search_set_parameter](lobbies#eos_lobby_search_set_parameter)
-* [eos_lobby_search_set_target_user_id](lobbies#eos_lobby_search_set_target_user_id)
-* [eos_p2p_accept_connection](p2p#eos_p2p_accept_connection)
-* [eos_p2p_clear_packet_queue](p2p#eos_p2p_clear_packet_queue)
-* [eos_p2p_close_connection](p2p#eos_p2p_close_connection)
-* [eos_p2p_close_connections](p2p#eos_p2p_close_connections)
-* [eos_p2p_query_nat_type](p2p#eos_p2p_query_nat_type)
-* [eos_p2p_send_packet](p2p#eos_p2p_send_packet)
-* [eos_p2p_set_packet_queue_size](p2p#eos_p2p_set_packet_queue_size)
-* [eos_p2p_set_port_range](p2p#eos_p2p_set_port_range)
-* [eos_p2p_set_relay_control](p2p#eos_p2p_set_relay_control)
-* [eos_player_data_storage_delete_cache](player_data_storage#eos_player_data_storage_delete_cache)
-* [eos_player_data_storage_delete_file](player_data_storage#eos_player_data_storage_delete_file)
-* [eos_player_data_storage_duplicate_file](player_data_storage#eos_player_data_storage_duplicate_file)
-* [eos_player_data_storage_query_file](player_data_storage#eos_player_data_storage_query_file)
-* [eos_player_data_storage_query_file_list](player_data_storage#eos_player_data_storage_query_file_list)
-* [eos_player_data_storage_read_file](player_data_storage#eos_player_data_storage_read_file)
-* [eos_player_data_storage_write_file](player_data_storage#eos_player_data_storage_write_file)
-* [eos_player_data_storage_file_transfer_request_cancel_request](player_data_storage#eos_player_data_storage_file_transfer_request_cancel_request)
-* [eos_presence_modification_set_join_info](presence#eos_presence_modification_set_join_info)
-* [eos_progression_snapshot_delete_snapshot](progression_snapshot#eos_progression_snapshot_delete_snapshot)
-* [eos_progression_snapshot_submit_snapshot](progression_snapshot#eos_progression_snapshot_submit_snapshot)
-* [eos_rtc_add_notify_disconnected](rtc#eos_rtc_add_notify_disconnected)
-* [eos_rtc_set_room_setting](rtc#eos_rtc_set_room_setting)
-* [eos_rtc_set_setting](rtc#eos_rtc_set_setting)
-* [eos_rtc_admin_copy_user_token_by_index](rtc#eos_rtc_admin_copy_user_token_by_index)
-* [eos_rtc_admin_query_join_room_token](rtc#eos_rtc_admin_query_join_room_token)
-* [eos_rtc_admin_set_participant_hard_mute](rtc#eos_rtc_admin_set_participant_hard_mute)
-* [eos_rtc_audio_query_input_devices_information](rtc#eos_rtc_audio_query_input_devices_information)
-* [eos_rtc_audio_query_output_devices_information](rtc#eos_rtc_audio_query_output_devices_information)
-* [eos_rtc_audio_register_platform_user](rtc#eos_rtc_audio_register_platform_user)
-* [eos_rtc_audio_set_input_device_settings](rtc#eos_rtc_audio_set_input_device_settings)
-* [eos_rtc_audio_set_output_device_settings](rtc#eos_rtc_audio_set_output_device_settings)
-* [eos_rtc_audio_unregister_platform_user](rtc#eos_rtc_audio_unregister_platform_user)
-* [eos_rtc_audio_update_participant_volume](rtc#eos_rtc_audio_update_participant_volume)
-* [eos_rtc_audio_update_receiving](rtc#eos_rtc_audio_update_receiving)
-* [eos_rtc_audio_update_receiving_volume](rtc#eos_rtc_audio_update_receiving_volume)
-* [eos_rtc_audio_update_sending](rtc#eos_rtc_audio_update_sending)
-* [eos_rtc_audio_update_sending_volume](rtc#eos_rtc_audio_update_sending_volume)
-* [eos_rtc_data_send_data](rtc#eos_rtc_data_send_data)
-* [eos_rtc_data_update_receiving](rtc#eos_rtc_data_update_receiving)
-* [eos_rtc_data_update_sending](rtc#eos_rtc_data_update_sending)
-* [eos_sanctions_query_active_player_sanctions](sanctions#eos_sanctions_query_active_player_sanctions)
-* [eos_session_modification_add_attribute](sessions#eos_session_modification_add_attribute)
-* [eos_session_modification_remove_attribute](sessions#eos_session_modification_remove_attribute)
-* [eos_session_modification_set_allowed_platform_ids](sessions#eos_session_modification_set_allowed_platform_ids)
-* [eos_session_modification_set_bucket_id](sessions#eos_session_modification_set_bucket_id)
-* [eos_session_modification_set_host_address](sessions#eos_session_modification_set_host_address)
-* [eos_session_modification_set_invites_allowed](sessions#eos_session_modification_set_invites_allowed)
-* [eos_session_modification_set_join_in_progress_allowed](sessions#eos_session_modification_set_join_in_progress_allowed)
-* [eos_session_modification_set_max_players](sessions#eos_session_modification_set_max_players)
-* [eos_session_modification_set_permission_level](sessions#eos_session_modification_set_permission_level)
-* [eos_sessions_copy_session_handle_by_invite_id](sessions#eos_sessions_copy_session_handle_by_invite_id)
-* [eos_sessions_copy_session_handle_by_ui_event_id](sessions#eos_sessions_copy_session_handle_by_ui_event_id)
-* [eos_sessions_copy_session_handle_for_presence](sessions#eos_sessions_copy_session_handle_for_presence)
-* [eos_sessions_create_session_modification](sessions#eos_sessions_create_session_modification)
-* [eos_sessions_create_session_search](sessions#eos_sessions_create_session_search)
-* [eos_sessions_destroy_session](sessions#eos_sessions_destroy_session)
-* [eos_sessions_dump_session_state](sessions#eos_sessions_dump_session_state)
-* [eos_sessions_end_session](sessions#eos_sessions_end_session)
-* [eos_sessions_is_user_in_session](sessions#eos_sessions_is_user_in_session)
-* [eos_sessions_join_session](sessions#eos_sessions_join_session)
-* [eos_sessions_query_invites](sessions#eos_sessions_query_invites)
-* [eos_sessions_register_players](sessions#eos_sessions_register_players)
-* [eos_sessions_reject_invite](sessions#eos_sessions_reject_invite)
-* [eos_sessions_send_invite](sessions#eos_sessions_send_invite)
-* [eos_sessions_start_session](sessions#eos_sessions_start_session)
-* [eos_sessions_unregister_players](sessions#eos_sessions_unregister_players)
-* [eos_sessions_update_session](sessions#eos_sessions_update_session)
-* [eos_sessions_update_session_modification](sessions#eos_sessions_update_session_modification)
-* [eos_session_search_copy_search_result_by_index](sessions#eos_session_search_copy_search_result_by_index)
-* [eos_session_search_find](sessions#eos_session_search_find)
-* [eos_session_search_remove_parameter](sessions#eos_session_search_remove_parameter)
-* [eos_session_search_set_max_results](sessions#eos_session_search_set_max_results)
-* [eos_session_search_set_parameter](sessions#eos_session_search_set_parameter)
-* [eos_session_search_set_session_id](sessions#eos_session_search_set_session_id)
-* [eos_session_search_set_target_user_id](sessions#eos_session_search_set_target_user_id)
-* [eos_stats_ingest_stat](stats#eos_stats_ingest_stat)
-* [eos_stats_query_stats](stats#eos_stats_query_stats)
-* [eos_title_storage_delete_cache](title_storage#eos_title_storage_delete_cache)
-* [eos_title_storage_query_file](title_storage#eos_title_storage_query_file)
-* [eos_title_storage_query_file_list](title_storage#eos_title_storage_query_file_list)
-* [eos_title_storage_read_file](title_storage#eos_title_storage_read_file)
-* [eos_title_storage_file_transfer_request_cancel_request](title_storage#eos_title_storage_file_transfer_request_cancel_request)
-* [eos_user_info_query_user_info](user_info#eos_user_info_query_user_info)
-* [eos_user_info_query_user_info_by_display_name](user_info#eos_user_info_query_user_info_by_display_name)
-* [eos_user_info_query_user_info_by_external_account](user_info#eos_user_info_query_user_info_by_external_account)
-* [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id)
-* [eos_ui_hide_friends](user_interface#eos_ui_hide_friends)
-* [eos_ui_show_friends](user_interface#eos_ui_show_friends)
-
-These constants are referenced by the following structs:
-
-* [PlayerAchievement](achievements#playerachievement)
-* [AchievementDefinition](achievements#achievementdefinition)
-* [AuthTokenInfo](auth#authtokeninfo)
-* [IdWebTokenInfo](auth#idwebtokeninfo)
-* [ExternalAccountInfo](connect#externalaccountinfo)
-* [IdToken](connect#idtoken)
-* [Entitlement](ecom#entitlement)
-* [CatalogOffer](ecom#catalogoffer)
-* [EpicResult](general#epicresult)
-* [LeaderboardUserScore](leaderboards#leaderboarduserscore)
-* [LeaderboardRecord](leaderboards#leaderboardrecord)
-* [LeaderboardDefinition](leaderboards#leaderboarddefinition)
-* [PlayerFileMetadata](player_data_storage#playerfilemetadata)
-* [StatData](stats#statdata)
-* [TitleFileMetadata](title_storage#titlefilemetadata)
-* [ExternalUserInfo](user_info#externaluserinfo)
-* [UserInfo](user_info#userinfo)
+Returns the version string of the vendored EOSSDK binary this extension was built against.
 
 <br>
 
-|Member|Description|
-|----|----|
-|`SUCCESS`|Successful result. no further error processing needed|
-|`NO_CONNECTION`|Failed due to no connection|
-|`INVALID_CREDENTIALS`|Failed login due to invalid credentials|
-|`INVALID_USER`|Failed due to invalid or missing user|
-|`INVALID_AUTH`|Failed due to invalid or missing authentication token for user (e.g. not logged in)|
-|`ACCESS_DENIED`|Failed due to invalid access|
-|`MISSING_PERMISSIONS`|If the client does not possess the permission required|
-|`TOKEN_NOT_ACCOUNT`|If the token provided does not represent an account|
-|`TOO_MANY_REQUESTS`|Throttled due to too many requests|
-|`ALREADY_PENDING`|Async request was already pending|
-|`INVALID_PARAMETERS`|Invalid parameters specified for request|
-|`INVALID_REQUEST`|Invalid request|
-|`UNRECOGNIZED_RESPONSE`|Failed due to unable to parse or recognize a backend response|
-|`INCOMPATIBLE_VERSION`|Incompatible client for backend version|
-|`NOT_CONFIGURED`|Not configured correctly for use|
-|`ALREADY_CONFIGURED`|Already configured for use.|
-|`NOT_IMPLEMENTED`|Feature not available on this implementation|
-|`CANCELED`|Operation was canceled (likely by user)|
-|`NOT_FOUND`|The requested information was not found|
-|`OPERATION_WILL_RETRY`|An error occurred during an asynchronous operation, and it will be retried. Callbacks receiving this result will be called again in the future.|
-|`NO_CHANGE`|The request had no effect|
-|`VERSION_MISMATCH`|The request attempted to use multiple or inconsistent API versions|
-|`LIMIT_EXCEEDED`|A maximum limit was exceeded on the client, different from `TOO_MANY_REQUESTS`|
-|`DISABLED`|Feature or client ID performing the operation has been disabled.|
-|`DUPLICATE_NOT_ALLOWED`|Duplicate entry not allowed|
-|`INVALID_SANDBOX_ID`|Sandbox ID is invalid|
-|`TIMED_OUT`|Request timed out|
-|`PARTIAL_RESULT`|A query returned some but not all of the requested results.|
-|`MISSING_ROLE`|Client is missing the white-listed role|
-|`MISSING_FEATURE`|Client is missing the white-listed feature|
-|`INVALID_SANDBOX`|The sandbox given to the backend is invalid|
-|`INVALID_DEPLOYMENT`|The deployment given to the backend is invalid|
-|`INVALID_PRODUCT`|The product ID specified to the backend is invalid|
-|`INVALID_PRODUCT_USER_ID`|The product user ID specified to the backend is invalid|
-|`SERVICE_FAILURE`|There was a failure with the backend service|
-|`CACHE_DIRECTORY_MISSING`|Cache directory is not set in platform options.|
-|`CACHE_DIRECTORY_INVALID`|Cache directory is not accessible.|
-|`INVALID_STATE`|The request failed because resource was in an invalid state|
-|`REQUEST_IN_PROGRESS`|Request is in progress|
-|`APPLICATION_SUSPENDED`|Application is suspended|
-|`NETWORK_DISCONNECTED`|Network is disconnected|
-|`AUTH_ACCOUNT_LOCKED`|Account locked due to login failures|
-|`AUTH_ACCOUNT_LOCKED_FOR_UPDATE`|Account locked by update operation.|
-|`AUTH_INVALID_REFRESH_TOKEN`|Refresh token used was invalid|
-|`AUTH_INVALID_TOKEN`|Invalid access token, typically when switching between backend environments|
-|`AUTH_AUTHENTICATION_FAILURE`|Invalid bearer token|
-|`AUTH_INVALID_PLATFORM_TOKEN`|Invalid platform token|
-|`AUTH_WRONG_ACCOUNT`|Auth parameters are not associated with this account|
-|`AUTH_WRONG_CLIENT`|Auth parameters are not associated with this client|
-|`AUTH_FULL_ACCOUNT_REQUIRED`|Full account is required|
-|`AUTH_HEADLESS_ACCOUNT_REQUIRED`|Headless account is required|
-|`AUTH_PASSWORD_RESET_REQUIRED`|Password reset is required|
-|`AUTH_PASSWORD_CANNOT_BE_REUSED`|Password was previously used and cannot be reused|
-|`AUTH_EXPIRED`|Authorization code/exchange code has expired|
-|`AUTH_SCOPE_CONSENT_REQUIRED`|Consent has not been given by the user|
-|`AUTH_APPLICATION_NOT_FOUND`|The application has no profile on the backend|
-|`AUTH_SCOPE_NOT_FOUND`|The requested consent wasn't found on the backend|
-|`AUTH_ACCOUNT_FEATURE_RESTRICTED`|This account has been denied access to login|
-|`AUTH_PIN_GRANT_CODE`|Pin grant code initiated|
-|`AUTH_PIN_GRANT_EXPIRED`|Pin grant code attempt expired|
-|`AUTH_PIN_GRANT_PENDING`|Pin grant code attempt pending|
-|`AUTH_EXTERNALAUTHNOTLINKED`|External auth source did not yield an account|
-|`AUTH_EXTERNAL_AUTH_REVOKED`|External auth access revoked|
-|`AUTH_EXTERNAL_AUTH_INVALID`|External auth token cannot be interpreted|
-|`AUTH_EXTERNAL_AUTH_RESTRICTED`|External auth cannot be linked to his account due to restrictions|
-|`AUTH_EXTERNAL_AUTH_CANNOT_LOGIN`|External auth cannot be used for login|
-|`AUTH_EXTERNAL_AUTH_EXPIRED`|External auth is expired|
-|`AUTH_EXTERNAL_AUTH_IS_LAST_LOGIN_TYPE`|External auth cannot be removed since it's the last possible way to login|
-|`AUTH_EXCHANGE_CODE_NOT_FOUND`|Exchange code not found|
-|`AUTH_ORIGINATING_EXCHANGE_CODE_SESSION_EXPIRED`|Originating exchange code session has expired|
-|`AUTH_ACCOUNT_NOT_ACTIVE`|The account has been disabled and cannot be used for authentication|
-|`AUTH_MFA_REQUIRED`|MFA challenge required|
-|`AUTH_PARENTAL_CONTROLS`|Parental locks are in place|
-|`AUTH_NO_REAL_ID`|Korea real ID association required but missing|
-|`FRIENDS_INVITE_AWAITING_ACCEPTANCE`|An outgoing friend invitation is waiting acceptance; sending another invite to the same user is erroneous|
-|`FRIENDS_NO_INVITATION`|There is no friend invitation to accept/reject|
-|`FRIENDS_ALREADY_FRIENDS`|Users are already friends, so sending another invite is erroneous|
-|`FRIENDS_NOT_FRIENDS`|Users are not friends, so deleting the friend is erroneous|
-|`FRIENDS_TARGET_USER_TOO_MANY_INVITES`|Remote user has too many invites to receive new invites|
-|`FRIENDS_LOCAL_USER_TOO_MANY_INVITES`|Local user has too many invites to send new invites|
-|`FRIENDS_TARGET_USER_FRIEND_LIMIT_EXCEEDED`|Remote user has too many friends to make a new friendship|
-|`FRIENDS_LOCAL_USER_FRIEND_LIMIT_EXCEEDED`|Local user has too many friends to make a new friendship|
-|`PRESENCE_DATA_INVALID`|Request data was null or invalid|
-|`PRESENCE_DATALENGTHINVALID`|Request contained too many or too few unique data items, or the request would overflow the maximum amount of data allowed|
-|`PRESENCE_DATA_KEY_INVALID`|Request contained data with an invalid key|
-|`PRESENCE_DATA_KEY_LENGTH_INVALID`|Request contained data with a key too long or too short|
-|`PRESENCE_DATA_VALUE_INVALID`|Request contained data with an invalid value|
-|`PRESENCE_DATA_VALUE_LENGTH_INVALID`|Request contained data with a value too long|
-|`PRESENCE_RICH_TEXT_INVALID`|Request contained an invalid rich text string|
-|`PRESENCE_RICH_TEXT_LENGTH_INVALID`|Request contained a rich text string that was too long|
-|`PRESENCE_STATUS_INVALID`|Request contained an invalid status state|
-|`ECOM_ENTITLEMENT_STALE`|The entitlement retrieved is stale, re-query for updated information|
-|`ECOM_CATALOG_OFFER_STALE`|The offer retrieved is stale, re-query for updated information|
-|`ECOM_CATALOG_ITEM_STALE`|The item or associated structure retrieved is stale, re-query for updated information|
-|`ECOM_CATALOG_OFFER_PRICE_INVALID`|The one or more offers has an invalid price. This may be caused by the price setup.|
-|`ECOM_CHECKOUT_LOAD_ERROR`|The checkout page failed to load|
-|`ECOM_PURCHASE_PROCESSING`|The player closed the purchase flow overlay after clicking the purchase button. The purchase may still go through = and the game needs to query unredeemed entitlements for a short time.|
-|`SESSIONS_SESSION_IN_PROGRESS`|Session is already in progress|
-|`SESSIONS_TOO_MANY_PLAYERS`|Too many players to register with this session|
-|`SESSIONS_NO_PERMISSION`|Client has no permissions to access this session|
-|`SESSIONS_SESSION_ALREADY_EXISTS`|Session already exists in the system|
-|`SESSIONS_INVALID_LOCK`|Session lock required for operation|
-|`SESSIONS_INVALID_SESSION`|Invalid session reference|
-|`SESSIONS_SANDBOX_NOT_ALLOWED`|Sandbox ID associated with auth didn't match|
-|`SESSIONS_INVITE_FAILED`|Invite failed to send|
-|`SESSIONS_INVITE_NOT_FOUND`|Invite was not found with the service|
-|`SESSIONS_UPSERT_NOT_ALLOWED`|This client may not modify the session|
-|`SESSIONS_AGGREGATION_FAILED`|Backend nodes unavailable to process request|
-|`SESSIONS_HOST_AT_CAPACITY`|Individual backend node is as capacity|
-|`SESSIONS_SANDBOX_AT_CAPACITY`|Sandbox on node is at capacity|
-|`SESSIONS_SESSION_NOT_ANONYMOUS`|An anonymous operation was attempted on a non anonymous session|
-|`SESSIONS_OUT_OF_SYNC`|Session is currently out of sync with the backend, data is saved locally but needs to sync with backend|
-|`SESSIONS_TOO_MANY_INVITES`|User has received too many invites|
-|`SESSIONS_PRESENCE_SESSION_EXISTS`|Presence session already exists for the client|
-|`SESSIONS_DEPLOYMENT_AT_CAPACITY`|Deployment on node is at capacity|
-|`SESSIONS_NOT_ALLOWED`|Session operation not allowed|
-|`SESSIONS_PLAYER_SANCTIONED`|Session operation not allowed|
-|`PLAYER_DATA_STORAGE_FILENAME_INVALID`|Request filename was invalid|
-|`PLAYER_DATA_STORAGE_FILENAME_LENGTH_INVALID`|Request filename was too long|
-|`PLAYER_DATA_STORAGE_FILENAME_INVALID_CHARS`|Request filename contained invalid characters|
-|`PLAYER_DATA_STORAGE_FILESIZE_TOO_LARGE`|Request operation would grow file too large|
-|`PLAYER_DATA_STORAGE_FILE_SIZE_INVALID`|Request file length is not valid|
-|`PLAYER_DATA_STORAGE_FILE_HANDLE_INVALID`|Request file handle is not valid|
-|`PLAYER_DATA_STORAGE_DATA_INVALID`|Request data is invalid|
-|`PLAYER_DATA_STORAGE_DATA_LENGTH_INVALID`|Request data length was invalid|
-|`PLAYER_DATA_STORAGE_START_INDEX_INVALID`|Request start index was invalid|
-|`PLAYER_DATA_STORAGE_REQUEST_IN_PROGRESS`|Request is in progress|
-|`PLAYER_DATA_STORAGE_USER_THROTTLED`|User is marked as throttled which means he can't perform some operations because limits are exceeded.|
-|`PLAYER_DATA_STORAGE_ENCRYPTION_KEY_NOT_SET`|Encryption key is not set during SDK init.|
-|`PLAYER_DATA_STORAGE_USER_ERROR_FROM_DATA_CALLBACK`|User data callback returned error|
-|`PLAYER_DATA_STORAGE_FILE_HEADER_HAS_NEWER_VERSION`|User is trying to read file that has header from newer version of SDK. Game/SDK needs to be updated.|
-|`PLAYER_DATA_STORAGE_FILE_CORRUPTED`|The file is corrupted. In some cases retry can fix the issue.|
-|`CONNECT_EXTERNAL_TOKEN_VALIDATION_FAILED`|EOS Auth service deemed the external token invalid|
-|`CONNECT_USER_ALREADY_EXISTS`|EOS Auth user already exists|
-|`CONNECT_AUTH_EXPIRED`|EOS Auth expired|
-|`CONNECT_INVALID_TOKEN`|EOS Auth invalid token|
-|`CONNECT_UNSUPPORTED_TOKEN_TYPE`|EOS Auth doesn't support this token type|
-|`CONNECT_LINK_ACCOUNT_FAILED`|EOS Auth Account link failure|
-|`CONNECT_EXTERNAL_SERVICE_UNAVAILABLE`|EOS Auth External service for validation was unavailable|
-|`CONNECT_EXTERNAL_SERVICE_CONFIGURATION_FAILURE`|EOS Auth External Service configuration failure with Dev Portal|
-|`UI_SOCIAL_OVERLAY_LOAD_ERROR`|The social overlay page failed to load|
-|`UI_INCONSISTENT_VIRTUAL_MEMORY_FUNCTIONS`|Virtual Memory Functions are an inconsistent mix of functions and nullptrs|
-|`LOBBY_NOT_OWNER`|Client has no permissions to modify this lobby|
-|`LOBBY_INVALID_LOCK`|Lobby lock required for operation|
-|`LOBBY_LOBBY_ALREADY_EXISTS`|Lobby already exists in the system|
-|`LOBBY_SESSION_IN_PROGRESS`|Lobby is already in progress|
-|`LOBBY_TOO_MANY_PLAYERS`|Too many players to register with this lobby|
-|`LOBBY_NO_PERMISSION`|Client has no permissions to access this lobby|
-|`LOBBY_INVALID_SESSION`|Invalid lobby session reference|
-|`LOBBY_SANDBOX_NOT_ALLOWED`|Sandbox ID associated with auth didn't match|
-|`LOBBY_INVITE_FAILED`|Invite failed to send|
-|`LOBBY_INVITE_NOT_FOUND`|Invite was not found with the service|
-|`LOBBY_UPSERT_NOT_ALLOWED`|This client may not modify the lobby|
-|`LOBBY_AGGREGATION_FAILED`|Backend nodes unavailable to process request|
-|`LOBBY_HOST_AT_CAPACITY`|Individual backend node is at capacity|
-|`LOBBY_SANDBOX_AT_CAPACITY`|Sandbox on node is at capacity|
-|`LOBBY_TOO_MANY_INVITES`|User has received too many invites|
-|`LOBBY_DEPLOYMENT_AT_CAPACITY`|Deployment on node is at capacity|
-|`LOBBY_NOT_ALLOWED`|Lobby operation not allowed|
-|`LOBBY_MEMBER_UPDATE_ONLY`|While restoring a lost connection lobby ownership changed and only local member data was updated|
-|`LOBBY_PRESENCE_LOBBY_EXISTS`|Presence lobby already exists for the client|
-|`LOBBY_VOICE_NOT_ENABLED`|Operation requires lobby with voice enabled|
-|`LOBBY_PLATFORM_NOT_ALLOWED`|The client platform does not match the allowed platform list for the lobby.|
-|`TITLE_STORAGE_USER_ERROR_FROM_DATA_CALLBACK`|User callback that receives data from storage returned error.|
-|`TITLE_STORAGE_ENCRYPTION_KEY_NOT_SET`|User forgot to set Encryption key during platform init. Title Storage can't work without it.|
-|`TITLE_STORAGE_FILE_CORRUPTED`|Downloaded file is corrupted.|
-|`TITLE_STORAGE_FILE_HEADER_HAS_NEWER_VERSION`|Downloaded file's format is newer than client SDK version.|
-|`MODS_MOD_SDK_PROCESS_IS_ALREADY_RUNNING`|ModSdk process is already running. This error comes from the EOSSDK.|
-|`MODS_MOD_SDK_COMMAND_IS_EMPTY`|ModSdk command is empty. Either the ModSdk configuration file is missing or the manifest location is empty.|
-|`MODS_MOD_SDK_PROCESS_CREATION_FAILED`|Creation of the ModSdk process failed. This error comes from the SDK.|
-|`MODS_CRITICAL_ERROR`|A critical error occurred in the external ModSdk process that we were unable to resolve.|
-|`MODS_TOOL_INTERNAL_ERROR`|A internal error occurred in the external ModSdk process that we were unable to resolve.|
-|`MODS_IPC_FAILURE`|A IPC failure occurred in the external ModSdk process.|
-|`MODS_INVALID_IPC_RESPONSE`|A invalid IPC response received in the external ModSdk process.|
-|`MODS_URI_LAUNCH_FAILURE`|A URI Launch failure occurred in the external ModSdk process.|
-|`MODS_MOD_IS_NOT_INSTALLED`|Attempting to perform an action with a mod that is not installed. This error comes from the external ModSdk process.|
-|`MODS_USER_DOES_NOT_OWN_THEGAME`|Attempting to perform an action on a game that the user doesn't own. This error comes from the external ModSdk process.|
-|`MODS_OFFER_REQUEST_BY_ID_INVALID_RESULT`|Invalid result of the request to get the offer for the mod. This error comes from the external ModSdk process.|
-|`MODS_COULD_NOT_FIND_OFFER`|Could not find the offer for the mod. This error comes from the external ModSdk process.|
-|`MODS_OFFER_REQUEST_BY_ID_FAILURE`|Request to get the offer for the mod failed. This error comes from the external ModSdk process.|
-|`MODS_PURCHASE_FAILURE`|Request to purchase the mod failed. This error comes from the external ModSdk process.|
-|`MODS_INVALID_GAME_INSTALL_INFO`|Attempting to perform an action on a game that is not installed or is partially installed. This error comes from the external ModSdk process.|
-|`MODS_CANNOT_GET_MANIFEST_LOCATION`|Failed to get manifest location. Either the ModSdk configuration file is missing or the manifest location is empty|
-|`MODS_UNSUPPORTED_OS`|Attempting to perform an action with a mod that does not support the current operating system.|
-|`ANTICHEAT_CLIENT_PROTECTION_NOT_AVAILABLE`|The anti-cheat client protection is not available. Check that the game was started using the anti-cheat bootstrapper.|
-|`ANTICHEAT_INVALID_MODE`|The current anti-cheat mode is incorrect for using this API|
-|`ANTICHEAT_CLIENT_PRODUCTID_MISMATCH`|The ProductId provided to the anti-cheat client helper executable does not match what was used to initialize the EOS SDK|
-|`ANTICHEAT_CLIENT_SANDBOX_ID_MISMATCH`|The SandboxId provided to the anti-cheat client helper executable does not match what was used to initialize the EOS SDK|
-|`ANTICHEAT_PROTECT_MESSAGE_SESSION_KEY_REQUIRED`|(ProtectMessage/UnprotectMessage) No session key is available, but it is required to complete this operation|
-|`ANTICHEAT_PROTECT_MESSAGE_VALIDATION_FAILED`|(ProtectMessage/UnprotectMessage) Message integrity is invalid|
-|`ANTICHEAT_PROTECT_MESSAGE_INITIALIZATION_FAILED`|(ProtectMessage/UnprotectMessage) Initialization failed|
-|`ANTICHEAT_PEER_ALREADY_REGISTERED`|(RegisterPeer) Peer is already registered|
-|`ANTICHEAT_PEER_NOT_FOUND`|(UnregisterPeer) Peer does not exist|
-|`ANTICHEAT_PEER_NOT_PROTECTED`|(ReceiveMessageFromPeer) Invalid call: Peer is not protected|
-|`ANTICHEAT_CLIENT_DEPLOYMENT_ID_MISMATCH`|The DeploymentId provided to the anti-cheat client helper executable does not match what was used to initialize the EOS SDK|
-|`ANTICHEAT_DEVICE_ID_AUTH_IS_NOT_SUPPORTED`|EOS Connect DeviceID auth method is not supported for anti-cheat|
-|`RTC_TOO_MANY_PARTICIPANTS`|EOS RTC room cannot accept more participants|
-|`RTC_ROOM_ALREADY_EXISTS`|EOS RTC room already exists|
-|`RTC_USER_KICKED`|The user kicked out from the room|
-|`RTC_USER_BANNED`|The user is banned|
-|`RTC_ROOM_WAS_LEFT`|EOS RTC room was left successfully|
-|`RTC_RECONNECTION_TIME_GATE_EXPIRED`|Connection dropped due to long timeout|
-|`RTC_SHUTDOWN_INVOKED`|EOS RTC room was left due to platform release|
-|`RTC_USERIS_IN_BLOCKLIST`|EOS RTC operation failed because the user is in the local user's block list|
-|`PROGRESSION_SNAPSHOT_SNAPSHOT_ID_UNAVAILABLE`|The number of available Snapshot IDs have all been exhausted.|
-|`KWS__PARENT_EMAIL_MISSING`|The KWS user does not have a parental email associated with the account. The parent account was unlinked or deleted|
-|`KWS_USER_GRADUATED`|The KWS user is no longer a minor and trying to update the parent email|
-|`ANDROID__JAVA_VM_NOT_STORED`|EOS Android VM not stored|
-|`ANDROID_RESERVED_MUST_REFERENCE_LOCAL_VM`|EOS Android if Reserved is set it must reference stored VM|
-|`ANDROID_RESERVED_MUST_BE_NULL`|EOS Android Reserved must not be provided|
-|`PERMISSION_REQUIRED_PATCH_AVAILABLE`|Patch required before the user can use the privilege|
-|`PERMISSION_REQUIRED_SYSTEM_UPDATE`|System update required before the user can use the privilege|
-|`PERMISSION_AGE_RESTRICTION_FAILURE`|Parental control failure usually|
-|`PERMISSION_ACCOUNT_TYPE_FAILURE`|Premium Account Subscription required but not available|
-|`PERMISSION_CHAT_RESTRICTION`|User restricted from chat|
-|`PERMISSION_UGC_RESTRICTION`|User restricted from User Generated Content|
-|`PERMISSION_ONLINE_PLAY_RESTRICTED`|Online play is restricted|
-|`DESKTOP_CROSSPLAY_APPLICATION_NOT_BOOTSTRAPPED`|The application was not launched through the Bootstrapper. Desktop crossplay functionality is unavailable.|
-|`DESKTOP_CROSSPLAY_SERVICE_NOT_INSTALLED`|The redistributable service is not installed.|
-|`DESKTOP_CROSSPLAY_SERVICE_START_FAILED`|The desktop crossplay service failed to start.|
-|`DESKTOP_CROSSPLAY_SERVICE_NOT_RUNNING`|The desktop crossplay service is no longer running for an unknown reason.|
-|`CUSTOM_INVITES_INVITE_FAILED`|When sending the custom invite failed.|
-|`USER_INFO_BEST_DISPLAY_NAME_INDETERMINATE`|The best display name could not be safely determined.|
-|`CONSOLE_INIT_CACHE_STORAGE_SIZE_KB_NOT_MULTIPLE_OF_16`|CacheStorageSizeKB must be a multiple of 16|
-|`CONSOLE_INIT_CACHE_STORAGE_SIZE_KB_BELOW_MINIMUM_SIZE`|CacheStorageSizeKB is less than the minimum allowed|
-|`CONSOLE_INIT_CACHE_STORAGE_SIZE_KB_EXCEEDS_MAXIMUM_SIZE`|CacheStorageSizeKB is greater than the maximum allowed (4000 MB)|
-|`CONSOLE_INIT_CACHE_STORAGE_INDEX_OUT_OF_RANGE`|CacheStorageIndex is out of its allowed range|
-|`UNEXPECTED_ERROR`|An unexpected error that we cannot identify has occurred|
+**Syntax:**
+
+> ```gml
+> eos_api_get_version()
+> ```
 
 <br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+show_debug_message($"EpicOnlineServices Version: {eos_api_get_version()}");
+```
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_COMPARISON_OP
+# eos_api_result_to_string
 
-**Epic Online Services Enum:** [EOS_EComparisonOp](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-comparison-op)
+**Epic Online Services Function:** [EOS_EResult_ToString](https://dev.epicgames.com/docs/api-ref/functions/eos-eresult-to-string)
 
-These constants are referenced by the following functions:
-
-* [eos_lobby_search_remove_parameter](lobbies#eos_lobby_search_remove_parameter)
-* [eos_lobby_search_set_parameter](lobbies#eos_lobby_search_set_parameter)
-* [eos_session_search_remove_parameter](sessions#eos_session_search_remove_parameter)
-* [eos_session_search_set_parameter](sessions#eos_session_search_set_parameter)
+Returns the human-readable text for a [EpicResult](general#epicresult) value.
 
 <br>
 
-|Member|Description|
-|----|----|
-|`EQUAL`|Value must equal the one stored on the lobby/session|
-|`NOT_EQUAL`|Value must not equal the one stored on the lobby/session|
-|`GREATER_THAN`|Value must be strictly greater than the one stored on the lobby/session|
-|`GREATER_THAN_OR_EQUAL`|Value must be greater than or equal to the one stored on the lobby/session|
-|`LESS_THAN`|Value must be strictly less than the one stored on the lobby/session|
-|`LESS_THAN_OR_EQUAL`|Value must be less than or equal to the one stored on the lobby/session|
-|`DISTANCE`|Prefer values nearest the one specified i.e. abs(SearchValue-SessionValue) closest to 0|
-|`ANY_OF`|Value stored on the lobby/session may be any from a specified list|
-|`NOT_ANY_OF`|Value stored on the lobby/session may NOT be any from a specified list|
-|`ONE_OF`|This one value is a part of a collection|
-|`NOT_ONE_OF`|This one value is NOT part of a collection|
-|`CONTAINS`|This value is a CASE SENSITIVE substring of an attribute stored on the lobby/session|
+**Syntax:**
+
+> ```gml
+> eos_api_result_to_string(result)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result|[EpicResult](general#epicresult)|The result code to convert.|
 
 <br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_LOG_CATEGORY
+# eos_api_result_is_operation_complete
 
-**Epic Online Services Enum:** [EOS_ELogCategory](https://dev.epicgames.com/docs/en-US/api-ref/enums/eos-e-log-category)
+**Epic Online Services Function:** [EOS_EResult_IsOperationComplete](https://dev.epicgames.com/docs/api-ref/functions/eos-eresult-is-operation-complete)
 
-These constants represent the available logging categories.
-
-These constants are referenced by the following functions:
-
-* [eos_logging_set_log_level](general#eos_logging_set_log_level)
+Returns whether a [EpicResult](general#epicresult) value represents a finished operation. Most codes are
+terminal (`true`); `EpicResult.OperationWillRetry` is the one common case that is not (`false`) - the
+SDK will call your callback again later with a further result.
 
 <br>
 
-|Member|Description|
-|----|----|
-|`CORE`|Low level logs unrelated to specific services|
-|`AUTH`|Logs related to the Auth service|
-|`FRIENDS`|Logs related to the Friends service|
-|`PRESENCE`|Logs related to the Presence service|
-|`USER_INFO`|Logs related to the UserInfo service|
-|`HTTP_SERIALIZATION`|Logs related to HTTP serialization|
-|`ECOM`|Logs related to the Ecommerce service|
-|`P2P`|Logs related to the P2P service|
-|`SESSIONS`|Logs related to the Sessions service|
-|`RATE_LIMITER`|Logs related to rate limiting|
-|`PLAYER_DATA_STORAGE`|Logs related to the PlayerDataStorage service|
-|`ANALYTICS`|Logs related to sdk analytics|
-|`MESSAGING`|Logs related to the messaging service|
-|`CONNECT`|Logs related to the Connect service|
-|`OVERLAY`|Logs related to the Overlay|
-|`ACHIEVEMENTS`|Logs related to the Achievements service|
-|`STATS`|Logs related to the Stats service|
-|`UI`|Logs related to the UI service|
-|`LOBBY`|Logs related to the lobby service|
-|`LEADERBOARDS`|Logs related to the Leaderboards service|
-|`KEYCHAIN`|Logs related to an internal Keychain feature that the authentication interfaces use|
-|`IDENTITY_PROVIDER`|Logs related to external identity providers|
-|`TITLE_STORAGE`|Logs related to Title Storage|
-|`MODS`|Logs related to the Mods service|
-|`ANTI_CHEAT`|Logs related to the Anti-Cheat service|
-|`REPORTS`|Logs related to reports client|
-|`SANCTIONS`|Logs related to the Sanctions service|
-|`PROGRESSION_SNAPSHOTS`|Logs related to the Progression Snapshot service|
-|`KWS`|Logs related to the Kids Web Services integration|
-|`RTC`|Logs related to the RTC API|
-|`RTC_ADMIN`|Logs related to the RTC Admin API|
-|`INVENTORY`|Logs related to the Inventory service|
-|`RECEIPT_VALIDATOR`|Logs related to the Receipt Validator API|
-|`CUSTOM_INVITES`|Logs related to the Custom Invites API|
-|`ALL_CATEGORIES`|Not a real log category. Used by [eos_logging_set_log_level](general#eos_logging_set_log_level) to set the log level for all categories at the same time|
+**Syntax:**
+
+> ```gml
+> eos_api_result_is_operation_complete(result)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result|[EpicResult](general#epicresult)|The result code to check.|
 
 <br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_LOG_LEVEL
+# eos_api_application_status_to_string
 
-**Epic Online Services Enum:** [EOS_ELogLevel](https://dev.epicgames.com/docs/api-ref/enums/eos-e-log-level)
+**Epic Online Services Function:** [EOS_EApplicationStatus_ToString](https://dev.epicgames.com/docs/api-ref/functions/eos-eapplication-status-to-string)
 
-These constants represent the available logging levels. When a log message is output, it has an associated log level. Messages will only be sent to the callback function if the message is associated log level is less than or equal to the configured log level for that category.
-
-These constants are referenced by the following functions:
-
-* [eos_logging_set_log_level](general#eos_logging_set_log_level)
+Returns the human-readable text for a [EpicApplicationStatus](general#epicapplicationstatus) value.
 
 <br>
 
-|Member|Description|
-|----|----|
-|`EOS_LOG_OFF`||
-|`EOS_LOG_FATAL`||
-|`EOS_LOG_ERROR`||
-|`EOS_LOG_WARNING`||
-|`EOS_LOG_INFO`||
-|`EOS_LOG_VERBOSE`||
-|`EOS_LOG_VERY_VERBOSE`||
+**Syntax:**
+
+> ```gml
+> eos_api_application_status_to_string(status)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|status|[EpicApplicationStatus](general#epicapplicationstatus)|The status value to convert.|
 
 <br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# EOS_INVALID_NOTIFICATIONID
+# eos_api_network_status_to_string
 
-This macro represents an invalid notification ID.
+**Epic Online Services Function:** [EOS_ENetworkStatus_ToString](https://dev.epicgames.com/docs/api-ref/functions/eos-enetwork-status-to-string)
+
+Returns the human-readable text for a [EpicNetworkStatus](general#epicnetworkstatus) value.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_api_network_status_to_string(status)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|status|[EpicNetworkStatus](general#epicnetworkstatus)|The status value to convert.|
 
 <br>
 
-|Member|Description|
-|----|----|
-|`EOS_INVALID_NOTIFICATIONID`||
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_api_epic_account_id_is_valid
+
+**Epic Online Services Function:** [EOS_EpicAccountId_IsValid](https://dev.epicgames.com/docs/api-ref/functions/eos-epic-account-id-is-valid)
+
+Returns whether a string is a well-formed Epic Account ID. This only checks the string's shape - it
+does not confirm the account actually exists or is logged in.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_api_epic_account_id_is_valid(account_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|account_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Epic Account ID string to validate.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# eos_api_product_user_id_is_valid
+
+**Epic Online Services Function:** [EOS_ProductUserId_IsValid](https://dev.epicgames.com/docs/api-ref/functions/eos-product-user-id-is-valid)
+
+Returns whether a string is a well-formed Product User ID. This only checks the string's shape - it
+does not confirm the account actually exists or is logged in.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> eos_api_product_user_id_is_valid(product_user_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|product_user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Product User ID string to validate.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
 
 ---
 
@@ -770,21 +479,1119 @@ This macro represents an invalid notification ID.
 
 # EpicResult
 
-A struct containing a result's status code and its representation in text.
+**Epic Online Services Enum:** [EOS_EResult](https://dev.epicgames.com/docs/api-ref/enums/eos-e-result)
 
-This struct is referenced by the following functions:
+The status/result code returned by (or passed into a callback by) nearly every function in this
+extension. `EpicResult.Success` means the call succeeded; every other value is an error or an
+in-progress/retry state. Use [eos_api_result_to_string](general#eos_api_result_to_string) to get human-readable text for any
+value.
 
-* [eos_shutdown](general#eos_shutdown)
+> [!WARNING]
+>
+>  This enum does not list the `AntiCheat_*`, `Mods_*` and `KWS_*` result families. Those
+> three EOS interfaces are not wrapped by this extension, so nothing here can return one of their
+> codes. Every other family the SDK defines is declared. If you ever receive a value with no matching
+> constant, pass it to [eos_api_result_to_string](general#eos_api_result_to_string), which round-trips through the SDK and
+> names any code it knows.
+
+These constants are referenced by the following functions:
+
+* [eos_custominvites_finalize_invite](custom_invites#eos_custominvites_finalize_invite)
+* [eos_api_initialize](general#eos_api_initialize)
+* [eos_api_shutdown](general#eos_api_shutdown)
+* [eos_api_result_to_string](general#eos_api_result_to_string)
+* [eos_api_result_is_operation_complete](general#eos_api_result_is_operation_complete)
+* [eos_platform_create](platform#eos_platform_create)
+* [eos_platform_check_for_launcher_and_restart](platform#eos_platform_check_for_launcher_and_restart)
+* [eos_platform_set_network_status](platform#eos_platform_set_network_status)
+* [eos_logging_set_log_level](logging#eos_logging_set_log_level)
+* [eos_ui_acknowledge_event_id](user_interface#eos_ui_acknowledge_event_id)
+* [eos_ui_set_display_preference](user_interface#eos_ui_set_display_preference)
+* [eos_ui_pause_social_overlay](user_interface#eos_ui_pause_social_overlay)
 * [eos_metrics_begin_player_session](metrics#eos_metrics_begin_player_session)
 * [eos_metrics_end_player_session](metrics#eos_metrics_end_player_session)
+* [eos_progression_snapshot_add_progression](progression_snapshot#eos_progression_snapshot_add_progression)
 * [eos_progression_snapshot_end_snapshot](progression_snapshot#eos_progression_snapshot_end_snapshot)
-* [eos_ui_set_display_preference](user_interface#eos_ui_set_display_preference)
+* [eos_presence_modification_set_status](presence#eos_presence_modification_set_status)
+* [eos_presence_modification_set_raw_rich_text](presence#eos_presence_modification_set_raw_rich_text)
+* [eos_presence_modification_set_data](presence#eos_presence_modification_set_data)
+* [eos_presence_modification_delete_data](presence#eos_presence_modification_delete_data)
+* [eos_sessions_session_search_set_session_id](sessions#eos_sessions_session_search_set_session_id)
+* [eos_sessions_session_search_set_target_user_id](sessions#eos_sessions_session_search_set_target_user_id)
+* [eos_sessions_session_modification_set_bucket_id](sessions#eos_sessions_session_modification_set_bucket_id)
+* [eos_sessions_session_modification_set_host_address](sessions#eos_sessions_session_modification_set_host_address)
+* [eos_sessions_session_modification_set_permission_level](sessions#eos_sessions_session_modification_set_permission_level)
+* [eos_sessions_session_modification_set_join_in_progress_allowed](sessions#eos_sessions_session_modification_set_join_in_progress_allowed)
+* [eos_sessions_session_modification_set_max_players](sessions#eos_sessions_session_modification_set_max_players)
+* [eos_sessions_session_modification_set_invites_allowed](sessions#eos_sessions_session_modification_set_invites_allowed)
+* [eos_sessions_session_modification_add_attribute_string](sessions#eos_sessions_session_modification_add_attribute_string)
+* [eos_sessions_session_modification_add_attribute_bool](sessions#eos_sessions_session_modification_add_attribute_bool)
+* [eos_sessions_session_modification_add_attribute_double](sessions#eos_sessions_session_modification_add_attribute_double)
+* [eos_sessions_session_modification_remove_attribute](sessions#eos_sessions_session_modification_remove_attribute)
+* [eos_sessions_session_search_set_parameter](sessions#eos_sessions_session_search_set_parameter)
+* [eos_sessions_session_search_remove_parameter](sessions#eos_sessions_session_search_remove_parameter)
+* [eos_lobby_lobby_modification_set_permission_level](lobbies#eos_lobby_lobby_modification_set_permission_level)
+* [eos_lobby_lobby_modification_set_max_members](lobbies#eos_lobby_lobby_modification_set_max_members)
+* [eos_lobby_lobby_modification_set_bucket_id](lobbies#eos_lobby_lobby_modification_set_bucket_id)
+* [eos_lobby_lobby_modification_set_invites_allowed](lobbies#eos_lobby_lobby_modification_set_invites_allowed)
+* [eos_lobby_lobby_modification_add_attribute_string](lobbies#eos_lobby_lobby_modification_add_attribute_string)
+* [eos_lobby_lobby_modification_add_attribute_bool](lobbies#eos_lobby_lobby_modification_add_attribute_bool)
+* [eos_lobby_lobby_modification_add_attribute_double](lobbies#eos_lobby_lobby_modification_add_attribute_double)
+* [eos_lobby_lobby_modification_remove_attribute](lobbies#eos_lobby_lobby_modification_remove_attribute)
+* [eos_lobby_lobby_modification_add_member_attribute_string](lobbies#eos_lobby_lobby_modification_add_member_attribute_string)
+* [eos_lobby_lobby_modification_add_member_attribute_bool](lobbies#eos_lobby_lobby_modification_add_member_attribute_bool)
+* [eos_lobby_lobby_modification_add_member_attribute_double](lobbies#eos_lobby_lobby_modification_add_member_attribute_double)
+* [eos_lobby_lobby_modification_remove_member_attribute](lobbies#eos_lobby_lobby_modification_remove_member_attribute)
+* [eos_lobby_lobby_search_set_lobby_id](lobbies#eos_lobby_lobby_search_set_lobby_id)
+* [eos_lobby_lobby_search_set_target_user_id](lobbies#eos_lobby_lobby_search_set_target_user_id)
+* [eos_lobby_lobby_search_set_parameter_string](lobbies#eos_lobby_lobby_search_set_parameter_string)
+* [eos_lobby_lobby_search_set_parameter_bool](lobbies#eos_lobby_lobby_search_set_parameter_bool)
+* [eos_lobby_lobby_search_set_parameter_double](lobbies#eos_lobby_lobby_search_set_parameter_double)
+* [eos_lobby_lobby_search_remove_parameter](lobbies#eos_lobby_lobby_search_remove_parameter)
+* [eos_lobby_lobby_search_set_max_results](lobbies#eos_lobby_lobby_search_set_max_results)
+* [eos_p2p_send_packet](p2p#eos_p2p_send_packet)
+* [eos_p2p_accept_connection](p2p#eos_p2p_accept_connection)
+* [eos_p2p_close_connection](p2p#eos_p2p_close_connection)
+* [eos_p2p_close_connections](p2p#eos_p2p_close_connections)
+* [eos_p2p_set_relay_control](p2p#eos_p2p_set_relay_control)
+* [eos_p2p_set_port_range](p2p#eos_p2p_set_port_range)
+* [eos_p2p_set_packet_queue_size](p2p#eos_p2p_set_packet_queue_size)
+* [eos_p2p_clear_packet_queue](p2p#eos_p2p_clear_packet_queue)
+* [eos_rtc_join_room](rtc#eos_rtc_join_room)
+* [eos_rtc_leave_room](rtc#eos_rtc_leave_room)
+* [eos_rtc_block_participant](rtc#eos_rtc_block_participant)
+* [eos_rtc_add_notify_disconnected](rtc#eos_rtc_add_notify_disconnected)
+* [eos_rtc_audio_update_sending](rtc#eos_rtc_audio_update_sending)
+* [eos_rtc_audio_update_receiving](rtc#eos_rtc_audio_update_receiving)
+* [eos_rtc_audio_update_sending_volume](rtc#eos_rtc_audio_update_sending_volume)
+* [eos_rtc_audio_update_receiving_volume](rtc#eos_rtc_audio_update_receiving_volume)
+* [eos_rtc_audio_update_participant_volume](rtc#eos_rtc_audio_update_participant_volume)
+* [eos_rtc_audio_query_input_devices](rtc#eos_rtc_audio_query_input_devices)
+* [eos_rtc_audio_query_output_devices](rtc#eos_rtc_audio_query_output_devices)
+* [eos_rtc_audio_set_input_device_settings](rtc#eos_rtc_audio_set_input_device_settings)
+* [eos_rtc_audio_set_output_device_settings](rtc#eos_rtc_audio_set_output_device_settings)
+* [eos_rtc_audio_register_platform_user](rtc#eos_rtc_audio_register_platform_user)
+* [eos_rtc_audio_unregister_platform_user](rtc#eos_rtc_audio_unregister_platform_user)
+* [eos_rtc_data_send_data](rtc#eos_rtc_data_send_data)
+* [eos_rtc_data_update_sending](rtc#eos_rtc_data_update_sending)
+* [eos_rtc_data_update_receiving](rtc#eos_rtc_data_update_receiving)
+
+These constants are referenced by the following structs:
+
+* [EpicAchievementsQueryDefinitionsCallbackInfo](achievements#epicachievementsquerydefinitionscallbackinfo)
+* [EpicAchievementsQueryPlayerAchievementsCallbackInfo](achievements#epicachievementsqueryplayerachievementscallbackinfo)
+* [EpicAchievementsUnlockAchievementsCallbackInfo](achievements#epicachievementsunlockachievementscallbackinfo)
+* [EpicAuthLoginCallbackInfo](auth#epicauthlogincallbackinfo)
+* [EpicAuthLogoutCallbackInfo](auth#epicauthlogoutcallbackinfo)
+* [EpicAuthLinkAccountCallbackInfo](auth#epicauthlinkaccountcallbackinfo)
+* [EpicAuthDeletePersistentAuthCallbackInfo](auth#epicauthdeletepersistentauthcallbackinfo)
+* [EpicAuthQueryIdTokenCallbackInfo](auth#epicauthqueryidtokencallbackinfo)
+* [EpicAuthVerifyIdTokenCallbackInfo](auth#epicauthverifyidtokencallbackinfo)
+* [EpicAuthVerifyUserAuthCallbackInfo](auth#epicauthverifyuserauthcallbackinfo)
+* [EpicConnectLoginCallbackInfo](connect#epicconnectlogincallbackinfo)
+* [EpicConnectCreateUserCallbackInfo](connect#epicconnectcreateusercallbackinfo)
+* [EpicConnectLinkAccountCallbackInfo](connect#epicconnectlinkaccountcallbackinfo)
+* [EpicConnectUnlinkAccountCallbackInfo](connect#epicconnectunlinkaccountcallbackinfo)
+* [EpicConnectCreateDeviceIdCallbackInfo](connect#epicconnectcreatedeviceidcallbackinfo)
+* [EpicConnectDeleteDeviceIdCallbackInfo](connect#epicconnectdeletedeviceidcallbackinfo)
+* [EpicConnectTransferDeviceIdAccountCallbackInfo](connect#epicconnecttransferdeviceidaccountcallbackinfo)
+* [EpicConnectLogoutCallbackInfo](connect#epicconnectlogoutcallbackinfo)
+* [EpicConnectVerifyIdTokenCallbackInfo](connect#epicconnectverifyidtokencallbackinfo)
+* [EpicConnectQueryExternalAccountMappingsCallbackInfo](connect#epicconnectqueryexternalaccountmappingscallbackinfo)
+* [EpicConnectQueryProductUserIdMappingsCallbackInfo](connect#epicconnectqueryproductuseridmappingscallbackinfo)
+* [EpicCustomInvitesSendCustomInviteCallbackInfo](custom_invites#epiccustominvitessendcustominvitecallbackinfo)
+* [EpicCustomInvitesSendRequestToJoinCallbackInfo](custom_invites#epiccustominvitessendrequesttojoincallbackinfo)
+* [EpicCustomInvitesAcceptRequestToJoinCallbackInfo](custom_invites#epiccustominvitesacceptrequesttojoincallbackinfo)
+* [EpicCustomInvitesRejectRequestToJoinCallbackInfo](custom_invites#epiccustominvitesrejectrequesttojoincallbackinfo)
+* [EpicEcomCatalogOffer](ecom#epicecomcatalogoffer)
+* [EpicEcomQueryOwnershipCallbackInfo](ecom#epicecomqueryownershipcallbackinfo)
+* [EpicEcomQueryOwnershipBySandboxIdsCallbackInfo](ecom#epicecomqueryownershipbysandboxidscallbackinfo)
+* [EpicEcomQueryOwnershipTokenCallbackInfo](ecom#epicecomqueryownershiptokencallbackinfo)
+* [EpicEcomQueryEntitlementsCallbackInfo](ecom#epicecomqueryentitlementscallbackinfo)
+* [EpicEcomQueryEntitlementTokenCallbackInfo](ecom#epicecomqueryentitlementtokencallbackinfo)
+* [EpicEcomQueryOffersCallbackInfo](ecom#epicecomqueryofferscallbackinfo)
+* [EpicEcomCheckoutCallbackInfo](ecom#epicecomcheckoutcallbackinfo)
+* [EpicEcomRedeemEntitlementsCallbackInfo](ecom#epicecomredeementitlementscallbackinfo)
+* [EpicFriendsQueryFriendsCallbackInfo](friends#epicfriendsqueryfriendscallbackinfo)
+* [EpicUserInfoQueryUserInfoCallbackInfo](user_info#epicuserinfoqueryuserinfocallbackinfo)
+* [EpicStatsIngestStatCallbackInfo](stats#epicstatsingeststatcallbackinfo)
+* [EpicStatsQueryStatsCallbackInfo](stats#epicstatsquerystatscallbackinfo)
+* [EpicUIShowFriendsCallbackInfo](user_interface#epicuishowfriendscallbackinfo)
+* [EpicUIShowNativeProfileCallbackInfo](user_interface#epicuishownativeprofilecallbackinfo)
+* [EpicUIHideFriendsCallbackInfo](user_interface#epicuihidefriendscallbackinfo)
+* [EpicUIShowBlockPlayerCallbackInfo](user_interface#epicuishowblockplayercallbackinfo)
+* [EpicUIShowReportPlayerCallbackInfo](user_interface#epicuishowreportplayercallbackinfo)
+* [EpicProgressionSnapshotSubmitSnapshotCallbackInfo](progression_snapshot#epicprogressionsnapshotsubmitsnapshotcallbackinfo)
+* [EpicProgressionSnapshotDeleteSnapshotCallbackInfo](progression_snapshot#epicprogressionsnapshotdeletesnapshotcallbackinfo)
+* [EpicReportsSendPlayerBehaviorReportCallbackInfo](reports#epicreportssendplayerbehaviorreportcallbackinfo)
+* [EpicSanctionsQueryActivePlayerSanctionsCallbackInfo](sanctions#epicsanctionsqueryactiveplayersanctionscallbackinfo)
+* [EpicSanctionsCreatePlayerSanctionAppealCallbackInfo](sanctions#epicsanctionscreateplayersanctionappealcallbackinfo)
+* [EpicLeaderboardsQueryDefinitionsCallbackInfo](leaderboards#epicleaderboardsquerydefinitionscallbackinfo)
+* [EpicLeaderboardsQueryRanksCallbackInfo](leaderboards#epicleaderboardsqueryrankscallbackinfo)
+* [EpicLeaderboardsQueryUserScoresCallbackInfo](leaderboards#epicleaderboardsqueryuserscorescallbackinfo)
+* [EpicPresenceQueryPresenceCallbackInfo](presence#epicpresencequerypresencecallbackinfo)
+* [EpicPresenceSetPresenceCallbackInfo](presence#epicpresencesetpresencecallbackinfo)
+* [EpicSessionsUpdateSessionCallbackInfo](sessions#epicsessionsupdatesessioncallbackinfo)
+* [EpicSessionsDestroySessionCallbackInfo](sessions#epicsessionsdestroysessioncallbackinfo)
+* [EpicSessionsStartSessionCallbackInfo](sessions#epicsessionsstartsessioncallbackinfo)
+* [EpicSessionsEndSessionCallbackInfo](sessions#epicsessionsendsessioncallbackinfo)
+* [EpicSessionsJoinSessionCallbackInfo](sessions#epicsessionsjoinsessioncallbackinfo)
+* [EpicSessionsRegisterPlayersCallbackInfo](sessions#epicsessionsregisterplayerscallbackinfo)
+* [EpicSessionsUnregisterPlayersCallbackInfo](sessions#epicsessionsunregisterplayerscallbackinfo)
+* [EpicSessionsFindCallbackInfo](sessions#epicsessionsfindcallbackinfo)
+* [EpicSessionsSendInviteCallbackInfo](sessions#epicsessionssendinvitecallbackinfo)
+* [EpicSessionsRejectInviteCallbackInfo](sessions#epicsessionsrejectinvitecallbackinfo)
+* [EpicSessionsQueryInvitesCallbackInfo](sessions#epicsessionsqueryinvitescallbackinfo)
+* [EpicLobbyCreateLobbyCallbackInfo](lobbies#epiclobbycreatelobbycallbackinfo)
+* [EpicLobbyDestroyLobbyCallbackInfo](lobbies#epiclobbydestroylobbycallbackinfo)
+* [EpicLobbyJoinLobbyCallbackInfo](lobbies#epiclobbyjoinlobbycallbackinfo)
+* [EpicLobbyLeaveLobbyCallbackInfo](lobbies#epiclobbyleavelobbycallbackinfo)
+* [EpicLobbyUpdateLobbyCallbackInfo](lobbies#epiclobbyupdatelobbycallbackinfo)
+* [EpicLobbyPromoteMemberCallbackInfo](lobbies#epiclobbypromotemembercallbackinfo)
+* [EpicLobbyKickMemberCallbackInfo](lobbies#epiclobbykickmembercallbackinfo)
+* [EpicLobbySearchFindCallbackInfo](lobbies#epiclobbysearchfindcallbackinfo)
+* [EpicLobbyRTCRoomConnectionChangedCallbackInfo](lobbies#epiclobbyrtcroomconnectionchangedcallbackinfo)
+* [EpicLobbyJoinLobbyByIdCallbackInfo](lobbies#epiclobbyjoinlobbybyidcallbackinfo)
+* [EpicLobbyHardMuteMemberCallbackInfo](lobbies#epiclobbyhardmutemembercallbackinfo)
+* [EpicLobbySendInviteCallbackInfo](lobbies#epiclobbysendinvitecallbackinfo)
+* [EpicLobbyRejectInviteCallbackInfo](lobbies#epiclobbyrejectinvitecallbackinfo)
+* [EpicLobbyQueryInvitesCallbackInfo](lobbies#epiclobbyqueryinvitescallbackinfo)
+* [EpicP2PQueryNATTypeCallbackInfo](p2p#epicp2pquerynattypecallbackinfo)
+* [EpicPlayerDataStorageQueryFileCallbackInfo](player_data_storage#epicplayerdatastoragequeryfilecallbackinfo)
+* [EpicPlayerDataStorageQueryFileListCallbackInfo](player_data_storage#epicplayerdatastoragequeryfilelistcallbackinfo)
+* [EpicPlayerDataStorageDuplicateFileCallbackInfo](player_data_storage#epicplayerdatastorageduplicatefilecallbackinfo)
+* [EpicPlayerDataStorageDeleteFileCallbackInfo](player_data_storage#epicplayerdatastoragedeletefilecallbackinfo)
+* [EpicPlayerDataStorageReadFileCallbackInfo](player_data_storage#epicplayerdatastoragereadfilecallbackinfo)
+* [EpicPlayerDataStorageWriteFileCallbackInfo](player_data_storage#epicplayerdatastoragewritefilecallbackinfo)
+* [EpicPlayerDataStorageDeleteCacheCallbackInfo](player_data_storage#epicplayerdatastoragedeletecachecallbackinfo)
+* [EpicTitleStorageQueryFileCallbackInfo](title_storage#epictitlestoragequeryfilecallbackinfo)
+* [EpicTitleStorageQueryFileListCallbackInfo](title_storage#epictitlestoragequeryfilelistcallbackinfo)
+* [EpicTitleStorageReadFileCallbackInfo](title_storage#epictitlestoragereadfilecallbackinfo)
+* [EpicTitleStorageDeleteCacheCallbackInfo](title_storage#epictitlestoragedeletecachecallbackinfo)
+* [EpicRTCLeaveRoomCallbackInfo](rtc#epicrtcleaveroomcallbackinfo)
+* [EpicRTCBlockParticipantCallbackInfo](rtc#epicrtcblockparticipantcallbackinfo)
+* [EpicRTCDisconnectedCallbackInfo](rtc#epicrtcdisconnectedcallbackinfo)
+* [EpicRTCAudioUpdateSendingCallbackInfo](rtc#epicrtcaudioupdatesendingcallbackinfo)
+* [EpicRTCAudioUpdateReceivingCallbackInfo](rtc#epicrtcaudioupdatereceivingcallbackinfo)
+* [EpicRTCAudioUpdateSendingVolumeCallbackInfo](rtc#epicrtcaudioupdatesendingvolumecallbackinfo)
+* [EpicRTCAudioUpdateReceivingVolumeCallbackInfo](rtc#epicrtcaudioupdatereceivingvolumecallbackinfo)
+* [EpicRTCAudioUpdateParticipantVolumeCallbackInfo](rtc#epicrtcaudioupdateparticipantvolumecallbackinfo)
+* [EpicRTCAudioSetInputDeviceSettingsCallbackInfo](rtc#epicrtcaudiosetinputdevicesettingscallbackinfo)
+* [EpicRTCAudioSetOutputDeviceSettingsCallbackInfo](rtc#epicrtcaudiosetoutputdevicesettingscallbackinfo)
+* [EpicRTCAudioQueryInputDevicesCallbackInfo](rtc#epicrtcaudioqueryinputdevicescallbackinfo)
+* [EpicRTCAudioQueryOutputDevicesCallbackInfo](rtc#epicrtcaudioqueryoutputdevicescallbackinfo)
+* [EpicRTCAudioRegisterPlatformUserCallbackInfo](rtc#epicrtcaudioregisterplatformusercallbackinfo)
+* [EpicRTCAudioUnregisterPlatformUserCallbackInfo](rtc#epicrtcaudiounregisterplatformusercallbackinfo)
+* [EpicRTCDataUpdateSendingCallbackInfo](rtc#epicrtcdataupdatesendingcallbackinfo)
+* [EpicRTCDataUpdateReceivingCallbackInfo](rtc#epicrtcdataupdatereceivingcallbackinfo)
+* [EpicRTCJoinRoomCallbackInfo](rtc#epicrtcjoinroomcallbackinfo)
 
 <br>
 
-|Member|Type|Description|
-|----|----|----|
-|status|[EOS_RESULT](general#eos_result)|The status code for the operation. `EOS_RESULT.SUCCESS` indicates that the operation succeeded; other codes indicate errors|
-|status_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Text representation of the status code.|
+|Member|Description|
+|----|----|
+|`Success`|Successful result. No further error processing needed.|
+|`NoConnection`|Failed due to no connection.|
+|`InvalidCredentials`|Failed login due to invalid credentials.|
+|`InvalidUser`|Failed due to invalid or missing user.|
+|`InvalidAuth`|Failed due to invalid or missing authentication token for user (e.g. not logged in).|
+|`AccessDenied`|Failed due to invalid access.|
+|`MissingPermissions`|If the client does not possess the permission required.|
+|`Token_Not_Account`|If the token provided does not represent an account.|
+|`TooManyRequests`|Throttled due to too many requests.|
+|`AlreadyPending`|Async request was already pending.|
+|`InvalidParameters`|Invalid parameters specified for request.|
+|`InvalidRequest`|Invalid request.|
+|`UnrecognizedResponse`|Failed due to unable to parse or recognize a backend response.|
+|`IncompatibleVersion`|Incompatible client for backend version.|
+|`NotConfigured`|Not configured correctly for use.|
+|`AlreadyConfigured`|Already configured for use.|
+|`NotImplemented`|Feature not available on this implementation.|
+|`Canceled`|Operation was canceled (likely by user).|
+|`NotFound`|The requested information was not found.|
+|`OperationWillRetry`|An error occurred during an asynchronous operation, and it will be retried.|
+|`NoChange`|The request had no effect.|
+|`VersionMismatch`|The request attempted to use multiple or inconsistent API versions.|
+|`LimitExceeded`|A maximum limit was exceeded on the client, different from `TooManyRequests`.|
+|`Disabled`|Feature or client ID performing the operation has been disabled.|
+|`DuplicateNotAllowed`|Duplicate entry not allowed.|
+|`MissingParameters_DEPRECATED`|Deprecated - no longer returned by the SDK.|
+|`InvalidSandboxId`|Sandbox ID is invalid.|
+|`TimedOut`|Request timed out.|
+|`PartialResult`|A query returned some but not all of the requested results.|
+|`Missing_Role`|Client is missing the white-listed role.|
+|`Missing_Feature`|Client is missing the white-listed feature.|
+|`Invalid_Sandbox`|The sandbox given to the backend is invalid.|
+|`Invalid_Deployment`|The deployment given to the backend is invalid.|
+|`Invalid_Product`|The product ID specified to the backend is invalid.|
+|`Invalid_ProductUserID`|The product user ID specified to the backend is invalid.|
+|`ServiceFailure`|There was a failure with the backend service.|
+|`CacheDirectoryMissing`|Cache directory is not set in platform options.|
+|`CacheDirectoryInvalid`|Cache directory is not accessible.|
+|`InvalidState`|The request failed because resource was in an invalid state.|
+|`RequestInProgress`|Request is in progress.|
+|`ApplicationSuspended`|Application is suspended.|
+|`NetworkDisconnected`|Network is disconnected.|
+|`InsufficientOutputBuffer`|Given output buffer is insufficient to complete the operation.|
+|`ClientPolicyMissingAction`|The associated feature or action is not enabled in the client policy.|
+|`Auth_AccountLocked`|Account locked due to login failures.|
+|`Auth_AccountLockedForUpdate`|Account locked by update operation.|
+|`Auth_InvalidRefreshToken`|Refresh token used was invalid.|
+|`Auth_InvalidToken`|Invalid access token, typically when switching between backend environments.|
+|`Auth_AuthenticationFailure`|Invalid bearer token.|
+|`Auth_InvalidPlatformToken`|Invalid platform token.|
+|`Auth_WrongAccount`|Auth parameters are not associated with this account.|
+|`Auth_WrongClient`|Auth parameters are not associated with this client.|
+|`Auth_FullAccountRequired`|Full account is required.|
+|`Auth_HeadlessAccountRequired`|Headless account is required.|
+|`Auth_PasswordResetRequired`|Password reset is required.|
+|`Auth_PasswordCannotBeReused`|Password was previously used and cannot be reused.|
+|`Auth_Expired`|Authorization code/exchange code has expired.|
+|`Auth_ScopeConsentRequired`|Consent has not been given by the user.|
+|`Auth_ApplicationNotFound`|The application has no profile on the backend.|
+|`Auth_ScopeNotFound`|The requested consent wasn't found on the backend.|
+|`Auth_AccountFeatureRestricted`|This account has been denied access to login.|
+|`Auth_AccountPortalLoadError`|The account portal web page failed to load.|
+|`Auth_CorrectiveActionRequired`|The account requires a corrective action before it can log in.|
+|`Auth_PinGrantCode`|Pin grant code initiated.|
+|`Auth_PinGrantExpired`|Pin grant code attempt expired.|
+|`Auth_PinGrantPending`|Pin grant code attempt pending.|
+|`Auth_ExternalAuthNotLinked`|External auth source did not yield an account.|
+|`Auth_ExternalAuthRevoked`|External auth access revoked.|
+|`Auth_ExternalAuthInvalid`|External auth token cannot be interpreted.|
+|`Auth_ExternalAuthRestricted`|External auth cannot be linked to this account due to restrictions.|
+|`Auth_ExternalAuthCannotLogin`|External auth cannot be used for login.|
+|`Auth_ExternalAuthExpired`|External auth is expired.|
+|`Auth_ExternalAuthIsLastLoginType`|External auth cannot be removed since it's the last possible way to log in.|
+|`Auth_ExchangeCodeNotFound`|Exchange code not found.|
+|`Auth_OriginatingExchangeCodeSessionExpired`|Originating exchange code session has expired.|
+|`Auth_AccountNotActive`|The account has been disabled and cannot be used for authentication.|
+|`Auth_MFARequired`|MFA challenge required.|
+|`Auth_ParentalControls`|Parental locks are in place.|
+|`Auth_NoRealId`|Korea real ID association required but missing.|
+|`Auth_UserInterfaceRequired`|The auth flow requires the social overlay UI, which is unavailable.|
+|`Friends_InviteAwaitingAcceptance`|An outgoing friend invitation is waiting acceptance; sending another invite to the same user is erroneous.|
+|`Friends_NoInvitation`|There is no friend invitation to accept/reject.|
+|`Friends_AlreadyFriends`|Users are already friends, so sending another invite is erroneous.|
+|`Friends_NotFriends`|Users are not friends, so deleting the friend is erroneous.|
+|`Friends_TargetUserTooManyInvites`|Remote user has too many invites to receive new invites.|
+|`Friends_LocalUserTooManyInvites`|Local user has too many invites to send new invites.|
+|`Friends_TargetUserFriendLimitExceeded`|Remote user has too many friends to make a new friendship.|
+|`Friends_LocalUserFriendLimitExceeded`|Local user has too many friends to make a new friendship.|
+|`Presence_DataInvalid`|Request data was null or invalid.|
+|`Presence_DataLengthInvalid`|Request contained too many or too few unique data items, or the request would overflow the maximum amount of data allowed.|
+|`Presence_DataKeyInvalid`|Request contained data with an invalid key.|
+|`Presence_DataKeyLengthInvalid`|Request contained data with a key too long or too short.|
+|`Presence_DataValueInvalid`|Request contained data with an invalid value.|
+|`Presence_DataValueLengthInvalid`|Request contained data with a value too long.|
+|`Presence_RichTextInvalid`|Request contained an invalid rich text string.|
+|`Presence_RichTextLengthInvalid`|Request contained a rich text string that was too long.|
+|`Presence_StatusInvalid`|Request contained an invalid status state.|
+|`Presence_RichTextNotSupported`|Request created with a template - rich text is not supported.|
+|`Presence_TemplateNotSupported`|Request not created with a template - rich text expected.|
+|`Presence_TemplateIdInvalid`|Invalid Rich Presence Template ID.|
+|`Presence_TemplateTypeInvalid`|Template type value is not supported.|
+|`Presence_TemplateKeyInvalid`|Template key is null or not supplied.|
+|`Presence_TemplateValueInvalid`|Template value, if type is a string, is null or not supplie.|
+|`Presence_TemplateNotFound`|Template id was not found for the product or deployment.|
+|`Presence_TemplateInvalidVariableInput`|Failed to format template with given vairable data.|
+|`Presence_TemplateLocalizationServerError`|Localization server failed to format template.|
+|`Presence_TemplateUnknownError`|Unknown error formatting template.|
+|`Ecom_EntitlementStale`|The entitlement retrieved is stale, re-query for updated information.|
+|`Ecom_CatalogOfferStale`|The offer retrieved is stale, re-query for updated information.|
+|`Ecom_CatalogItemStale`|The item or associated structure retrieved is stale, re-query for updated information.|
+|`Ecom_CatalogOfferPriceInvalid`|One or more offers has an invalid price. This may be caused by the price setup.|
+|`Ecom_CheckoutLoadError`|The checkout page failed to load.|
+|`Ecom_PurchaseProcessing`|The player closed the purchase flow overlay after clicking the purchase button. The purchase may still go through - the game needs to query unredeemed entitlements for a short time.|
+|`Ecom_CatalogOfferInvalid`|The offer is not valid in the catalog for the current sandbox.|
+|`Sessions_SessionInProgress`|Session is already in progress.|
+|`Sessions_TooManyPlayers`|Too many players to register with this session.|
+|`Sessions_NoPermission`|Client has no permissions to access this session.|
+|`Sessions_SessionAlreadyExists`|Session already exists in the system.|
+|`Sessions_InvalidLock`|Session lock required for operation.|
+|`Sessions_InvalidSession`|Invalid session reference.|
+|`Sessions_SandboxNotAllowed`|Sandbox ID associated with auth didn't match.|
+|`Sessions_InviteFailed`|Invite failed to send.|
+|`Sessions_InviteNotFound`|Invite was not found with the service.|
+|`Sessions_UpsertNotAllowed`|This client may not modify the session.|
+|`Sessions_AggregationFailed`|Backend nodes unavailable to process request.|
+|`Sessions_HostAtCapacity`|Individual backend node is at capacity.|
+|`Sessions_SandboxAtCapacity`|Sandbox on node is at capacity.|
+|`Sessions_SessionNotAnonymous`|An anonymous operation was attempted on a non-anonymous session.|
+|`Sessions_OutOfSync`|Session is currently out of sync with the backend, data is saved locally but needs to sync with backend.|
+|`Sessions_TooManyInvites`|User has received too many invites.|
+|`Sessions_PresenceSessionExists`|Presence session already exists for the client.|
+|`Sessions_DeploymentAtCapacity`|Deployment on node is at capacity.|
+|`Sessions_NotAllowed`|Session operation not allowed.|
+|`Sessions_PlayerSanctioned`|Session operation not allowed for a sanctioned player.|
+|`PlayerDataStorage_FilenameInvalid`|Request filename was invalid.|
+|`PlayerDataStorage_FilenameLengthInvalid`|Request filename was too long.|
+|`PlayerDataStorage_FilenameInvalidChars`|Request filename contained invalid characters.|
+|`PlayerDataStorage_FileSizeTooLarge`|Request operation would grow file too large.|
+|`PlayerDataStorage_FileSizeInvalid`|Request file length is not valid.|
+|`PlayerDataStorage_FileHandleInvalid`|Request file handle is not valid.|
+|`PlayerDataStorage_DataInvalid`|Request data is invalid.|
+|`PlayerDataStorage_DataLengthInvalid`|Request data length was invalid.|
+|`PlayerDataStorage_StartIndexInvalid`|Request start index was invalid.|
+|`PlayerDataStorage_RequestInProgress`|Request is in progress.|
+|`PlayerDataStorage_UserThrottled`|User is marked as throttled, so some operations can't be performed because limits are exceeded.|
+|`PlayerDataStorage_EncryptionKeyNotSet`|Encryption key is not set during SDK init - see the **Encryption Key** extension option.|
+|`PlayerDataStorage_UserErrorFromDataCallback`|User data callback returned an error.|
+|`PlayerDataStorage_FileHeaderHasNewerVersion`|The file has a header from a newer SDK version than this client.|
+|`PlayerDataStorage_FileCorrupted`|The file is corrupted. In some cases retrying can fix the issue.|
+|`Connect_ExternalTokenValidationFailed`|EOS Auth service deemed the external token invalid.|
+|`Connect_UserAlreadyExists`|EOS Auth user already exists.|
+|`Connect_AuthExpired`|EOS Auth expired.|
+|`Connect_InvalidToken`|EOS Auth invalid token.|
+|`Connect_UnsupportedTokenType`|EOS Auth doesn't support this token type.|
+|`Connect_LinkAccountFailed`|EOS Auth account link failure.|
+|`Connect_ExternalServiceUnavailable`|EOS Auth external service for validation was unavailable.|
+|`Connect_ExternalServiceConfigurationFailure`|EOS Auth external service configuration failure with Dev Portal.|
+|`Connect_LinkAccountFailedMissingNintendoIdAccount_DEPRECATED`|Deprecated - no longer returned by the SDK.|
+|`UI_SocialOverlayLoadError`|The social overlay page failed to load.|
+|`UI_InconsistentVirtualMemoryFunctions`|Virtual memory functions are an inconsistent mix of functions and nullptrs.|
+|`Lobby_NotOwner`|Client has no permissions to modify this lobby.|
+|`Lobby_InvalidLock`|Lobby lock required for operation.|
+|`Lobby_LobbyAlreadyExists`|Lobby already exists in the system.|
+|`Lobby_SessionInProgress`|Lobby is already in progress.|
+|`Lobby_TooManyPlayers`|Too many players to register with this lobby.|
+|`Lobby_NoPermission`|Client has no permissions to access this lobby.|
+|`Lobby_InvalidSession`|Invalid lobby session reference.|
+|`Lobby_SandboxNotAllowed`|Sandbox ID associated with auth didn't match.|
+|`Lobby_InviteFailed`|Invite failed to send.|
+|`Lobby_InviteNotFound`|Invite was not found with the service.|
+|`Lobby_UpsertNotAllowed`|This client may not modify the lobby.|
+|`Lobby_AggregationFailed`|Backend nodes unavailable to process request.|
+|`Lobby_HostAtCapacity`|Individual backend node is at capacity.|
+|`Lobby_SandboxAtCapacity`|Sandbox on node is at capacity.|
+|`Lobby_TooManyInvites`|User has received too many invites.|
+|`Lobby_DeploymentAtCapacity`|Deployment on node is at capacity.|
+|`Lobby_NotAllowed`|Lobby operation not allowed.|
+|`Lobby_MemberUpdateOnly`|While restoring a lost connection, lobby ownership changed and only local member data was updated.|
+|`Lobby_PresenceLobbyExists`|Presence lobby already exists for the client.|
+|`Lobby_VoiceNotEnabled`|Operation requires a lobby with voice enabled.|
+|`Lobby_PlatformNotAllowed`|The client platform does not match the allowed platform list for the lobby.|
+|`TitleStorage_UserErrorFromDataCallback`|User callback that receives data from storage returned error.|
+|`TitleStorage_EncryptionKeyNotSet`|User forgot to set Encryption key during platform init. Title Storage can't work without it.|
+|`TitleStorage_FileCorrupted`|Downloaded file is corrupted.|
+|`TitleStorage_FileHeaderHasNewerVersion`|Downloaded file's format is newer than client SDK version.|
+|`RTC_TooManyParticipants`|EOS RTC room cannot accept more participants.|
+|`RTC_RoomAlreadyExists`|EOS RTC room already exists.|
+|`RTC_UserKicked`|The user kicked out from the room.|
+|`RTC_UserBanned`|The user is banned.|
+|`RTC_RoomWasLeft`|EOS RTC room was left successfully.|
+|`RTC_ReconnectionTimegateExpired`|Connection dropped due to long timeout.|
+|`RTC_ShutdownInvoked`|EOS RTC room was left due to platform release.|
+|`RTC_UserIsInBlocklist`|EOS RTC operation failed because the user is in the local user's block list.|
+|`RTC_AllocationFailed`|Failed to allocate resources.|
+|`RTC_VoiceModerationModeMismatch`|Failed to join room due to voice moderation mode mismatch.|
+|`RTC_EmptyRecord`|EOS RTC record buffer was empty.|
+|`RTC_RoomOptionsMismatch`|Failed to join room due to room options mismatch.|
+|`ProgressionSnapshot_SnapshotIdUnavailable`|The number of available Snapshot IDs have all been exhausted.|
+|`Android_JavaVMNotStored`|EOS Android VM not stored.|
+|`Android_ReservedMustReferenceLocalVM`|EOS Android if Reserved is set it must reference stored VM.|
+|`Android_ReservedMustBeNull`|EOS Android Reserved must not be provided.|
+|`Permission_RequiredPatchAvailable`|Patch required before the user can use the privilege.|
+|`Permission_RequiredSystemUpdate`|System update required before the user can use the privilege.|
+|`Permission_AgeRestrictionFailure`|Parental control failure usually.|
+|`Permission_AccountTypeFailure`|Premium Account Subscription required but not available.|
+|`Permission_ChatRestriction`|User restricted from chat.|
+|`Permission_UGCRestriction`|User restricted from User Generated Content.|
+|`Permission_OnlinePlayRestricted`|Online play is restricted.|
+|`DesktopCrossplay_ApplicationNotBootstrapped`|The application was not launched through the Bootstrapper. Desktop crossplay functionality is unavailable.|
+|`DesktopCrossplay_ServiceNotInstalled`|The redistributable service is not installed.|
+|`DesktopCrossplay_ServiceStartFailed`|The desktop crossplay service failed to start.|
+|`DesktopCrossplay_ServiceNotRunning`|The desktop crossplay service is no longer running for an unknown reason.|
+|`CustomInvites_InviteFailed`|When sending the custom invite failed.|
+|`UserInfo_BestDisplayNameIndeterminate`|The best display name could not be safely determined.|
+|`ConsoleInit_OnNetworkRequestedDeprecatedCallbackNotSet`|OnNetworkRequested_DEPRECATED callback not set when initializing platform.|
+|`ConsoleInit_CacheStorage_SizeKBNotMultipleOf16`|CacheStorageSizeKB must be a multiple of 16.|
+|`ConsoleInit_CacheStorage_SizeKBBelowMinimumSize`|CacheStorageSizeKB is less than the minimum allowed.|
+|`ConsoleInit_CacheStorage_SizeKBExceedsMaximumSize`|CacheStorageSizeKB is greater than the maximum allowed (4000 MB).|
+|`ConsoleInit_CacheStorage_IndexOutOfRangeRange`|CacheStorageIndex is out of its allowed range.|
+|`UnexpectedError`|An unexpected error that we cannot identify has occurred.|
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatClientMode
+
+**Epic Online Services Enum:** [EOS_EAntiCheatClientMode](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-client-mode)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/uninitialized mode.|
+|`ClientServer`|Client-server anti-cheat mode.|
+|`PeerToPeer`|Peer-to-peer anti-cheat mode.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatClientViolationType
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientViolationType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-violation-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/unset violation type.|
+|`IntegrityCatalogNotFound`|The integrity catalog could not be found.|
+|`IntegrityCatalogError`|The integrity catalog failed to load/parse.|
+|`IntegrityCatalogCertificateRevoked`|The integrity catalog's certificate was revoked.|
+|`IntegrityCatalogMissingMainExecutable`|The integrity catalog is missing the main executable entry.|
+|`GameFileMismatch`|A protected game file did not match its expected checksum.|
+|`RequiredGameFileNotFound`|A required game file was not found.|
+|`UnknownGameFileForbidden`|An unknown, forbidden game file was detected.|
+|`SystemFileUntrusted`|An untrusted system file was detected.|
+|`ForbiddenModuleLoaded`|A forbidden module was loaded into the process.|
+|`CorruptedMemory`|Memory corruption was detected.|
+|`ForbiddenToolDetected`|A forbidden tool was detected running alongside the client.|
+|`InternalAntiCheatViolation`|An internal anti-cheat violation occurred.|
+|`CorruptedNetworkMessageFlow`|Corrupted anti-cheat network message flow was detected.|
+|`VirtualMachineNotAllowed`|The client is running inside a disallowed virtual machine.|
+|`ForbiddenSystemConfiguration`|The system configuration is forbidden.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientType
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`ProtectedClient`|A client protected by anti-cheat.|
+|`UnprotectedClient`|A client not protected by anti-cheat.|
+|`AIBot`|An AI-controlled bot client.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientPlatform
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientPlatform](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-platform)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Unknown`|Unknown platform.|
+|`Windows`|Windows.|
+|`Mac`|macOS.|
+|`Linux`|Linux.|
+|`Xbox`|Xbox.|
+|`PlayStation`|PlayStation.|
+|`Nintendo`|Nintendo.|
+|`IOS`|iOS.|
+|`Android`|Android.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientAction
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientAction](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-action)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/unset action.|
+|`RemovePlayer`|Remove the player from the session.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientActionReason
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientActionReason](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-action-reason)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/unset reason.|
+|`InternalError`|An internal anti-cheat error occurred.|
+|`InvalidMessage`|An invalid anti-cheat message was received.|
+|`AuthenticationFailed`|Anti-cheat authentication failed.|
+|`NullClient`|The client handle was null.|
+|`HeartbeatTimeout`|The anti-cheat heartbeat timed out.|
+|`ClientViolation`|A client-side violation was detected.|
+|`BackendViolation`|A backend-side violation was detected.|
+|`TemporaryCooldown`|The client is under a temporary cooldown.|
+|`TemporaryBanned`|The client is temporarily banned.|
+|`PermanentBanned`|The client is permanently banned.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientAuthStatus
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientAuthStatus](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-auth-status)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/unset status.|
+|`LocalAuthComplete`|Local anti-cheat authentication completed.|
+|`RemoteAuthComplete`|Remote anti-cheat authentication completed.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientFlags
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientFlags](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-flags)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|No flags set.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonClientInput
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonClientInput](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-client-input)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Unknown`|Unknown input method.|
+|`MouseKeyboard`|Mouse and keyboard.|
+|`Gamepad`|Gamepad.|
+|`TouchInput`|Touch input.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonEventType
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonEventType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-event-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/unset event type.|
+|`GameEvent`|A game-level event.|
+|`PlayerEvent`|A player-level event.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonEventParamType
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonEventParamType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-event-param-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid/unset param type.|
+|`ClientHandle`|A client handle value.|
+|`String`|A string value.|
+|`UInt32`|An unsigned 32-bit integer value.|
+|`Int32`|A signed 32-bit integer value.|
+|`UInt64`|An unsigned 64-bit integer value.|
+|`Int64`|A signed 64-bit integer value.|
+|`Vector3f`|A 3D float vector value.|
+|`Quat`|A quaternion value.|
+|`Float`|A float value.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonGameRoundCompetitionType
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonGameRoundCompetitionType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-game-round-competition-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|No competition type set.|
+|`Casual`|Casual game round.|
+|`Ranked`|Ranked game round.|
+|`Competitive`|Competitive game round.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonPlayerMovementState
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonPlayerMovementState](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-player-movement-state)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|No movement state.|
+|`Crouching`|Crouching.|
+|`Prone`|Prone.|
+|`Mounted`|Mounted (e.g. on a vehicle/mount).|
+|`Swimming`|Swimming.|
+|`Falling`|Falling.|
+|`Flying`|Flying.|
+|`OnLadder`|On a ladder.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonPlayerTakeDamageSource
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonPlayerTakeDamageSource](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-player-take-damage-source)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|No damage source.|
+|`Player`|Another player.|
+|`NonPlayerCharacter`|A non-player character.|
+|`World`|The world/environment.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonPlayerTakeDamageType
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonPlayerTakeDamageType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-player-take-damage-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|No damage type.|
+|`PointDamage`|Single point-of-impact damage.|
+|`RadialDamage`|Radial/area damage.|
+|`DamageOverTime`|Damage applied over time.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAntiCheatCommonPlayerTakeDamageResult
+
+**Epic Online Services Enum:** [EOS_EAntiCheatCommonPlayerTakeDamageResult](https://dev.epicgames.com/docs/api-ref/enums/eos-e-anti-cheat-common-player-take-damage-result)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Anti-Cheat interface, which this extension does not currently wrap. No
+> function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|No result.|
+|`DownedDeprecated`|Deprecated - player was downed.|
+|`EliminatedDeprecated`|Deprecated - player was eliminated.|
+|`NormalToDowned`|Player transitioned from normal to downed.|
+|`NormalToEliminated`|Player transitioned from normal to eliminated.|
+|`DownedToEliminated`|Player transitioned from downed to eliminated.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicAttributeType
+
+**Epic Online Services Enum:** [EOS_EAttributeType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-attribute-type)
+
+The value type of a [Sessions](sessions)/[Lobbies](lobbies) attribute.
+
+These constants are referenced by the following structs:
+
+* [EpicSessionDetailsAttribute](sessions#epicsessiondetailsattribute)
+* [EpicLobbyDetailsAttribute](lobbies#epiclobbydetailsattribute)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Boolean`|A boolean value.|
+|`Int64`|A 64-bit integer value.|
+|`Double`|A floating-point value.|
+|`String`|A string value.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicComparisonOp
+
+**Epic Online Services Enum:** [EOS_EComparisonOp](https://dev.epicgames.com/docs/api-ref/enums/eos-e-comparison-op)
+
+Shared comparison operator used when adding a search parameter to a [Sessions](sessions) or
+[Lobbies](lobbies) search - how the search value should be compared against the value stored on the
+session/lobby.
+
+These constants are referenced by the following functions:
+
+* [eos_sessions_session_search_set_parameter](sessions#eos_sessions_session_search_set_parameter)
+* [eos_sessions_session_search_remove_parameter](sessions#eos_sessions_session_search_remove_parameter)
+* [eos_lobby_lobby_search_set_parameter_string](lobbies#eos_lobby_lobby_search_set_parameter_string)
+* [eos_lobby_lobby_search_set_parameter_bool](lobbies#eos_lobby_lobby_search_set_parameter_bool)
+* [eos_lobby_lobby_search_set_parameter_double](lobbies#eos_lobby_lobby_search_set_parameter_double)
+
+These constants are referenced by the following structs:
+
+* [EpicLobbySearchSetParameterOptions](lobbies#epiclobbysearchsetparameteroptions)
+* [EpicLobbySearchRemoveParameterOptions](lobbies#epiclobbysearchremoveparameteroptions)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Equal`|Value must equal the one stored on the lobby/session.|
+|`NotEqual`|Value must not equal the one stored on the lobby/session.|
+|`GreaterThan`|Value must be strictly greater than the one stored on the lobby/session.|
+|`GreaterThanOrEqual`|Value must be greater than or equal to the one stored on the lobby/session.|
+|`LessThan`|Value must be strictly less than the one stored on the lobby/session.|
+|`LessThanOrEqual`|Value must be less than or equal to the one stored on the lobby/session.|
+|`Distance`|Prefer values nearest the one specified, i.e. `abs(SearchValue - SessionValue)` closest to 0.|
+|`AnyOf`|Value stored on the lobby/session may be any from a specified list.|
+|`NotAnyOf`|Value stored on the lobby/session may NOT be any from a specified list.|
+|`OneOf`|This one value is part of a collection.|
+|`NotOneOf`|This one value is NOT part of a collection.|
+|`Contains`|This value is a case-sensitive substring of an attribute stored on the lobby/session.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicIntegratedPlatformManagementFlags
+
+**Epic Online Services Enum:** [EOS_EIntegratedPlatformManagementFlags](https://dev.epicgames.com/docs/api-ref/enums/eos-e-integrated-platform-management-flags)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Integrated Platform interface, which this extension does not currently
+> wrap. No function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Disabled`|Integrated platform management is disabled.|
+|`LibraryManagedByApplication`|The application manages the integrated platform library itself.|
+|`LibraryManagedBySDK`|The EOS SDK manages the integrated platform library.|
+|`DisablePresenceMirroring`|Don't mirror presence to the integrated platform.|
+|`DisableSDKManagedSessions`|Don't let the SDK manage integrated platform sessions.|
+|`PreferEOSIdentity`|Prefer the EOS identity over the integrated platform's.|
+|`PreferIntegratedIdentity`|Prefer the integrated platform's identity over EOS's.|
+|`ApplicationManagedIdentityLogin`|The application manages the integrated platform identity login.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicIntegratedPlatformPreLogoutAction
+
+**Epic Online Services Enum:** [EOS_EIntegratedPlatformPreLogoutAction](https://dev.epicgames.com/docs/api-ref/enums/eos-e-integrated-platform-pre-logout-action)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Integrated Platform interface, which this extension does not currently
+> wrap. No function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`ProcessLogoutImmediately`|Process the logout immediately.|
+|`DeferLogout`|Defer the logout.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicKWSPermissionStatus
+
+**Epic Online Services Enum:** [EOS_EKWSPermissionStatus](https://dev.epicgames.com/docs/api-ref/enums/eos-e-kws-permission-status)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Kids Web Services (KWS) interface, which this extension does not
+> currently wrap. No function in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Granted`|Permission granted.|
+|`Rejected`|Permission rejected.|
+|`Pending`|Permission decision pending.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicModEnumerationType
+
+**Epic Online Services Enum:** [EOS_EModEnumerationType](https://dev.epicgames.com/docs/api-ref/enums/eos-e-mod-enumeration-type)
+
+> [!NOTE]
+>
+>  Reserved for the EOS Mods interface, which this extension does not currently wrap. No function
+> in this extension consumes this type yet.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Installed`|Only enumerate installed mods.|
+|`AllAvailable`|Enumerate every mod available, installed or not.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicApplicationStatus
+
+**Epic Online Services Enum:** [EOS_EApplicationStatus](https://dev.epicgames.com/docs/api-ref/enums/eos-e-application-status)
+
+The application's current OS-level foreground/background state, used with
+[eos_api_application_status_to_string](general#eos_api_application_status_to_string).
+
+These constants are referenced by the following functions:
+
+* [eos_api_application_status_to_string](general#eos_api_application_status_to_string)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`BackgroundConstrained`|The application is backgrounded and constrained (e.g. suspended soon).|
+|`BackgroundUnconstrained`|The application is backgrounded but not yet constrained.|
+|`BackgroundSuspended`|The application is fully suspended in the background.|
+|`Foreground`|The application is in the foreground.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicNetworkStatus
+
+**Epic Online Services Enum:** [EOS_ENetworkStatus](https://dev.epicgames.com/docs/api-ref/enums/eos-e-network-status)
+
+The device's current network connectivity, used with [eos_platform_set_network_status](platform#eos_platform_set_network_status) and
+[eos_api_network_status_to_string](general#eos_api_network_status_to_string).
+
+These constants are referenced by the following functions:
+
+* [eos_api_network_status_to_string](general#eos_api_network_status_to_string)
+* [eos_platform_set_network_status](platform#eos_platform_set_network_status)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Disabled`|Networking is completely disabled.|
+|`Offline`|The device has no network connection.|
+|`Online`|The device has a network connection.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# EpicDesktopCrossplayStatus
+
+**Epic Online Services Enum:** [EOS_EDesktopCrossplayStatus](https://dev.epicgames.com/docs/api-ref/enums/eos-e-desktop-crossplay-status)
+
+Reports whether the desktop crossplay bootstrapper/service required for account-portal login on some
+desktop platforms is available.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Ok`|Desktop crossplay is available and ready.|
+|`ApplicationNotBootstrapped`|The application was not launched through the Bootstrapper.|
+|`ServiceNotInstalled`|The redistributable crossplay service is not installed.|
+|`ServiceStartFailed`|The crossplay service failed to start.|
+|`ServiceNotRunning`|The crossplay service is no longer running for an unknown reason.|
+|`OverlayDisabled`|The overlay was explicitly disabled.|
+|`OverlayNotInstalled`|The overlay is not installed.|
+|`OverlayTrustCheckFailed`|The overlay's trust check failed.|
+|`OverlayLoadFailed`|The overlay failed to load.|
+
+<br>
+
+
+---
