@@ -42,6 +42,13 @@ These are the constants used by this API:
 Registers a callback to receive every log message the SDK produces, across all categories. Call
 [eos_logging_set_log_level](logging#eos_logging_set_log_level) to control which categories/levels actually reach it.
 
+> [!NOTE]
+>
+>  Call this **after** [eos_api_initialize](general#eos_api_initialize). The SDK rejects it before initialisation
+> (and after [eos_api_shutdown](general#eos_api_shutdown)) with `EpicResult.NotConfigured`; because this function returns
+> nothing, that rejection is only visible through [eos_api_last_error](general#eos_api_last_error) and the symptom is simply
+> that no messages ever arrive.
+
 > [!WARNING]
 >
 >  Unlike every other callback in this extension, this one is NOT guaranteed to fire on the
@@ -86,11 +93,17 @@ Called once per log message.
 **Example:**
 
 ```gml
+eos_api_initialize("MyGame", "1.0");
+
 eos_logging_set_callback(function(_message)
 {
     show_debug_message($"[{_message.category}] {_message.message}");
 });
+eos_logging_set_log_level(EpicLogCategory.AllCategories, EpicLogLevel.Verbose);
 ```
+The above registers the callback once the SDK is initialised and raises every category to `Verbose`, which
+is the level that shows each backend request and its result - the first thing to capture when a call never
+seems to complete.
 
 <br>
 
@@ -136,6 +149,11 @@ Sets the logging level for a specific logging category (or every category at onc
 > [!NOTE]
 >
 >  By default all log categories are set to callback for Warning, Error, and Fatal.
+
+> [!NOTE]
+>
+>  Call this **after** [eos_api_initialize](general#eos_api_initialize); before it (and after
+> [eos_api_shutdown](general#eos_api_shutdown)) the SDK returns `EpicResult.NotConfigured` and the level is not changed.
 
 <br>
 

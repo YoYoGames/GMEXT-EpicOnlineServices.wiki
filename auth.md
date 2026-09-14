@@ -78,6 +78,10 @@ Logs in / authenticates a local user against Epic Account Services (EAS) using t
 >
 >  If the credentials match an external account with no Epic Account linked yet, the callback's `result_code` is `EpicResult.InvalidUser` and `has_continuance_token` is `true` - pass `continuance_token_id` into [eos_auth_link_account](auth#eos_auth_link_account) to complete the link. See the External Login Flow Guide on the [Logging In](logging_in) page.
 
+> [!WARNING]
+>
+>  The callback can wait on the user. Whenever Epic's backend needs the user to do something before it issues a token - consent to the requested permissions, a corrective action on the account, or access to an Epic Account Services application that has not been released - the SDK opens the Epic Account Portal (inside the game window when the EOS overlay is installed, otherwise in the system browser) and the callback does not fire until that page is completed or closed (`EpicResult.Canceled` when closed). This applies to every `credentials_type`, including `EpicLoginCredentialType.Developer`. If the game shows no Account Portal page and the callback never arrives, pass `EpicAuthLoginFlags.NoUserInterface`: the SDK then fails immediately with `EpicResult.Auth_UserInterfaceRequired` instead of waiting, and the SDK log ([eos_logging_set_callback](logging#eos_logging_set_callback)) names the reason.
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -894,7 +898,7 @@ These constants are referenced by the following functions:
 |Member|Description|
 |----|----|
 |`NoFlags`|Default login behaviour.|
-|`NoUserInterface`|Suppress any UI the login flow would otherwise show, failing instead if UI would be required.|
+|`NoUserInterface`|Suppress any UI the login flow would otherwise show. If the login would need the user to act on the Epic Account Portal (consent, a corrective action, restricted application access), the callback fires immediately with `EpicResult.Auth_UserInterfaceRequired` instead of waiting for that page.|
 
 <br>
 
